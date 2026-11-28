@@ -92,7 +92,11 @@ async function buildCoverPdf(params: { origin: string; kits: Package[] }): Promi
     y -= 28;
     const token = (kitFiles as Record<string, string>)[kit.slug];
     const url = `${params.origin}/downloads/${token}.pdf`;
-    page.drawText(`${kit.emoji}  ${kit.title}`, {
+    // Niente emoji qui: il font standard di pdf-lib (Helvetica/WinAnsi) non
+    // sa disegnare emoji o caratteri non latini e l'intera generazione del
+    // PDF va in crash — l'emoji resta solo nell'interfaccia del sito, dove
+    // il browser la gestisce senza problemi.
+    page.drawText(`- ${kit.title}`, {
       x: 60,
       y,
       size: 12,
