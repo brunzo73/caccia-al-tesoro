@@ -25,7 +25,7 @@ export function Pricing() {
 }
 
 function OfferCard({ o, onPick }: { o: Offer; onPick: () => void }) {
-  const ctaClass = `btn mt-6 w-full text-center text-base ${
+  const ctaClass = `btn mt-6 w-full whitespace-nowrap px-3! text-center text-base ${
     o.featured ? "bg-primary text-primary-foreground shadow-lg" : "bg-foreground text-background"
   }`;
   const label = `${o.cta} (${euro(o.price)})`;
