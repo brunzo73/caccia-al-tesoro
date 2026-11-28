@@ -238,7 +238,9 @@ export const offers: Offer[] = [
 ];
 
 export const getOffer = (id: string) => offers.find((o) => o.id === id);
-export const euro = (n: number) => `${n.toFixed(2).replace(".", ",")} €`;
+// Spazio non-interrompibile prima di "€": evita che il simbolo vada a capo da
+// solo quando il testo (es. dentro un bottone stretto) si spezza su più righe.
+export const euro = (n: number) => `${n.toFixed(2).replace(".", ",")} €`;
 
 /**
  * Resolves which kits a given offer selection corresponds to. Shared between

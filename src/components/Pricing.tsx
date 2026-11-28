@@ -47,10 +47,10 @@ function OfferCard({ o, onPick }: { o: Offer; onPick: () => void }) {
           {o.badge}
         </span>
       )}
-      <h3 className="text-2xl font-extrabold">{o.name}</h3>
-      <p className="font-bold text-primary">{o.tagline}</p>
+      <h3 className="text-center text-2xl font-extrabold">{o.name}</h3>
+      <p className="text-center font-bold text-primary">{o.tagline}</p>
 
-      <div className="mt-4 flex flex-wrap items-baseline gap-x-3">
+      <div className="mt-4 flex flex-wrap items-baseline justify-center gap-x-3">
         <span className="font-display text-5xl font-extrabold text-foreground">
           {euro(o.price)}
         </span>
