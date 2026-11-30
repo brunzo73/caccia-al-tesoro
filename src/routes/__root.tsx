@@ -82,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Facciamo Festa: cacce al tesoro in PDF per feste di bambini" },
+      { title: "MisteroInFesta: cacce al tesoro in PDF per feste di bambini" },
       {
         name: "description",
         content: "Cacce al tesoro in PDF pronte per compleanni ed eventi per bambini.",
@@ -102,7 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
-      { rel: "icon", href: "/images/icon-missionefesta.png", type: "image/png", sizes: "512x512" },
+      { rel: "icon", href: "/images/icon-misteroinfesta.png", type: "image/png", sizes: "512x512" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
   }),
@@ -136,7 +136,7 @@ function RootComponent() {
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
           <Link to="/" className="flex shrink-0 items-center" aria-label={`${brand.name} — home`}>
             <img
-              src="/images/logo-missionefesta.png"
+              src="/images/logo-misteroinfesta.png"
               alt={brand.name}
               className="h-12 w-auto sm:h-14"
             />

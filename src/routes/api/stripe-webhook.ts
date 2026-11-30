@@ -6,7 +6,7 @@ import { getStripe } from "@/lib/stripe.server";
 /**
  * Stripe calls this endpoint directly (not our frontend), so it must be a raw
  * HTTP route with a stable URL — not a createServerFn RPC. Register this exact
- * URL (https://missionefesta.it/api/stripe-webhook) in the Stripe Dashboard
+ * URL (https://misteroinfesta.it/api/stripe-webhook) in the Stripe Dashboard
  * under Developers -> Webhooks, and put the resulting signing secret in
  * STRIPE_WEBHOOK_SECRET.
  */

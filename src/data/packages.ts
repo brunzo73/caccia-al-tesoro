@@ -2,7 +2,7 @@
 
 // Nome del brand: cambiando questa riga si aggiorna tutto il sito.
 export const brand = {
-  name: "MissioneFesta",
+  name: "MisteroInFesta",
   logo: "🎉", // sostituisci con l'URL del logo quando è pronto
 };
 

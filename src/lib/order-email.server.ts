@@ -20,8 +20,8 @@ function resendClient() {
 
 function fromAddress(): string {
   // Overridable so we can test against Resend's own sandbox sender before
-  // missionefesta.it is verified as a sending domain.
-  return process.env["EMAIL_FROM"] ?? "MissioneFesta <ordini@missionefesta.it>";
+  // misteroinfesta.it is verified as a sending domain.
+  return process.env["EMAIL_FROM"] ?? "MisteroInFesta <ordini@misteroinfesta.it>";
 }
 
 /**
@@ -117,7 +117,7 @@ async function buildCoverPdf(params: { origin: string; kits: Package[] }): Promi
   y -= 50;
   page.drawText("Buona caccia al tesoro!", { x: 50, y, size: 12, font, color: BLU_NOTTE });
   y -= 18;
-  page.drawText("Il team di MissioneFesta.it", {
+  page.drawText("Il team di MisteroInFesta.it", {
     x: 50,
     y,
     size: 10,
@@ -140,16 +140,16 @@ export async function sendOrderEmail(params: {
   const { error } = await resend.emails.send({
     from: fromAddress(),
     to: params.to,
-    subject: `Il tuo acquisto MissioneFesta: ${params.offerName}`,
+    subject: `Il tuo acquisto MisteroInFesta: ${params.offerName}`,
     html: `
       <p>Ciao!</p>
-      <p>Grazie per aver acquistato <b>${params.offerName}</b> su MissioneFesta.it.</p>
+      <p>Grazie per aver acquistato <b>${params.offerName}</b> su MisteroInFesta.it.</p>
       <p>In allegato trovi un PDF con i link per scaricare i tuoi kit.</p>
       <p>Buona caccia al tesoro! 🎉</p>
     `,
     attachments: [
       {
-        filename: "MissioneFesta - i tuoi kit.pdf",
+        filename: "MisteroInFesta - i tuoi kit.pdf",
         content: Buffer.from(pdfBytes),
       },
     ],
