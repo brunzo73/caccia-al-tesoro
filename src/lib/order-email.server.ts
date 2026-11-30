@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
 import { Resend } from "resend";
 import kitFiles from "@/data/kit-files.json";
@@ -34,20 +36,42 @@ function fromAddress(): string {
 const PAGE_SIZE: [number, number] = [595.28, 841.89]; // A4
 const MARGIN_BOTTOM = 60;
 
+// Logo in testata del PDF: stesso file PNG usato nell'header del sito.
+const LOGO_PATH = join(process.cwd(), "public", "images", "logo-misteroinfesta.png");
+
 async function buildCoverPdf(params: { origin: string; kits: Package[] }): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   const font = await doc.embedFont(StandardFonts.HelveticaBold);
   const fontRegular = await doc.embedFont(StandardFonts.Helvetica);
+  const logoImage = await doc.embedPng(readFileSync(LOGO_PATH));
+  const logoDims = logoImage.scaleToFit(170, 70);
 
   let page = doc.addPage(PAGE_SIZE);
   const { width, height } = page.getSize();
-  page.drawRectangle({ x: 0, y: height - 14, width, height: 14, color: ROSA });
-  let y = height - 100;
+
+  const drawHeader = () => {
+    page.drawImage(logoImage, {
+      x: (width - logoDims.width) / 2,
+      y: height - 50 - logoDims.height,
+      width: logoDims.width,
+      height: logoDims.height,
+    });
+    page.drawRectangle({
+      x: 0,
+      y: height - 60 - logoDims.height,
+      width,
+      height: 4,
+      color: ROSA,
+    });
+  };
+
+  drawHeader();
+  let y = height - 100 - logoDims.height;
 
   const newPage = () => {
     page = doc.addPage(PAGE_SIZE);
-    page.drawRectangle({ x: 0, y: height - 14, width, height: 14, color: ROSA });
-    y = height - 80;
+    drawHeader();
+    y = height - 90 - logoDims.height;
   };
 
   /** Starts a new page first if the next block of `needed` height wouldn't fit. */
@@ -55,32 +79,34 @@ async function buildCoverPdf(params: { origin: string; kits: Package[] }): Promi
     if (y - needed < MARGIN_BOTTOM) newPage();
   };
 
-  page.drawText("Grazie per il tuo acquisto!", {
+  page.drawText("Grazie di cuore per il tuo acquisto!", {
     x: 50,
     y,
-    size: 26,
+    size: 24,
     font,
     color: BLU_NOTTE,
   });
 
-  y -= 40;
-  page.drawText("Qui trovi i link per scaricare i tuoi PDF — salvali sul telefono", {
-    x: 50,
-    y,
-    size: 12,
-    font: fontRegular,
-    color: GRIGIO,
-  });
-  y -= 16;
-  page.drawText("o sul computer e stampali quando vuoi.", {
-    x: 50,
-    y,
-    size: 12,
-    font: fontRegular,
-    color: GRIGIO,
-  });
+  y -= 32;
+  const introLines = [
+    "Siamo felicissimi di far parte della festa del tuo bambino: abbiamo preparato",
+    "ogni kit con tanta cura, pensando al sorriso di ogni piccolo invitato.",
+  ];
+  for (const line of introLines) {
+    page.drawText(line, { x: 50, y, size: 12, font: fontRegular, color: GRIGIO });
+    y -= 16;
+  }
+  y -= 8;
+  const howToLines = [
+    "Qui sotto trovi i link per scaricare i tuoi PDF: salvali sul telefono o sul",
+    "computer e stampali quando vuoi, anche più volte.",
+  ];
+  for (const line of howToLines) {
+    page.drawText(line, { x: 50, y, size: 12, font: fontRegular, color: GRIGIO });
+    y -= 16;
+  }
 
-  y -= 50;
+  y -= 34;
   ensureSpace(14);
   page.drawText(
     params.kits.length === 1 ? "Il tuo kit:" : `I tuoi ${params.kits.length} kit:`,
@@ -113,16 +139,38 @@ async function buildCoverPdf(params: { origin: string; kits: Package[] }): Promi
     });
   }
 
-  ensureSpace(68);
+  ensureSpace(90);
   y -= 50;
-  page.drawText("Buona caccia al tesoro!", { x: 50, y, size: 12, font, color: BLU_NOTTE });
+  page.drawText("Buon divertimento e buona caccia al tesoro!", {
+    x: 50,
+    y,
+    size: 13,
+    font,
+    color: BLU_NOTTE,
+  });
   y -= 18;
-  page.drawText("Il team di MisteroInFesta.it", {
+  page.drawText("Se hai domande o ti serve una mano, rispondi pure a questa email:", {
     x: 50,
     y,
     size: 10,
     font: fontRegular,
     color: GRIGIO,
+  });
+  y -= 14;
+  page.drawText("siamo sempre felici di aiutarti a far riuscire la festa.", {
+    x: 50,
+    y,
+    size: 10,
+    font: fontRegular,
+    color: GRIGIO,
+  });
+  y -= 24;
+  page.drawText("Con affetto, il team di MisteroInFesta.it", {
+    x: 50,
+    y,
+    size: 10,
+    font,
+    color: BLU_NOTTE,
   });
 
   return doc.save();

@@ -53,11 +53,11 @@ export const packages: Package[] = [
   },
   {
     slug: "festa-delle-fate",
-    title: "La festa delle fate",
+    title: "La magia delle fate",
     ageRange: "3-4",
     place: "All'aperto",
     emoji: "🧚",
-    short: "Un percorso incantato tra fiori, stelle e bacchette magiche.",
+    short: "Cinque fate del bosco hanno perso i loro oggetti: aiutiamole a ritrovarli.",
   },
   // 5-7 anni
   {
@@ -135,20 +135,20 @@ export const packages: Package[] = [
     short: "Chi è il colpevole? Un vero giallo da risolvere insieme.",
   },
   {
-    slug: "escape-room-estrema",
-    title: "Escape Room estrema",
+    slug: "laboratorio-segreto",
+    title: "Laboratorio segreto",
     ageRange: "11+",
     place: "Casa",
-    emoji: "💀",
-    short: "Enigmi a più livelli e colpi di scena, per chi vuole la sfida vera.",
+    emoji: "🧫",
+    short: "Il Dottor X ha rubato la Formula Z-9: risolvi gli enigmi e scopri il codice della cassaforte.",
   },
   {
-    slug: "avventura-fantasy",
-    title: "Avventura fantasy",
+    slug: "incantesimo-perduto",
+    title: "L'incantesimo perduto",
     ageRange: "11+",
     place: "All'aperto",
-    emoji: "⚔️",
-    short: "Un'epica missione tra draghi, magie e prove di coraggio.",
+    emoji: "🪄",
+    short: "La strega Morgana ha rubato il Libro degli Incantesimi: risolvi gli enigmi e ritrovalo.",
   },
   {
     slug: "sopravvivenza-nel-bosco",
