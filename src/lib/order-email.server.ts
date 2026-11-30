@@ -1,8 +1,7 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
 import { Resend } from "resend";
 import kitFiles from "@/data/kit-files.json";
+import { LOGO_MISTEROINFESTA_BASE64 } from "@/data/logo-misteroinfesta-base64";
 import type { Package } from "@/data/packages";
 
 // Brand colors, matching src/routes/__root.tsx / the generated kit PDFs.
@@ -36,14 +35,15 @@ function fromAddress(): string {
 const PAGE_SIZE: [number, number] = [595.28, 841.89]; // A4
 const MARGIN_BOTTOM = 60;
 
-// Logo in testata del PDF: stesso file PNG usato nell'header del sito.
-const LOGO_PATH = join(process.cwd(), "public", "images", "logo-misteroinfesta.png");
-
 async function buildCoverPdf(params: { origin: string; kits: Package[] }): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   const font = await doc.embedFont(StandardFonts.HelveticaBold);
   const fontRegular = await doc.embedFont(StandardFonts.Helvetica);
-  const logoImage = await doc.embedPng(readFileSync(LOGO_PATH));
+  // Il logo è incorporato come base64 (vedi logo-misteroinfesta-base64.ts) invece
+  // di essere letto da public/ a runtime: la cartella public/ non viene inclusa
+  // nel pacchetto della Netlify Function, quindi un fs.readFileSync fallirebbe
+  // in produzione (bug riscontrato: l'email d'ordine non partiva più).
+  const logoImage = await doc.embedPng(Buffer.from(LOGO_MISTEROINFESTA_BASE64, "base64"));
   const logoDims = logoImage.scaleToFit(170, 70);
 
   let page = doc.addPage(PAGE_SIZE);
