@@ -127,7 +127,7 @@ function Index() {
               <Link to="/catalogo" search={{}}>Scegli il tuo kit</Link>
             </Button>
             <ul className="mt-4 space-y-1 text-sm font-extrabold sm:mt-6 sm:space-y-2">
-              {["Download immediato", "Stampi a casa su fogli A4", "4 fasce d’età, dai 3 agli 11+ anni"].map((text) => (
+              {["Download immediato", "Stampi a casa su fogli A4", "4 fasce d’età, dai 3 agli 11+ anni", "4 cacce per fascia d’età: 2 outdoor e 2 indoor"].map((text) => (
                 <li key={text} className="flex items-center gap-2">
                   <span aria-hidden className="size-2.5 shrink-0 rounded-full bg-primary" />
                   {text}
@@ -139,35 +139,7 @@ function Index() {
         </div>
       </Band>
 
-      {/* 2. IL PROBLEMA */}
-      <Band tone="muted">
-        <Heading kicker="Ti suona familiare?">
-          Organizzare la festa non dovrebbe costarti tre serate
-        </Heading>
-        <div className="mt-10 grid items-center gap-8 lg:grid-cols-[1fr_1.4fr]">
-          <Photo
-            src={photos.stress}
-            emoji="😩"
-            caption="Mezzanotte, venti schede aperte"
-            tone="dark"
-          />
-          <ul className="space-y-4">
-            {pains.map((p) => (
-              <li key={p.t} className="pop flex gap-4 rounded-3xl bg-card p-5">
-                <span className="text-4xl" aria-hidden>
-                  {p.e}
-                </span>
-                <div>
-                  <h3 className="text-xl font-extrabold">{p.t}</h3>
-                  <p className="mt-1 text-muted-foreground">{p.d}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Band>
-
-      {/* 3. LA SOLUZIONE IN 3 PASSI */}
+      {/* 2. LA SOLUZIONE IN 3 PASSI */}
       <Band id="come-funziona">
         <Heading kicker="Come funziona">Dal download al tesoro in 3 passi</Heading>
         <p className="mx-auto mt-4 max-w-xl text-center text-lg text-muted-foreground">
@@ -202,6 +174,34 @@ function Index() {
             </li>
           ))}
         </ol>
+      </Band>
+
+      {/* 3. IL PROBLEMA */}
+      <Band tone="muted">
+        <Heading kicker="Ti suona familiare?">
+          Organizzare la festa non dovrebbe costarti tre serate
+        </Heading>
+        <div className="mt-10 grid items-center gap-8 lg:grid-cols-[1fr_1.4fr]">
+          <Photo
+            src={photos.stress}
+            emoji="😩"
+            caption="Mezzanotte, venti schede aperte"
+            tone="dark"
+          />
+          <ul className="space-y-4">
+            {pains.map((p) => (
+              <li key={p.t} className="pop flex gap-4 rounded-3xl bg-card p-5">
+                <span className="text-4xl" aria-hidden>
+                  {p.e}
+                </span>
+                <div>
+                  <h3 className="text-xl font-extrabold">{p.t}</h3>
+                  <p className="mt-1 text-muted-foreground">{p.d}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Band>
 
       {/* 4. ANTEPRIMA */}

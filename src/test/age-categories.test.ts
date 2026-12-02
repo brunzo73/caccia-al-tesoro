@@ -10,6 +10,13 @@ describe("Age categories", () => {
   ];
 
   for (const category of categories) {
+    it(`${category.age} includes 4 hunts, 2 outdoor and 2 indoor`, () => {
+      const kits = packagesByAge(category.age);
+      expect(kits).toHaveLength(4);
+      expect(kits.filter((kit) => kit.place === "All'aperto")).toHaveLength(2);
+      expect(kits.filter((kit) => kit.place === "Casa")).toHaveLength(2);
+    });
+
     it(`${category.cover} opens only the ${category.age} category`, () => {
       const preview = ageGroups.find((group) => group.featuredSlug === category.cover);
       expect(preview?.value).toBe(category.age);
