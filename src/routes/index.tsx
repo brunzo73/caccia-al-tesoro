@@ -111,10 +111,10 @@ function Index() {
   return (
     <>
       {/* 1. HERO */}
-      <Band className="py-6! sm:py-10!">
+      <Band className="py-6! sm:py-10!" confetti>
         <div className="grid items-center gap-5 md:grid-cols-[1.25fr_1fr] md:gap-12">
           <div className="text-left">
-            <h1 className="font-sans text-2xl leading-tight font-extrabold sm:text-4xl">
+            <h1 className="text-2xl leading-tight font-extrabold sm:text-4xl">
               Cacce al tesoro per bambini,<br />
               <span className="text-primary">pronte da stampare</span><br />
               in 15 minuti
