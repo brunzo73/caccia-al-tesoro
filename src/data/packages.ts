@@ -1,8 +1,8 @@
 // Contenuti della landing: unico punto da modificare per testi, prezzi e immagini.
-import animalsCover from "@/assets/animali-del-bosco.png.asset.json";
-import dinosaursCover from "@/assets/dinosauri-in-azione.png.asset.json";
-import agentsCover from "@/assets/agenti-segreti.png.asset.json";
-import mysteryCover from "@/assets/mystery-party.png.asset.json";
+
+// Copertine per la hero (una per fascia d'età): sono la prima pagina vera dei
+// rispettivi kit PDF, rasterizzata ad alta risoluzione da Google Drive e
+// salvata in public/images/covers/. Rigenerarle con pdf2image se il PDF cambia.
 
 // Nome del brand: cambiando questa riga si aggiorna tutto il sito.
 export const brand = {
@@ -22,10 +22,10 @@ export type Package = {
 };
 
 export const ageGroups = [
-  { label: "3-4 anni", value: "3-4", emoji: "🐣", cover: animalsCover.url, featuredSlug: "animali-del-bosco" },
-  { label: "5-7 anni", value: "5-7", emoji: "🌟", cover: dinosaursCover.url, featuredSlug: "dinosauri-in-azione" },
-  { label: "8-10 anni", value: "8-10", emoji: "🔍", cover: agentsCover.url, featuredSlug: "agenti-segreti" },
-  { label: "11+ anni", value: "11+", emoji: "🚀", cover: mysteryCover.url, featuredSlug: "mystery-party" },
+  { label: "3-4 anni", value: "3-4", emoji: "🐣", cover: "/images/covers/animali-del-bosco.png", featuredSlug: "animali-del-bosco" },
+  { label: "5-7 anni", value: "5-7", emoji: "🌟", cover: "/images/covers/dinosauri-in-azione.png", featuredSlug: "dinosauri-in-azione" },
+  { label: "8-10 anni", value: "8-10", emoji: "🔍", cover: "/images/covers/agenti-segreti.png", featuredSlug: "agenti-segreti" },
+  { label: "11+ anni", value: "11+", emoji: "🚀", cover: "/images/covers/mystery-party.png", featuredSlug: "mystery-party" },
 ];
 
 // 16 avventure: per ogni fascia d'età 2 per la casa e 2 per l'aperto.

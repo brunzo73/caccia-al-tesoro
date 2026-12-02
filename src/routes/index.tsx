@@ -111,7 +111,7 @@ function Index() {
   return (
     <>
       {/* 1. HERO */}
-      <Band className="py-6! sm:py-10!" confetti>
+      <Band className="py-6! sm:py-10!" tone="muted" confetti>
         <div className="grid items-center gap-5 md:grid-cols-[1.25fr_1fr] md:gap-12">
           <div className="text-left">
             <h1 className="text-2xl leading-tight font-extrabold sm:text-4xl">
@@ -474,9 +474,9 @@ function HeroMockup() {
         <Link key={group.value} to="/catalogo" search={{ eta: group.value }}
           aria-label={`Scopri i kit ${group.label}`}
           className="group flex flex-col items-center gap-2 rounded-lg outline-offset-4 transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none">
-          <div className="age-cover w-24 rounded-lg bg-card p-1.5 sm:w-36">
+          <div className="w-28 overflow-hidden rounded-2xl bg-card shadow-[0_8px_20px_-6px_rgba(19,22,56,0.35)] sm:w-40">
             <img src={group.cover} alt={`Copertina ${getPackage(group.featuredSlug)?.title ?? group.label}`}
-              width={105} height={153} className="aspect-[105/153] w-full object-contain" />
+              width={520} height={751} className="aspect-[520/751] w-full object-cover" />
           </div>
           <span className={`rounded-full px-3 py-1 text-xs leading-none font-extrabold sm:text-sm ${badgeClasses[index] ?? "bg-primary text-primary-foreground"}`}>
             {group.label}
