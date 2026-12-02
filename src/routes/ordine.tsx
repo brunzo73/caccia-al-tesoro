@@ -15,6 +15,10 @@ type Search = { offerta?: string | undefined; tema?: string | undefined; eta?: s
 
 const str = (v: unknown) => (typeof v === "string" ? v : undefined);
 
+// Stesso controllo (semplice) usato lato server in checkout.functions.ts, solo
+// per dare un feedback immediato prima di contattare Stripe.
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export const Route = createFileRoute("/ordine")({
   validateSearch: (s: Record<string, unknown>): Search => ({
     offerta: str(s["offerta"]),
@@ -37,6 +41,9 @@ function Ordine() {
   const search = Route.useSearch();
   const [isRedirecting, setIsRedirecting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [email, setEmail] = useState("");
+  const [emailTouched, setEmailTouched] = useState(false);
+  const emailValid = EMAIL_RE.test(email.trim());
   const offer = getOffer(search.offerta ?? "") ?? offers[1]!;
   const age = ageGroups.find((g) => g.value === search.eta);
   const single = getPackage(search.tema ?? "");
@@ -54,6 +61,8 @@ function Ordine() {
   const incomplete = kits.length === 0;
 
   const handlePay = async () => {
+    setEmailTouched(true);
+    if (!emailValid) return;
     setErrorMessage(null);
     setIsRedirecting(true);
     try {
@@ -63,6 +72,7 @@ function Ordine() {
           tema: search.tema,
           eta: search.eta,
           origin: window.location.origin,
+          email: email.trim(),
         },
       });
       window.location.href = result.url;
@@ -126,6 +136,32 @@ function Ordine() {
           <span className="font-bold">Totale</span>
           <span className="font-display text-4xl font-extrabold">{euro(offer.price)}</span>
         </div>
+      </div>
+
+      <div className="card-fun mt-6 p-6">
+        <label htmlFor="email" className="block font-bold">
+          La tua email
+        </label>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Ti mandiamo subito qui i link per scaricare i tuoi PDF: controllala bene prima di
+          continuare.
+        </p>
+        <input
+          id="email"
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          placeholder="tunome@esempio.com"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          onBlur={() => setEmailTouched(true)}
+          className="field mt-3"
+        />
+        {emailTouched && !emailValid && (
+          <p className="mt-2 text-sm font-bold text-destructive">
+            Inserisci un indirizzo email valido.
+          </p>
+        )}
       </div>
 
       <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">

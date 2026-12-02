@@ -8,14 +8,25 @@ type CheckoutInput = {
   eta?: string;
   /** window.location.origin from the browser, to build absolute redirect URLs. */
   origin: string;
+  /** Raccolta sul nostro sito (pagina /ordine), non sulla pagina Stripe: evita che
+   * l'autocompilazione del browser o di Stripe Link sostituisca l'email scritta
+   * dal cliente senza che se ne accorga. */
+  email: string;
 };
 
+// Controllo semplice lato server: niente di sofisticato, basta scartare input
+// palesemente non un'email prima di passarla a Stripe.
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 function isCheckoutInput(data: unknown): data is CheckoutInput {
+  const d = data as Record<string, unknown>;
   return (
     typeof data === "object" &&
     data !== null &&
-    typeof (data as Record<string, unknown>)["offerta"] === "string" &&
-    typeof (data as Record<string, unknown>)["origin"] === "string"
+    typeof d["offerta"] === "string" &&
+    typeof d["origin"] === "string" &&
+    typeof d["email"] === "string" &&
+    EMAIL_RE.test(d["email"])
   );
 }
 
@@ -29,7 +40,7 @@ function isCheckoutInput(data: unknown): data is CheckoutInput {
 export const createCheckoutSession = createServerFn({ method: "POST" })
   .validator((data: unknown) => {
     if (!isCheckoutInput(data)) {
-      throw new Error("Richiesta di pagamento non valida.");
+      throw new Error("Email non valida o richiesta di pagamento non valida.");
     }
     return data;
   })
@@ -53,6 +64,11 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
 
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
+      // Precompila e blocca il campo email sulla pagina Stripe con quella scritta
+      // dal cliente sul nostro sito: Stripe Checkout mostra il campo come
+      // di sola lettura quando riceve customer_email, quindi l'autocompilazione
+      // del browser (o di Stripe Link) non può più sovrascriverlo.
+      customer_email: data.email,
       line_items: [
         {
           price_data: {
