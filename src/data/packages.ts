@@ -1,4 +1,8 @@
 // Contenuti della landing: unico punto da modificare per testi, prezzi e immagini.
+import animalsCover from "@/assets/animali-del-bosco.png.asset.json";
+import dinosaursCover from "@/assets/dinosauri-in-azione.png.asset.json";
+import agentsCover from "@/assets/agenti-segreti.png.asset.json";
+import mysteryCover from "@/assets/mystery-party.png.asset.json";
 
 // Nome del brand: cambiando questa riga si aggiorna tutto il sito.
 export const brand = {
@@ -18,10 +22,10 @@ export type Package = {
 };
 
 export const ageGroups = [
-  { label: "3-4 anni", value: "3-4", emoji: "🐣" },
-  { label: "5-7 anni", value: "5-7", emoji: "🌟" },
-  { label: "8-10 anni", value: "8-10", emoji: "🔍" },
-  { label: "11+ anni", value: "11+", emoji: "🚀" },
+  { label: "3-4 anni", value: "3-4", emoji: "🐣", cover: animalsCover.url, featuredSlug: "animali-del-bosco" },
+  { label: "5-7 anni", value: "5-7", emoji: "🌟", cover: dinosaursCover.url, featuredSlug: "dinosauri-in-azione" },
+  { label: "8-10 anni", value: "8-10", emoji: "🔍", cover: agentsCover.url, featuredSlug: "agenti-segreti" },
+  { label: "11+ anni", value: "11+", emoji: "🚀", cover: mysteryCover.url, featuredSlug: "mystery-party" },
 ];
 
 // 16 avventure: per ogni fascia d'età 2 per la casa e 2 per l'aperto.

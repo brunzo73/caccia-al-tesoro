@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
   ageGroups,
+  brand,
   euro,
   getOffer,
   getPackage,
@@ -23,11 +24,13 @@ export const Route = createFileRoute("/ordine")({
   }),
   head: () => ({
     meta: [
-      { title: "Riepilogo dell'ordine" },
+      { title: `Riepilogo dell'ordine | ${brand.name}` },
       { name: "description", content: "Controlla il tuo pacchetto e completa l'acquisto." },
-      { property: "og:title", content: "Riepilogo dell'ordine" },
+      { property: "og:title", content: `Riepilogo dell'ordine | ${brand.name}` },
       { property: "og:description", content: "Controlla il tuo pacchetto e completa l'acquisto." },
       { name: "robots", content: "noindex" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Ordine,

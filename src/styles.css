@@ -32,6 +32,10 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-age-toddler: var(--age-toddler);
+  --color-age-child: var(--age-child);
+  --color-age-junior: var(--primary);
+  --color-age-teen: var(--foreground);
 }
 
 :root {
@@ -57,6 +61,15 @@
   --border: #131638; /* bordi cartoon in blu notte */
   --input: #d9d8e6;
   --ring: #f00078;
+  --age-toddler: #00a8d0;
+  --age-child: #ffa900;
+  --cover-border: #e5ddec;
+  --cover-shadow: 0 5px 12px #13163814;
+}
+
+.age-cover {
+  border: 1px solid var(--cover-border);
+  box-shadow: var(--cover-shadow);
 }
 
 @layer base {

@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep age-category previews and their cover asset pointers in the shared package data; the home and catalog must use the same age values to avoid mismatched links.
+- Use the `/catalogo` route with validated optional `eta` search state for age categories; this preserves shareable links without changing checkout behavior.

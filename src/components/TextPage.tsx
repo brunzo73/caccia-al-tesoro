@@ -1,3 +1,5 @@
+import { brand } from "@/data/packages";
+
 export function TextPage({ title }: { title: string }) {
   return (
     <div className="mx-auto max-w-2xl px-4 py-10">
@@ -18,9 +20,11 @@ export function TextPage({ title }: { title: string }) {
 
 export const textHead = (title: string, description: string) => () => ({
   meta: [
-    { title },
-    { name: "description", content: description },
-    { property: "og:title", content: title },
-    { property: "og:description", content: description },
+    { title: `${title} | ${brand.name}` },
+    { name: "description", content: `${description} — ${brand.name}, cacce al tesoro in PDF.` },
+    { property: "og:title", content: `${title} | ${brand.name}` },
+    { property: "og:description", content: `${description} — ${brand.name}, cacce al tesoro in PDF.` },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
   ],
 });
