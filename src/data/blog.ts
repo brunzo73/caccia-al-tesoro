@@ -5,6 +5,7 @@
 
 import type { ComponentType } from "react";
 import { CacciaAlTesoroInCasa } from "@/content/blog/caccia-al-tesoro-in-casa";
+import { GiochiCompleanno5AnniSenzaAnimatore } from "@/content/blog/giochi-compleanno-5-anni-senza-animatore";
 
 export type BlogPost = {
   slug: string;
@@ -27,6 +28,15 @@ export const posts: BlogPost[] = [
     publishedAt: "2026-11-23",
     readingMinutes: 6,
     Content: CacciaAlTesoroInCasa,
+  },
+  {
+    slug: "giochi-compleanno-5-anni-senza-animatore",
+    title: "Giochi per una festa di compleanno da 5 anni senza animatore",
+    description:
+      "A 5 anni i bambini seguono le regole al volo e amano le storie: ecco i giochi di gruppo che funzionano davvero per un compleanno senza animatore, con tempi ed errori da evitare.",
+    publishedAt: "2026-12-01",
+    readingMinutes: 6,
+    Content: GiochiCompleanno5AnniSenzaAnimatore,
   },
 ];
 

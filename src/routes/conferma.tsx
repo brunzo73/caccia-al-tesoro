@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { getOrderEmail } from "@/lib/order-confirmation.functions";
+import { brand } from "@/data/packages";
 
 type Search = { session_id?: string | undefined };
 
@@ -18,11 +19,13 @@ export const Route = createFileRoute("/conferma")({
   },
   head: () => ({
     meta: [
-      { title: "Ordine confermato" },
+      { title: `Ordine confermato | ${brand.name}` },
       { name: "description", content: "Conferma dell'ordine della caccia al tesoro." },
-      { property: "og:title", content: "Ordine confermato" },
+      { property: "og:title", content: `Ordine confermato | ${brand.name}` },
       { property: "og:description", content: "Conferma dell'ordine della caccia al tesoro." },
       { name: "robots", content: "noindex" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Conferma,

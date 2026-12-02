@@ -1,7 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Pricing } from "@/components/Pricing";
-import { faqs, photos, reviews } from "@/data/packages";
+import { Button } from "@/components/ui/button";
+import { ageGroups, faqs, getPackage, photos, reviews } from "@/data/packages";
 
 const TITLE = "Caccia al tesoro pronta in 15 minuti: kit PDF per feste di bambini";
 const DESCRIPTION =
@@ -14,6 +15,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: DESCRIPTION },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,
@@ -108,62 +111,35 @@ function Index() {
   return (
     <>
       {/* 1. HERO */}
-      <Band className="pt-8 sm:pt-12" confetti>
-        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr]">
-          <div className="text-center lg:text-left">
-            <h1 className="text-balance text-4xl font-extrabold sm:text-5xl">
-              Organizza una caccia al tesoro memorabile{" "}
-              <span className="text-primary">in 15 minuti</span>, senza spostare un mobile e senza
-              spendere nulla per l'animazione
+      <Band className="py-6! sm:py-10!">
+        <div className="grid items-center gap-5 md:grid-cols-[1.25fr_1fr] md:gap-12">
+          <div className="text-left">
+            <h1 className="font-sans text-2xl leading-tight font-extrabold sm:text-4xl">
+              Cacce al tesoro per bambini,<br />
+              <span className="text-primary">pronte da stampare</span><br />
+              in 15 minuti
             </h1>
-            <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground lg:mx-0">
-              Kit completi in PDF pronti all'uso, divisi per età (dai 3 agli 11 anni).
+            <p className="mt-3 max-w-md text-sm font-bold text-muted-foreground sm:mt-5 sm:text-base">
+              16 kit PDF per feste di compleanno, divisi per età.<br />
+              Scarichi, stampi, e la festa è organizzata.
             </p>
-            <a
-              href="#pacchetti"
-              className="btn mt-7 bg-primary px-8 py-4 text-lg text-primary-foreground"
-            >
-              Scopri i Pacchetti Festa
-            </a>
-            <ul className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-bold lg:justify-start">
-              <li>⚡ Download istantaneo</li>
-              <li>🖨️ Stampi a casa su fogli A4</li>
-              <li>🎒 16 avventure dai 3 agli 11+ anni</li>
+            <Button asChild className="btn mt-4 h-auto min-w-52 rounded-full border-0 bg-primary px-7 py-3 text-base font-extrabold text-primary-foreground sm:mt-6">
+              <Link to="/catalogo" search={{}}>Scegli il tuo kit</Link>
+            </Button>
+            <ul className="mt-4 space-y-1 text-sm font-extrabold sm:mt-6 sm:space-y-2">
+              {["Download immediato", "Stampi a casa su fogli A4", "4 fasce d’età, dai 3 agli 11+ anni", "4 cacce per fascia d’età: 2 outdoor e 2 indoor"].map((text) => (
+                <li key={text} className="flex items-center gap-2">
+                  <span aria-hidden className="size-2.5 shrink-0 rounded-full bg-primary" />
+                  {text}
+                </li>
+              ))}
             </ul>
           </div>
           <HeroMockup />
         </div>
       </Band>
 
-      {/* 2. IL PROBLEMA */}
-      <Band tone="muted">
-        <Heading kicker="Ti suona familiare?">
-          Organizzare la festa non dovrebbe costarti tre serate
-        </Heading>
-        <div className="mt-10 grid items-center gap-8 lg:grid-cols-[1fr_1.4fr]">
-          <Photo
-            src={photos.stress}
-            emoji="😩"
-            caption="Mezzanotte, venti schede aperte"
-            tone="dark"
-          />
-          <ul className="space-y-4">
-            {pains.map((p) => (
-              <li key={p.t} className="pop flex gap-4 rounded-3xl bg-card p-5">
-                <span className="text-4xl" aria-hidden>
-                  {p.e}
-                </span>
-                <div>
-                  <h3 className="text-xl font-extrabold">{p.t}</h3>
-                  <p className="mt-1 text-muted-foreground">{p.d}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Band>
-
-      {/* 3. LA SOLUZIONE IN 3 PASSI */}
+      {/* 2. LA SOLUZIONE IN 3 PASSI */}
       <Band id="come-funziona">
         <Heading kicker="Come funziona">Dal download al tesoro in 3 passi</Heading>
         <p className="mx-auto mt-4 max-w-xl text-center text-lg text-muted-foreground">
@@ -198,6 +174,34 @@ function Index() {
             </li>
           ))}
         </ol>
+      </Band>
+
+      {/* 3. IL PROBLEMA */}
+      <Band tone="muted">
+        <Heading kicker="Ti suona familiare?">
+          Organizzare la festa non dovrebbe costarti tre serate
+        </Heading>
+        <div className="mt-10 grid items-center gap-8 lg:grid-cols-[1fr_1.4fr]">
+          <Photo
+            src={photos.stress}
+            emoji="😩"
+            caption="Mezzanotte, venti schede aperte"
+            tone="dark"
+          />
+          <ul className="space-y-4">
+            {pains.map((p) => (
+              <li key={p.t} className="pop flex gap-4 rounded-3xl bg-card p-5">
+                <span className="text-4xl" aria-hidden>
+                  {p.e}
+                </span>
+                <div>
+                  <h3 className="text-xl font-extrabold">{p.t}</h3>
+                  <p className="mt-1 text-muted-foreground">{p.d}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Band>
 
       {/* 4. ANTEPRIMA */}
@@ -456,29 +460,29 @@ function Photo({
   );
 }
 
-/** Anteprima del kit Dinosauri in azione: copertina, storia, carte-indizio e diploma. */
+/** Ogni copertina apre il catalogo della rispettiva fascia d'età. */
 function HeroMockup() {
-  const pages = [
-    { src: "/images/kit/dino-copertina.jpg", caption: "Copertina" },
-    { src: "/images/kit/dino-storia.jpg", caption: "Storia a capitoli" },
-    { src: "/images/kit/dino-carte.jpg", caption: "Carte-indizio da stampare" },
-    { src: "/images/kit/dino-diploma.jpg", caption: "Diploma incluso" },
+  const badgeClasses = [
+    "bg-age-toddler text-primary-foreground",
+    "bg-age-child text-primary-foreground",
+    "bg-age-junior text-primary-foreground",
+    "bg-age-teen text-background",
   ];
   return (
-    <div
-      className="pop mx-auto grid aspect-[5/4] w-full max-w-lg grid-cols-2 gap-2 rounded-[2rem] bg-white/50 p-2"
-      role="img"
-      aria-label="Il kit Dinosauri in azione: copertina, storia e carte-indizio da stampare, con diploma incluso"
-    >
-      {pages.map((page) => (
-        <img
-          key={page.src}
-          src={page.src}
-          alt={page.caption}
-          loading="lazy"
-          className="h-full w-full rounded-2xl object-cover object-top"
-        />
+    <nav aria-label="Scegli i kit per età" className="mx-auto grid w-full max-w-sm grid-cols-2 justify-items-center gap-x-6 gap-y-3 sm:gap-y-5 md:ml-auto md:mr-0">
+      {ageGroups.map((group, index) => (
+        <Link key={group.value} to="/catalogo" search={{ eta: group.value }}
+          aria-label={`Scopri i kit ${group.label}`}
+          className="group flex flex-col items-center gap-2 rounded-lg outline-offset-4 transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none">
+          <div className="age-cover w-24 rounded-lg bg-card p-1.5 sm:w-36">
+            <img src={group.cover} alt={`Copertina ${getPackage(group.featuredSlug)?.title ?? group.label}`}
+              width={105} height={153} className="aspect-[105/153] w-full object-contain" />
+          </div>
+          <span className={`rounded-full px-3 py-1 text-xs leading-none font-extrabold sm:text-sm ${badgeClasses[index] ?? "bg-primary text-primary-foreground"}`}>
+            {group.label}
+          </span>
+        </Link>
       ))}
-    </div>
+    </nav>
   );
 }
