@@ -27,6 +27,9 @@ export const ageGroups = [
   { label: "8-10 anni", value: "8-10", emoji: "🔍", cover: "/images/covers/agenti-segreti.png", featuredSlug: "agenti-segreti" },
   { label: "11+ anni", value: "11+", emoji: "🚀", cover: "/images/covers/mystery-party.png", featuredSlug: "mystery-party" },
 ];
+// Nota: ageGroups.cover coincide sempre con getKitCover(featuredSlug); tenuto
+// come stringa esplicita per compatibilità col resto del codice che legge
+// group.cover direttamente (es. l'immagine nella hero).
 
 // 16 avventure: per ogni fascia d'età 2 per la casa e 2 per l'aperto.
 export const packages: Package[] = [
@@ -166,6 +169,13 @@ export const packages: Package[] = [
 
 export const getPackage = (slug: string) => packages.find((p) => p.slug === slug);
 export const packagesByAge = (age: string) => packages.filter((p) => p.ageRange === age);
+
+/**
+ * Copertina reale del kit: la prima pagina del suo PDF, rasterizzata ad alta
+ * risoluzione da Google Drive e salvata in public/images/covers/<slug>.png
+ * (un file per ciascuno dei 16 kit). Rigenerarla con pdf2image se il PDF cambia.
+ */
+export const getKitCover = (slug: string) => `/images/covers/${slug}.png`;
 
 // ── Offerta ────────────────────────────────────────────────────────────────
 

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { ageGroups, brand, euro, getOffer, packages, packagesByAge } from "@/data/packages";
+import { ageGroups, brand, euro, getKitCover, getOffer, packages, packagesByAge } from "@/data/packages";
 
 type Search = { eta?: string | undefined };
 
@@ -61,14 +61,13 @@ function Catalogo() {
 
       <ul aria-label="Kit disponibili" className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {kits.map((kit) => {
-          const preview = ageGroups.find((group) => group.featuredSlug === kit.slug);
           return (
             <li key={kit.slug} className="flex flex-col rounded-lg border border-input bg-card p-5">
-              {preview ? (
-                <img src={preview.cover} alt={`Copertina ${kit.title}`} className="mx-auto h-40 w-auto object-contain" />
-              ) : (
-                <div className="flex h-40 items-center justify-center bg-muted text-6xl" aria-hidden>{kit.emoji}</div>
-              )}
+              <img
+                src={getKitCover(kit.slug)}
+                alt={`Copertina ${kit.title}`}
+                className="mx-auto h-40 w-auto rounded-md object-contain shadow-sm"
+              />
               <p className="mt-4 text-xs font-bold text-muted-foreground">{kit.ageRange} anni · {kit.place}</p>
               <h2 className="mt-2 text-xl font-extrabold">{kit.title}</h2>
               <p className="mt-2 flex-1 text-sm text-muted-foreground">{kit.short}</p>
