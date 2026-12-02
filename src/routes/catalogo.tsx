@@ -62,7 +62,7 @@ function Catalogo() {
       <ul aria-label="Kit disponibili" className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {kits.map((kit) => {
           return (
-            <li key={kit.slug} className="flex flex-col rounded-lg border border-input bg-card p-5">
+            <li key={kit.slug} className="flex flex-col rounded-lg border border-input bg-muted p-5">
               <img
                 src={getKitCover(kit.slug)}
                 alt={`Copertina ${kit.title}`}
