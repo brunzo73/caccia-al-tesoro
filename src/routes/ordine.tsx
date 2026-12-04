@@ -47,6 +47,8 @@ function Ordine() {
   const [email, setEmail] = useState("");
   const [emailTouched, setEmailTouched] = useState(false);
   const emailValid = EMAIL_RE.test(email.trim());
+  const [recessoAccettato, setRecessoAccettato] = useState(false);
+  const [recessoTouched, setRecessoTouched] = useState(false);
   const offer = getOffer(search.offerta ?? "") ?? offers[1]!;
   const age = ageGroups.find((g) => g.value === search.eta);
   const single = getPackage(search.tema ?? "");
@@ -65,7 +67,8 @@ function Ordine() {
 
   const handlePay = async () => {
     setEmailTouched(true);
-    if (!emailValid) return;
+    setRecessoTouched(true);
+    if (!emailValid || !recessoAccettato) return;
     setErrorMessage(null);
     setIsRedirecting(true);
     try {
@@ -76,6 +79,7 @@ function Ordine() {
           eta: search.eta,
           origin: window.location.origin,
           email: email.trim(),
+          recessoAccettato,
         },
       });
       window.location.href = result.url;
@@ -163,6 +167,31 @@ function Ordine() {
         {emailTouched && !emailValid && (
           <p className="mt-2 text-sm font-bold text-destructive">
             Inserisci un indirizzo email valido.
+          </p>
+        )}
+      </div>
+
+      <div className="card-fun mt-6 p-6">
+        <label className="flex cursor-pointer items-start gap-3">
+          <input
+            type="checkbox"
+            checked={recessoAccettato}
+            onChange={(e) => setRecessoAccettato(e.target.checked)}
+            className="mt-1 size-5 shrink-0 accent-primary"
+          />
+          <span className="text-sm text-muted-foreground">
+            Confermo di voler ricevere subito il contenuto digitale acquistato e dichiaro di aver
+            preso visione dei{" "}
+            <Link to="/termini" className="font-bold text-foreground underline">
+              Termini e condizioni
+            </Link>
+            , perdendo così il diritto di recesso di 14 giorni previsto per gli acquisti online
+            (art. 59 del Codice del Consumo).
+          </span>
+        </label>
+        {recessoTouched && !recessoAccettato && (
+          <p className="mt-2 text-sm font-bold text-destructive">
+            Devi accettare questa condizione per completare l'acquisto.
           </p>
         )}
       </div>

@@ -12,6 +12,10 @@ type CheckoutInput = {
    * l'autocompilazione del browser o di Stripe Link sostituisca l'email scritta
    * dal cliente senza che se ne accorga. */
   email: string;
+  /** Checkbox su /ordine: consenso esplicito alla perdita del diritto di recesso
+   * per contenuto digitale fornito subito (art. 59 lett. o Codice del Consumo).
+   * Deve essere true: senza non si procede al pagamento. */
+  recessoAccettato: boolean;
 };
 
 // Controllo semplice lato server: niente di sofisticato, basta scartare input
@@ -26,7 +30,8 @@ function isCheckoutInput(data: unknown): data is CheckoutInput {
     typeof d["offerta"] === "string" &&
     typeof d["origin"] === "string" &&
     typeof d["email"] === "string" &&
-    EMAIL_RE.test(d["email"])
+    EMAIL_RE.test(d["email"]) &&
+    d["recessoAccettato"] === true
   );
 }
 
@@ -40,7 +45,9 @@ function isCheckoutInput(data: unknown): data is CheckoutInput {
 export const createCheckoutSession = createServerFn({ method: "POST" })
   .validator((data: unknown) => {
     if (!isCheckoutInput(data)) {
-      throw new Error("Email non valida o richiesta di pagamento non valida.");
+      throw new Error(
+        "Email non valida, consenso alla perdita del diritto di recesso mancante, o richiesta di pagamento non valida.",
+      );
     }
     return data;
   })
@@ -90,10 +97,14 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
         ...(data.eta ? { eta: data.eta } : {}),
       }).toString()}`,
       // Read back in the webhook / confirmation step to know exactly what was bought.
+      // recessoAccettatoAt: prova, legata al pagamento, che il cliente ha espresso il
+      // consenso alla perdita del diritto di recesso prima di pagare (art. 59 lett. o
+      // Codice del Consumo) — utile in caso di contestazioni.
       metadata: {
         offerId: offer.id,
         tema: data.tema ?? "",
         eta: data.eta ?? "",
+        recessoAccettatoAt: new Date().toISOString(),
       },
     });
 
