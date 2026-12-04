@@ -74,7 +74,7 @@ const contents = [
   },
   {
     img: "/images/kit/fate-carte.jpg",
-    t: "6 prove da superare insieme",
+    t: "Tante prove da superare insieme",
     d: "Sfide fisiche e mentali adatte all'età: ogni prova superata sblocca un indizio.",
   },
   {
@@ -98,7 +98,7 @@ const reasons = [
   {
     e: "🤝",
     t: "Si gioca tutti insieme",
-    d: "Niente squadre e nessun perdente: il gruppo collabora e alla fine ogni bambino riceve il suo diploma.",
+    d: "Tutti giocano e nessuno perde: il gruppo collabora e alla fine ogni bambino riceve il suo diploma.",
   },
   {
     e: "🎯",
@@ -317,7 +317,7 @@ function Index() {
           </h2>
           <p className="mt-4 text-lg">
             Storia, prove, indizi e diplomi sono già fatti. Con il Pack Età hai 4 avventure, 2 per
-            la casa e 2 per l'aperto: qualunque tempo faccia, la festa è salva.
+            la casa e 2 per l'aperto: qualunque sia il meteo, la festa è salva.
           </p>
           <a href="#pacchetti" className="btn mt-7 bg-accent px-8 py-4 text-lg text-foreground">
             Sblocca i 4 Kit Età a 24,90 €
