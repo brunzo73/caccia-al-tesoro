@@ -139,8 +139,36 @@ function Index() {
         </div>
       </Band>
 
-      {/* 2. LA SOLUZIONE IN 3 PASSI */}
-      <Band id="come-funziona">
+      {/* 2. IL PROBLEMA */}
+      <Band>
+        <Heading kicker="Ti suona familiare?">
+          Organizzare la festa non dovrebbe costarti tre serate
+        </Heading>
+        <div className="mt-10 grid items-center gap-8 lg:grid-cols-[1fr_1.4fr]">
+          <Photo
+            src={photos.stress}
+            emoji="😩"
+            caption="Mezzanotte, venti schede aperte"
+            tone="dark"
+          />
+          <ul className="space-y-4">
+            {pains.map((p) => (
+              <li key={p.t} className="pop flex gap-4 rounded-3xl bg-card p-5">
+                <span className="text-4xl" aria-hidden>
+                  {p.e}
+                </span>
+                <div>
+                  <h3 className="text-xl font-extrabold">{p.t}</h3>
+                  <p className="mt-1 text-muted-foreground">{p.d}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Band>
+
+      {/* 3. LA SOLUZIONE IN 3 PASSI */}
+      <Band tone="muted" id="come-funziona">
         <Heading kicker="Come funziona">Dal download al tesoro in 3 passi</Heading>
         <p className="mx-auto mt-4 max-w-xl text-center text-lg text-muted-foreground">
           Hai già tutto: la storia, le prove, gli indizi e i diplomi. A te resta solo la parte
@@ -174,34 +202,6 @@ function Index() {
             </li>
           ))}
         </ol>
-      </Band>
-
-      {/* 3. IL PROBLEMA */}
-      <Band tone="muted">
-        <Heading kicker="Ti suona familiare?">
-          Organizzare la festa non dovrebbe costarti tre serate
-        </Heading>
-        <div className="mt-10 grid items-center gap-8 lg:grid-cols-[1fr_1.4fr]">
-          <Photo
-            src={photos.stress}
-            emoji="😩"
-            caption="Mezzanotte, venti schede aperte"
-            tone="dark"
-          />
-          <ul className="space-y-4">
-            {pains.map((p) => (
-              <li key={p.t} className="pop flex gap-4 rounded-3xl bg-card p-5">
-                <span className="text-4xl" aria-hidden>
-                  {p.e}
-                </span>
-                <div>
-                  <h3 className="text-xl font-extrabold">{p.t}</h3>
-                  <p className="mt-1 text-muted-foreground">{p.d}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
       </Band>
 
       {/* 4. ANTEPRIMA */}
