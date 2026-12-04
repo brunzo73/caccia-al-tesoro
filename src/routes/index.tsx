@@ -144,22 +144,22 @@ function Index() {
         <Heading kicker="Ti suona familiare?">
           Organizzare la festa non dovrebbe costarti tre serate
         </Heading>
-        <div className="mt-10 grid items-center gap-8 lg:grid-cols-[1fr_1.4fr]">
+        <div className="mt-10 grid items-center gap-8 lg:grid-cols-[1.3fr_1fr]">
           <Photo
             src={photos.stress}
             emoji="😩"
             caption="Mezzanotte, venti schede aperte"
             tone="dark"
           />
-          <ul className="space-y-4">
+          <ul className="space-y-3">
             {pains.map((p) => (
-              <li key={p.t} className="pop flex gap-4 rounded-3xl bg-card p-5">
-                <span className="text-4xl" aria-hidden>
+              <li key={p.t} className="pop flex gap-3 rounded-2xl bg-card p-4">
+                <span className="text-3xl" aria-hidden>
                   {p.e}
                 </span>
                 <div>
-                  <h3 className="text-xl font-extrabold">{p.t}</h3>
-                  <p className="mt-1 text-muted-foreground">{p.d}</p>
+                  <h3 className="text-lg font-extrabold">{p.t}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">{p.d}</p>
                 </div>
               </li>
             ))}
