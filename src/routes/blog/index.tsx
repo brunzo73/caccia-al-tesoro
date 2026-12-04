@@ -37,7 +37,7 @@ function BlogIndex() {
             <Link
               to="/blog/$slug"
               params={{ slug: post.slug }}
-              className="card-fun block p-6 transition-transform hover:-translate-y-0.5"
+              className="card-fun block bg-muted! p-6 transition-transform hover:-translate-y-0.5"
             >
               <p className="text-sm font-bold text-muted-foreground">
                 {formatDate(post.publishedAt)} · {post.readingMinutes} min di lettura
