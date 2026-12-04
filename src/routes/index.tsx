@@ -26,17 +26,17 @@ const pains = [
   {
     e: "🌙",
     t: "Le serate perse nel fai-da-te",
-    d: "Ore su Google e Pinterest a cercare indovinelli sconclusionati, senza una storia che li tenga insieme. E al giorno della festa arrivi già esausta.",
+    d: "Ore a cercare in rete indovinelli sconclusionati, senza una storia che li tenga insieme, per poi arrivare al giorno della festa già esausti.",
   },
   {
     e: "💸",
     t: "Evitare i costi per l'animazione",
-    d: "150-250 € per due ore di animazione, con la solita cassa bluetooth e i soliti giochi. E il dubbio che i bambini non si lascino coinvolgere.",
+    d: "Le solite animazioni, con la solita cassa bluetooth e i soliti giochi. E il dubbio che i bambini non si lascino coinvolgere.",
   },
   {
     e: "🌧️",
     t: "L'ansia del meteo, senza piano B",
-    d: "Hai organizzato tutto al parco e il cielo si copre. Dieci bambini chiusi in salotto e nessuna idea di come tenerli occupati.",
+    d: "Hai organizzato tutto al parco e il cielo si copre. Tutti i bambini chiusi in salotto e nessuna idea di come tenerli occupati.",
   },
 ];
 
@@ -51,7 +51,7 @@ const steps = [
     e: "✂️",
     photo: photos.passo2,
     t: "Stampa e ritaglia in 10 minuti",
-    d: "Basta una normale stampante A4. Poi scrivi a penna il nome del festeggiato sui diplomi: è il tocco che li rende suoi.",
+    d: "Basta una normale stampante A4. Poi scrivi a penna i nomi dei protagonisti sui diplomi: è il tocco che li rende unici.",
   },
   {
     e: "🗺️",
