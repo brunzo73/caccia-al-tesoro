@@ -310,7 +310,7 @@ export const faqs = [
   },
   {
     q: "Quanti bambini possono giocare?",
-    a: "Da 2 fino a un gruppo numeroso. Si gioca tutti insieme, senza squadre: nessuno perde e alla fine ogni bambino riceve il suo diploma.",
+    a: "Da 2 fino a un gruppo numeroso. Si gioca tutti insieme: nessuno perde e alla fine ogni bambino riceve il suo diploma.",
   },
   {
     q: "E se piove?",
@@ -318,6 +318,6 @@ export const faqs = [
   },
   {
     q: "Come funziona per i rimborsi e l'assistenza?",
-    a: "Trattandosi di file digitali scaricabili all'istante, non è previsto il rimborso dopo il download. Per qualsiasi difficoltà con la stampa o con i file, scrivici: ti rispondiamo via email per aiutarti a far riuscire la festa.",
+    a: "Trattandosi di file digitali scaricabili all'istante, non è previsto il rimborso dopo il download. Per qualsiasi difficoltà con la stampa o con i file compila il form nella sezione contatti: ti rispondiamo via email per aiutarti a far riuscire la festa.",
   },
 ];
