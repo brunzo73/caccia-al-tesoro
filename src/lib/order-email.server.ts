@@ -1,29 +1,13 @@
 import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
-import { Resend } from "resend";
 import kitFiles from "@/data/kit-files.json";
 import { LOGO_MISTEROINFESTA_BASE64 } from "@/data/logo-misteroinfesta-base64";
 import type { Package } from "@/data/packages";
+import { fromAddress, resendClient } from "@/lib/resend.server";
 
 // Brand colors, matching src/routes/__root.tsx / the generated kit PDFs.
 const BLU_NOTTE = rgb(0x1a / 255, 0x1a / 255, 0x2e / 255);
 const ROSA = rgb(0xe9 / 255, 0x1e / 255, 0x8c / 255);
 const GRIGIO = rgb(0x37 / 255, 0x47 / 255, 0x4f / 255);
-
-function resendClient() {
-  const apiKey = process.env["RESEND_API_KEY"];
-  if (!apiKey) {
-    throw new Error(
-      "RESEND_API_KEY non impostata. In locale: .env. Su Netlify: Environment variables.",
-    );
-  }
-  return new Resend(apiKey);
-}
-
-function fromAddress(): string {
-  // Overridable so we can test against Resend's own sandbox sender before
-  // misteroinfesta.it is verified as a sending domain.
-  return process.env["EMAIL_FROM"] ?? "MisteroInFesta <ordini@misteroinfesta.it>";
-}
 
 /**
  * Builds a one-page "thank you" PDF with a personal message and the direct
