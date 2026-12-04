@@ -112,21 +112,21 @@ function Index() {
     <>
       {/* 1. HERO */}
       <Band className="py-6! sm:py-10!" tone="muted" confetti>
-        <div className="grid items-center gap-5 md:grid-cols-[1.25fr_1fr] md:gap-12">
+        <div className="card-fun grid items-center gap-6 p-6 md:grid-cols-[1.25fr_1fr] md:gap-12 md:p-10">
           <div className="text-left">
-            <h1 className="text-2xl leading-tight font-extrabold sm:text-4xl">
+            <h1 className="text-3xl leading-tight font-extrabold sm:text-4xl">
               Cacce al tesoro per bambini,<br />
               <span className="text-primary">pronte da stampare</span><br />
               in 15 minuti
             </h1>
-            <p className="mt-3 max-w-md text-sm font-bold text-muted-foreground sm:mt-5 sm:text-base">
+            <p className="mt-4 max-w-md text-lg font-bold text-muted-foreground sm:mt-5">
               16 kit PDF per feste di compleanno, divisi per età.<br />
               Scarichi, stampi, e la festa è organizzata.
             </p>
-            <Button asChild className="btn mt-4 h-auto min-w-52 rounded-full border-0 bg-primary px-7 py-3 text-base font-extrabold text-primary-foreground sm:mt-6">
+            <Button asChild className="btn mt-5 h-auto min-w-52 rounded-full border-0 bg-primary px-7 py-3 text-lg font-extrabold text-primary-foreground sm:mt-6">
               <Link to="/catalogo" search={{}}>Scegli il tuo kit</Link>
             </Button>
-            <ul className="mt-4 space-y-1 text-sm font-extrabold sm:mt-6 sm:space-y-2">
+            <ul className="mt-5 space-y-2 text-lg font-extrabold sm:mt-6">
               {["Download immediato", "Stampi a casa su fogli A4", "4 fasce d’età, dai 3 agli 11+ anni", "4 cacce per fascia d’età: 2 outdoor e 2 indoor"].map((text) => (
                 <li key={text} className="flex items-center gap-2">
                   <span aria-hidden className="size-2.5 shrink-0 rounded-full bg-primary" />
