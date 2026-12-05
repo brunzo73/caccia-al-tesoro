@@ -115,8 +115,8 @@ function Index() {
         <div className="card-fun grid items-center gap-6 p-6 md:grid-cols-[1.25fr_1fr] md:gap-12 md:p-10">
           <div className="text-left">
             <h1 className="text-3xl leading-tight font-extrabold sm:text-4xl">
-              Cacce al tesoro per bambini,<br />
-              <span className="text-primary">pronte da stampare</span><br />
+              La tua caccia al tesoro per bambini,<br />
+              <span className="text-primary">pronta</span><br />
               in 15 minuti
             </h1>
             <p className="mt-4 max-w-md text-lg font-bold text-muted-foreground sm:mt-5">
