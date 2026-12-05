@@ -116,8 +116,7 @@ function Index() {
           <div className="text-left">
             <h1 className="text-3xl leading-tight font-extrabold sm:text-4xl">
               La tua caccia al tesoro per bambini,<br />
-              <span className="text-primary">pronta</span><br />
-              in 15 minuti
+              <span className="text-primary">pronta in 15 minuti</span><br />
             </h1>
             <p className="mt-4 max-w-md text-lg font-bold text-muted-foreground sm:mt-5">
               16 kit PDF per feste di compleanno, divisi per età.<br />
