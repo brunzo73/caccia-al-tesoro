@@ -73,17 +73,12 @@ const contents = [
     d: "Da leggere ad alta voce, con un cattivo simpatico che tiene i bambini incollati.",
   },
   {
-    img: "/images/kit/fate-carte.jpg",
-    t: "Tante prove da superare insieme",
-    d: "Sfide fisiche e mentali adatte all'età: ogni prova superata sblocca un indizio.",
-  },
-  {
-    img: "/images/kit/pirati-carte.jpg",
+    img: "/images/kit/scienziati-mappa.jpg",
     t: "Carte-indizio illustrate",
     d: "A colori, con la linea tratteggiata per ritagliarle in un attimo.",
   },
   {
-    img: "/images/kit/dino-diploma.jpg",
+    img: "/images/kit/scienziati-diploma.jpg",
     t: "Diplomi finali",
     d: "Uno per ogni partecipante, da compilare a mano e portare a casa.",
   },
