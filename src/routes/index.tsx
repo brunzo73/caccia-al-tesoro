@@ -26,17 +26,17 @@ const pains = [
   {
     e: "🌙",
     t: "Le serate perse nel fai-da-te",
-    d: "Ore su Google e Pinterest a cercare indovinelli sconclusionati, senza una storia che li tenga insieme. E al giorno della festa arrivi già esausta.",
+    d: "Ore a cercare in rete indovinelli sconclusionati, senza una storia che li tenga insieme, per poi arrivare al giorno della festa già esausti.",
   },
   {
     e: "💸",
     t: "Evitare i costi per l'animazione",
-    d: "150-250 € per due ore di animazione, con la solita cassa bluetooth e i soliti giochi. E il dubbio che i bambini non si lascino coinvolgere.",
+    d: "Le solite animazioni, con la solita cassa bluetooth e i soliti giochi. E il dubbio che i bambini non si lascino coinvolgere.",
   },
   {
     e: "🌧️",
     t: "L'ansia del meteo, senza piano B",
-    d: "Hai organizzato tutto al parco e il cielo si copre. Dieci bambini chiusi in salotto e nessuna idea di come tenerli occupati.",
+    d: "Hai organizzato tutto al parco e il cielo si copre. Tutti i bambini chiusi in salotto e nessuna idea di come tenerli occupati.",
   },
 ];
 
@@ -51,7 +51,7 @@ const steps = [
     e: "✂️",
     photo: photos.passo2,
     t: "Stampa e ritaglia in 10 minuti",
-    d: "Basta una normale stampante A4. Poi scrivi a penna il nome del festeggiato sui diplomi: è il tocco che li rende suoi.",
+    d: "Basta una normale stampante A4. Poi scrivi a penna i nomi dei protagonisti sui diplomi: è il tocco che li rende unici.",
   },
   {
     e: "🗺️",
@@ -74,7 +74,7 @@ const contents = [
   },
   {
     img: "/images/kit/fate-carte.jpg",
-    t: "6 prove da superare insieme",
+    t: "Tante prove da superare insieme",
     d: "Sfide fisiche e mentali adatte all'età: ogni prova superata sblocca un indizio.",
   },
   {
@@ -98,7 +98,7 @@ const reasons = [
   {
     e: "🤝",
     t: "Si gioca tutti insieme",
-    d: "Niente squadre e nessun perdente: il gruppo collabora e alla fine ogni bambino riceve il suo diploma.",
+    d: "Tutti giocano e nessuno perde: il gruppo collabora e alla fine ogni bambino riceve il suo diploma.",
   },
   {
     e: "🎯",
@@ -115,9 +115,8 @@ function Index() {
         <div className="card-fun grid items-center gap-6 p-6 md:grid-cols-[1.25fr_1fr] md:gap-12 md:p-10">
           <div className="text-left">
             <h1 className="text-3xl leading-tight font-extrabold sm:text-4xl">
-              Cacce al tesoro per bambini,<br />
-              <span className="text-primary">pronte da stampare</span><br />
-              in 15 minuti
+              La tua caccia al tesoro per bambini,<br />
+              <span className="text-primary">pronta in 15 minuti</span><br />
             </h1>
             <p className="mt-4 max-w-md text-lg font-bold text-muted-foreground sm:mt-5">
               16 kit PDF per feste di compleanno, divisi per età.<br />
@@ -317,7 +316,7 @@ function Index() {
           </h2>
           <p className="mt-4 text-lg">
             Storia, prove, indizi e diplomi sono già fatti. Con il Pack Età hai 4 avventure, 2 per
-            la casa e 2 per l'aperto: qualunque tempo faccia, la festa è salva.
+            la casa e 2 per l'aperto: qualunque sia il meteo, la festa è salva.
           </p>
           <a href="#pacchetti" className="btn mt-7 bg-accent px-8 py-4 text-lg text-foreground">
             Sblocca i 4 Kit Età a 24,90 €
