@@ -201,7 +201,7 @@ function Index() {
       {/* 4. ANTEPRIMA */}
       <Band tone="warm" id="cosa-ricevi">
         <Heading kicker="Pagine vere, dai nostri kit">Cosa c'è dentro ogni kit</Heading>
-        <ul className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
+        <ul className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
           {contents.map((c) => (
             <li key={c.t} className="min-w-0">
               <img
