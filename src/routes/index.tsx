@@ -104,7 +104,7 @@ const reasons = [
 
 function Index() {
   const natale = getOffer("natale");
-  const feste = getOffer("feste");
+  const befana = getOffer("befana");
   return (
     <>
       {/* 1. HERO */}
@@ -136,7 +136,7 @@ function Index() {
       </Band>
 
       {/* 1b. BANNER STAGIONALE: da togliere/nascondere dopo l'Epifania. */}
-      {natale && feste && (
+      {natale && befana && (
         <Band className="py-6! sm:py-8!">
           <div className="grid gap-5 sm:grid-cols-2">
             <Link
@@ -163,32 +163,24 @@ function Index() {
             </Link>
 
             <Link
-              to="/edizioni-festive"
-              className="group flex items-center gap-4 rounded-3xl border-[3px] border-foreground bg-[#1b5e3a] p-5 shadow-[6px_6px_0_#131638] transition-transform hover:-translate-y-0.5 sm:p-6"
+              to="/caccia-alla-calza-della-befana"
+              className="group flex items-center gap-4 rounded-3xl border-[3px] border-foreground bg-[#5b3a7a] p-5 shadow-[6px_6px_0_#131638] transition-transform hover:-translate-y-0.5 sm:p-6"
             >
-              <div className="relative h-24 w-20 shrink-0 sm:h-28 sm:w-24">
-                <img
-                  src={getKitCover("caccia-al-regalo-di-natale")}
-                  alt=""
-                  className="absolute left-0 top-1 h-24 w-auto -rotate-6 rounded-lg shadow-lg sm:h-28"
-                />
-                <img
-                  src={getKitCover("caccia-alla-calza-della-befana")}
-                  alt=""
-                  className="absolute left-4 top-0 h-24 w-auto rotate-6 rounded-lg shadow-lg sm:left-5 sm:h-28"
-                />
-              </div>
+              <img
+                src={getKitCover("caccia-alla-calza-della-befana")}
+                alt=""
+                className="h-24 w-auto shrink-0 rounded-lg shadow-lg sm:h-28"
+              />
               <div>
                 <span className="text-xs font-extrabold uppercase tracking-wide text-[#f9de79]">
-                  🎁 Natale + Epifania
+                  🧦 Novità
                 </span>
                 <h2 className="mt-1 text-xl font-extrabold leading-tight text-white sm:text-2xl">
-                  Prendile entrambe, risparmi
+                  Caccia alla calza della Befana
                 </h2>
                 <p className="mt-1 text-sm font-bold text-white/80">
-                  {euro(feste.price)}{" "}
-                  <span className="text-white/50 line-through">{euro(feste.compareAt!)}</span>{" "}
-                  · <span className="underline group-hover:no-underline">Scoprile →</span>
+                  {euro(befana.price)} ·{" "}
+                  <span className="underline group-hover:no-underline">Scoprila →</span>
                 </p>
               </div>
             </Link>
