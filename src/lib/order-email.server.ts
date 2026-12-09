@@ -8,6 +8,8 @@ import { fromAddress, resendClient } from "@/lib/resend.server";
 const BLU_NOTTE = rgb(0x1a / 255, 0x1a / 255, 0x2e / 255);
 const ROSA = rgb(0xe9 / 255, 0x1e / 255, 0x8c / 255);
 const GRIGIO = rgb(0x37 / 255, 0x47 / 255, 0x4f / 255);
+// Stesso giallo pallido (--muted) usato per le bande alternate del sito, vedi src/styles.css.
+const SFONDO = rgb(0xff / 255, 0xf3 / 255, 0xc0 / 255);
 const TEAL = rgb(0x2a / 255, 0xb0 / 255, 0xab / 255);
 const GIALLO = rgb(0xf5 / 255, 0xc5 / 255, 0x1c / 255);
 const CONFETTI_COLORS = [ROSA, TEAL, GIALLO, BLU_NOTTE];
@@ -103,6 +105,7 @@ async function buildCoverPdf(params: { origin: string; kits: Package[] }): Promi
   const { width, height } = page.getSize();
 
   const drawHeader = () => {
+    page.drawRectangle({ x: 0, y: 0, width, height, color: SFONDO });
     drawConfetti(page, width, height);
     page.drawImage(logoImage, {
       x: (width - logoDims.width) / 2,
