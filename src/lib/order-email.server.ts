@@ -109,13 +109,13 @@ async function buildCoverPdf(params: { origin: string; kits: Package[] }): Promi
     drawConfetti(page, width, height);
     page.drawImage(logoImage, {
       x: (width - logoDims.width) / 2,
-      y: height - 50 - logoDims.height,
+      y: height - 20 - logoDims.height,
       width: logoDims.width,
       height: logoDims.height,
     });
     page.drawRectangle({
       x: 0,
-      y: height - 60 - logoDims.height,
+      y: height - 30 - logoDims.height,
       width,
       height: 4,
       color: ROSA,
@@ -123,13 +123,13 @@ async function buildCoverPdf(params: { origin: string; kits: Package[] }): Promi
   };
 
   drawHeader();
-  let y = height - 100 - logoDims.height;
+  let y = height - 70 - logoDims.height;
   const CONTENT_WIDTH = width - 100; // matches the x: 50 left margin, mirrored on the right
 
   const newPage = () => {
     page = doc.addPage(PAGE_SIZE);
     drawHeader();
-    y = height - 90 - logoDims.height;
+    y = height - 60 - logoDims.height;
   };
 
   /** Starts a new page first if the next block of `needed` height wouldn't fit. */

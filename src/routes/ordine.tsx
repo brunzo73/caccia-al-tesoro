@@ -47,6 +47,13 @@ function Ordine() {
   // comprende l'offerta scelta (es. "natale", che non richiede tema/età).
   const kits = resolveKits(offer, search.tema, search.eta);
   const incomplete = kits.length === 0;
+  // Upsell: chi sta comprando solo Natale o solo Befana vede qui la proposta
+  // di prendere entrambe col bundle scontato, proprio prima di pagare.
+  const feste = getOffer("feste");
+  const complementId = offer.id === "natale" ? "befana" : offer.id === "befana" ? "natale" : null;
+  const complement = complementId ? getOffer(complementId) : undefined;
+  const upsellSavings =
+    feste && complement ? offer.price + complement.price - feste.price : 0;
 
   const handlePay = async () => {
     setEmailTouched(true);
@@ -134,6 +141,28 @@ function Ordine() {
           </span>
         </div>
       </div>
+
+      {feste && complement && (
+        <div className="card-fun mt-6 border-2 border-[#1b5e3a] bg-[#eafaf1] p-6">
+          <p className="text-sm font-extrabold uppercase tracking-wide text-[#1b5e3a]">
+            🎁 Offerta speciale
+          </p>
+          <p className="mt-2 font-bold">
+            Prendi anche {complement.name} e risparmi {euro(upsellSavings)}
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Invece di {euro(offer.price + complement.price)} per le due edizioni singole, con il
+            bundle paghi solo {euro(feste.price)}.
+          </p>
+          <Link
+            to="/ordine"
+            search={{ offerta: "feste" }}
+            className="btn mt-4 inline-block bg-[#1b5e3a] text-white hover:opacity-90"
+          >
+            Aggiungi e risparmia →
+          </Link>
+        </div>
+      )}
 
       <div className="card-fun mt-6 p-6">
         <label htmlFor="email" className="block font-bold">
