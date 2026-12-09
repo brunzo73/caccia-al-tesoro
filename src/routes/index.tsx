@@ -107,7 +107,7 @@ function Index() {
     <>
       {/* 1. HERO */}
       <Band className="py-6! sm:py-10!" tone="muted" confetti>
-        <div className="card-fun bg-muted! grid items-center gap-6 p-6 md:grid-cols-[1.25fr_1fr] md:gap-12 md:p-10">
+        <div className="card-fun bg-[#f9de79]! grid items-center gap-6 p-6 md:grid-cols-[1.25fr_1fr] md:gap-12 md:p-10">
           <div className="text-left">
             <h1 className="text-3xl leading-tight font-extrabold sm:text-4xl">
               La tua caccia al tesoro per bambini,<br />
