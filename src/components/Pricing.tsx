@@ -16,7 +16,13 @@ export function Pricing() {
     <>
       <div className="grid items-stretch gap-6 pt-4 lg:grid-cols-3">
         {offers.map((o) => (
-          <OfferCard key={o.id} o={o} onPick={() => setPicker(o.id === "completo" ? null : o.id)} />
+          <OfferCard
+            key={o.id}
+            o={o}
+            // `offers` contiene solo singolo/eta/completo: le offerte speciali
+            // (es. "natale") vivono altrove e non passano mai di qui.
+            onPick={() => setPicker(o.id === "completo" ? null : (o.id as "singolo" | "eta"))}
+          />
         ))}
       </div>
       <Picker kind={picker} onClose={() => setPicker(null)} />

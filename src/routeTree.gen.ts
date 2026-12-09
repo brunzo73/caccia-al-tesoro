@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CacciaAlRegaloDiNataleRouteImport } from './routes/caccia-al-regalo-di-natale'
 import { Route as CatalogoRouteImport } from './routes/catalogo'
 import { Route as ConfermaRouteImport } from './routes/conferma'
 import { Route as ContattiRouteImport } from './routes/contatti'
@@ -23,6 +24,11 @@ import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CacciaAlRegaloDiNataleRoute = CacciaAlRegaloDiNataleRouteImport.update({
+  id: '/caccia-al-regalo-di-natale',
+  path: '/caccia-al-regalo-di-natale',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CatalogoRoute = CatalogoRouteImport.update({
@@ -73,6 +79,7 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/caccia-al-regalo-di-natale': typeof CacciaAlRegaloDiNataleRoute
   '/catalogo': typeof CatalogoRoute
   '/conferma': typeof ConfermaRoute
   '/contatti': typeof ContattiRoute
@@ -85,6 +92,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/caccia-al-regalo-di-natale': typeof CacciaAlRegaloDiNataleRoute
   '/catalogo': typeof CatalogoRoute
   '/conferma': typeof ConfermaRoute
   '/contatti': typeof ContattiRoute
@@ -98,6 +106,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/caccia-al-regalo-di-natale': typeof CacciaAlRegaloDiNataleRoute
   '/catalogo': typeof CatalogoRoute
   '/conferma': typeof ConfermaRoute
   '/contatti': typeof ContattiRoute
@@ -112,6 +121,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/caccia-al-regalo-di-natale'
     | '/catalogo'
     | '/conferma'
     | '/contatti'
@@ -124,6 +134,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/caccia-al-regalo-di-natale'
     | '/catalogo'
     | '/conferma'
     | '/contatti'
@@ -136,6 +147,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/caccia-al-regalo-di-natale'
     | '/catalogo'
     | '/conferma'
     | '/contatti'
@@ -149,6 +161,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CacciaAlRegaloDiNataleRoute: typeof CacciaAlRegaloDiNataleRoute
   CatalogoRoute: typeof CatalogoRoute
   ConfermaRoute: typeof ConfermaRoute
   ContattiRoute: typeof ContattiRoute
@@ -167,6 +180,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/caccia-al-regalo-di-natale': {
+      id: '/caccia-al-regalo-di-natale'
+      path: '/caccia-al-regalo-di-natale'
+      fullPath: '/caccia-al-regalo-di-natale'
+      preLoaderRoute: typeof CacciaAlRegaloDiNataleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/catalogo': {
@@ -237,6 +257,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CacciaAlRegaloDiNataleRoute: CacciaAlRegaloDiNataleRoute,
   CatalogoRoute: CatalogoRoute,
   ConfermaRoute: ConfermaRoute,
   ContattiRoute: ContattiRoute,

@@ -1,15 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import {
-  ageGroups,
-  brand,
-  euro,
-  getOffer,
-  getPackage,
-  offers,
-  packages,
-  packagesByAge,
-} from "@/data/packages";
+import { ageGroups, brand, euro, getOffer, offers, resolveKits } from "@/data/packages";
 import { createCheckoutSession } from "@/lib/checkout.functions";
 
 type Search = { offerta?: string | undefined; tema?: string | undefined; eta?: string | undefined };
@@ -51,18 +42,10 @@ function Ordine() {
   const [recessoTouched, setRecessoTouched] = useState(false);
   const offer = getOffer(search.offerta ?? "") ?? offers[1]!;
   const age = ageGroups.find((g) => g.value === search.eta);
-  const single = getPackage(search.tema ?? "");
-
-  const kits =
-    offer.id === "completo"
-      ? packages
-      : offer.id === "eta"
-        ? age
-          ? packagesByAge(age.value)
-          : []
-        : single
-          ? [single]
-          : [];
+  // Stessa funzione usata server-side per creare la sessione Stripe e dal
+  // webhook: qui e lì non possono mai risultare in disaccordo su cosa
+  // comprende l'offerta scelta (es. "natale", che non richiede tema/età).
+  const kits = resolveKits(offer, search.tema, search.eta);
   const incomplete = kits.length === 0;
 
   const handlePay = async () => {
@@ -141,7 +124,14 @@ function Ordine() {
 
         <div className="mt-6 flex items-baseline justify-between border-t-2 border-border pt-4">
           <span className="font-bold">Totale</span>
-          <span className="font-display text-4xl font-extrabold">{euro(offer.price)}</span>
+          <span className="flex items-baseline gap-2">
+            {offer.compareAt && (
+              <span className="text-lg text-muted-foreground line-through">
+                {euro(offer.compareAt)}
+              </span>
+            )}
+            <span className="font-display text-4xl font-extrabold">{euro(offer.price)}</span>
+          </span>
         </div>
       </div>
 

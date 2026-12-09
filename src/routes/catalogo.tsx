@@ -1,6 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { ageGroups, brand, euro, getKitCover, getOffer, packages, packagesByAge } from "@/data/packages";
+import {
+  ageGroups,
+  brand,
+  euro,
+  getKitCover,
+  getOffer,
+  packages,
+  packagesByAge,
+  specialPackages,
+} from "@/data/packages";
 
 type Search = { eta?: string | undefined };
 
@@ -92,6 +101,37 @@ function Catalogo() {
           <Button asChild className="btn h-auto whitespace-normal bg-primary py-3 font-extrabold text-primary-foreground">
             <Link to="/ordine" search={{ offerta: "eta", eta: age.value }}>Scegli il Pack Età</Link>
           </Button>
+        </div>
+      )}
+
+      {specialPackages.length > 0 && (
+        <div className="mt-10 border-t border-input pt-8">
+          <h2 className="text-2xl font-extrabold">Edizioni speciali</h2>
+          <p className="mt-1 text-muted-foreground">
+            Per grandi e piccoli insieme, pensate per un'occasione precisa.
+          </p>
+          <ul aria-label="Edizioni speciali" className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {specialPackages.map((kit) => {
+              const natale = getOffer("natale");
+              return (
+                <li key={kit.slug} className="flex flex-col rounded-lg border border-input bg-muted p-5">
+                  <img
+                    src={getKitCover(kit.slug)}
+                    alt={`Copertina ${kit.title}`}
+                    className="mx-auto h-40 w-auto rounded-md object-contain shadow-sm"
+                  />
+                  <p className="mt-4 text-xs font-bold text-muted-foreground">{kit.ageRange} · {kit.place}</p>
+                  <h3 className="mt-2 text-xl font-extrabold">{kit.title}</h3>
+                  <p className="mt-2 flex-1 text-sm text-muted-foreground">{kit.short}</p>
+                  {natale && (
+                    <Button asChild className="mt-5 h-auto whitespace-normal py-3 font-bold">
+                      <Link to="/caccia-al-regalo-di-natale">Scopri · {euro(natale.price)}</Link>
+                    </Button>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </div>
       )}
     </div>

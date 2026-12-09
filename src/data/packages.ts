@@ -167,19 +167,38 @@ export const packages: Package[] = [
   },
 ];
 
-export const getPackage = (slug: string) => packages.find((p) => p.slug === slug);
+/**
+ * Edizioni speciali/stagionali: fuori dalla griglia "16 kit per età" (sono
+ * pensate per grandi e piccoli insieme, non per una singola fascia d'età),
+ * quindi tenute in un elenco separato da `packages` invece che dentro di
+ * esso, per non comparire nella griglia del catalogo o nei pack età/completo.
+ */
+export const specialPackages: Package[] = [
+  {
+    slug: "caccia-al-regalo-di-natale",
+    title: "Caccia al regalo di Natale",
+    ageRange: "Tutte le età",
+    place: "Casa",
+    emoji: "🎄",
+    short: "Due squadre, Renne contro Elfi: grandi e piccoli insieme, a caccia del regalo di Natale.",
+  },
+];
+
+export const getPackage = (slug: string) =>
+  packages.find((p) => p.slug === slug) ?? specialPackages.find((p) => p.slug === slug);
 export const packagesByAge = (age: string) => packages.filter((p) => p.ageRange === age);
 
 /**
  * Copertina reale del kit: la prima pagina del suo PDF, rasterizzata ad alta
  * risoluzione da Google Drive e salvata in public/images/covers/<slug>.png
- * (un file per ciascuno dei 16 kit). Rigenerarla con pdf2image se il PDF cambia.
+ * (un file per ciascuno dei 16 kit, più le edizioni speciali). Rigenerarla
+ * con pdf2image se il PDF cambia.
  */
 export const getKitCover = (slug: string) => `/images/covers/${slug}.png`;
 
 // ── Offerta ────────────────────────────────────────────────────────────────
 
-export type OfferId = "singolo" | "eta" | "completo";
+export type OfferId = "singolo" | "eta" | "completo" | "natale";
 
 export type Offer = {
   id: OfferId;
@@ -251,7 +270,32 @@ export const offers: Offer[] = [
   },
 ];
 
-export const getOffer = (id: string) => offers.find((o) => o.id === id);
+/**
+ * Offerte stagionali/speciali: NON dentro `offers`, apposta, perché
+ * Pricing.tsx mostra ogni voce di `offers` come card nella sezione
+ * "Scegli il tuo pacchetto" — un'edizione speciale ha una sua pagina
+ * dedicata invece di comparire lì in mezzo a singolo/età/completo.
+ */
+export const specialOffers: Offer[] = [
+  {
+    id: "natale",
+    name: "Caccia al regalo di Natale",
+    tagline: "Sfida di Natale in famiglia, dopo il pranzo",
+    badge: "Edizione di Natale 🎄",
+    price: 14.9,
+    description:
+      "Due squadre, grandi e piccoli insieme: Renne contro Elfi, a caccia del regalo di Natale nascosto in casa.",
+    includes: [
+      "La caccia al regalo di Natale completa in PDF",
+      "2 percorsi completi: squadra Renne e squadra Elfi",
+      "Diploma dei Campioni di Natale incluso",
+    ],
+    cta: "Scegli la Caccia di Natale",
+  },
+];
+
+export const getOffer = (id: string) =>
+  offers.find((o) => o.id === id) ?? specialOffers.find((o) => o.id === id);
 // Spazio non-interrompibile prima di "€": evita che il simbolo vada a capo da
 // solo quando il testo (es. dentro un bottone stretto) si spezza su più righe.
 export const euro = (n: number) => `${n.toFixed(2).replace(".", ",")} €`;
@@ -266,6 +310,10 @@ export function resolveKits(offer: Offer, tema: string | undefined, eta: string 
   if (offer.id === "eta") {
     const age = ageGroups.find((g) => g.value === eta);
     return age ? packagesByAge(age.value) : [];
+  }
+  if (offer.id === "natale") {
+    const kit = getPackage("caccia-al-regalo-di-natale");
+    return kit ? [kit] : [];
   }
   const single = tema ? getPackage(tema) : undefined;
   return single ? [single] : [];
