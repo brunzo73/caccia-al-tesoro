@@ -1,4 +1,4 @@
-import { type Color, type PDFFont, PDFDocument, rgb, StandardFonts } from "pdf-lib";
+import { type PDFFont, PDFDocument, rgb, StandardFonts } from "pdf-lib";
 import kitFiles from "@/data/kit-files.json";
 import { LOGO_MISTEROINFESTA_BASE64 } from "@/data/logo-misteroinfesta-base64";
 import type { Package } from "@/data/packages";
@@ -25,33 +25,6 @@ function wrapText(text: string, font: PDFFont, size: number, maxWidth: number): 
   }
   if (current) lines.push(current);
   return lines;
-}
-
-/**
- * Draws one line of text. When `justifyWidth` is given, stretches the spacing
- * between words so the line's visual width matches it exactly (classic
- * "giustificato" paragraph alignment) — pdf-lib has no built-in text-align,
- * so we position each word by hand. Pass it only for a paragraph's non-last
- * lines: traditionally the last line of a justified paragraph is left as-is,
- * since stretching a short closing line looks broken rather than aligned.
- */
-function drawLine(
-  page: { drawText: (text: string, opts: { x: number; y: number; size: number; font: PDFFont; color: Color }) => void },
-  line: string,
-  opts: { x: number; y: number; size: number; font: PDFFont; color: Color; justifyWidth?: number | undefined },
-) {
-  const words = line.split(" ");
-  if (!opts.justifyWidth || words.length < 2) {
-    page.drawText(line, { x: opts.x, y: opts.y, size: opts.size, font: opts.font, color: opts.color });
-    return;
-  }
-  const naturalWidth = opts.font.widthOfTextAtSize(line, opts.size);
-  const extraPerGap = Math.max(0, opts.justifyWidth - naturalWidth) / (words.length - 1);
-  let cx = opts.x;
-  for (const word of words) {
-    page.drawText(word, { x: cx, y: opts.y, size: opts.size, font: opts.font, color: opts.color });
-    cx += opts.font.widthOfTextAtSize(`${word} `, opts.size) + extraPerGap;
-  }
 }
 
 /**
@@ -118,24 +91,14 @@ async function buildCoverPdf(params: { origin: string; kits: Package[] }): Promi
   });
 
   y -= 32;
-  // Paragrafo giustificato: ogni riga tranne l'ultima viene allargata a
-  // CONTENT_WIDTH (vedi drawLine) per il classico allineamento "giustificato".
   const introLines = [
     "Siamo felicissimi di far parte della tua festa.",
     "Abbiamo preparato ogni kit con tanta cura, pensando al sorriso di ogni piccolo invitato.",
   ];
-  introLines.forEach((line, i) => {
-    const isLast = i === introLines.length - 1;
-    drawLine(page, line, {
-      x: 50,
-      y,
-      size: 12,
-      font: fontRegular,
-      color: GRIGIO,
-      justifyWidth: isLast ? undefined : CONTENT_WIDTH,
-    });
+  for (const line of introLines) {
+    page.drawText(line, { x: 50, y, size: 12, font: fontRegular, color: GRIGIO });
     y -= 16;
-  });
+  }
 
   y -= 34;
   ensureSpace(14);
@@ -196,7 +159,7 @@ async function buildCoverPdf(params: { origin: string; kits: Package[] }): Promi
   page.drawText("Con affetto, il team di MisteroInFesta.it", {
     x: 50,
     y,
-    size: 10,
+    size: 13,
     font,
     color: BLU_NOTTE,
   });
