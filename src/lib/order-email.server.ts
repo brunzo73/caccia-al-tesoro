@@ -183,7 +183,7 @@ async function buildCoverPdf(params: { origin: string; kits: Package[] }): Promi
   // Stessa dimensione del paragrafo introduttivo (12pt); le righe in grassetto
   // sopra e sotto restano alle loro dimensioni originali.
   const helpLines = wrapText(
-    "Se hai domande o ti serve aiuto, rispondi pure a questa email. Siamo sempre felici di aiutarti a far riuscire la festa.",
+    "Se hai domande o ti serve aiuto, rispondi pure a questa email.",
     fontRegular,
     12,
     CONTENT_WIDTH,
