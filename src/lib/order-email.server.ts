@@ -1,4 +1,4 @@
-import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
+import { type Color, type PDFFont, PDFDocument, rgb, StandardFonts } from "pdf-lib";
 import kitFiles from "@/data/kit-files.json";
 import { LOGO_MISTEROINFESTA_BASE64 } from "@/data/logo-misteroinfesta-base64";
 import type { Package } from "@/data/packages";
@@ -8,6 +8,51 @@ import { fromAddress, resendClient } from "@/lib/resend.server";
 const BLU_NOTTE = rgb(0x1a / 255, 0x1a / 255, 0x2e / 255);
 const ROSA = rgb(0xe9 / 255, 0x1e / 255, 0x8c / 255);
 const GRIGIO = rgb(0x37 / 255, 0x47 / 255, 0x4f / 255);
+
+/** Splits `text` into lines that each fit within `maxWidth` at the given font/size. */
+function wrapText(text: string, font: PDFFont, size: number, maxWidth: number): string[] {
+  const words = text.split(" ");
+  const lines: string[] = [];
+  let current = "";
+  for (const word of words) {
+    const candidate = current ? `${current} ${word}` : word;
+    if (current && font.widthOfTextAtSize(candidate, size) > maxWidth) {
+      lines.push(current);
+      current = word;
+    } else {
+      current = candidate;
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
+}
+
+/**
+ * Draws one line of text. When `justifyWidth` is given, stretches the spacing
+ * between words so the line's visual width matches it exactly (classic
+ * "giustificato" paragraph alignment) — pdf-lib has no built-in text-align,
+ * so we position each word by hand. Pass it only for a paragraph's non-last
+ * lines: traditionally the last line of a justified paragraph is left as-is,
+ * since stretching a short closing line looks broken rather than aligned.
+ */
+function drawLine(
+  page: { drawText: (text: string, opts: { x: number; y: number; size: number; font: PDFFont; color: Color }) => void },
+  line: string,
+  opts: { x: number; y: number; size: number; font: PDFFont; color: Color; justifyWidth?: number | undefined },
+) {
+  const words = line.split(" ");
+  if (!opts.justifyWidth || words.length < 2) {
+    page.drawText(line, { x: opts.x, y: opts.y, size: opts.size, font: opts.font, color: opts.color });
+    return;
+  }
+  const naturalWidth = opts.font.widthOfTextAtSize(line, opts.size);
+  const extraPerGap = Math.max(0, opts.justifyWidth - naturalWidth) / (words.length - 1);
+  let cx = opts.x;
+  for (const word of words) {
+    page.drawText(word, { x: cx, y: opts.y, size: opts.size, font: opts.font, color: opts.color });
+    cx += opts.font.widthOfTextAtSize(`${word} `, opts.size) + extraPerGap;
+  }
+}
 
 /**
  * Builds a one-page "thank you" PDF with a personal message and the direct
@@ -51,6 +96,7 @@ async function buildCoverPdf(params: { origin: string; kits: Package[] }): Promi
 
   drawHeader();
   let y = height - 100 - logoDims.height;
+  const CONTENT_WIDTH = width - 100; // matches the x: 50 left margin, mirrored on the right
 
   const newPage = () => {
     page = doc.addPage(PAGE_SIZE);
@@ -63,7 +109,7 @@ async function buildCoverPdf(params: { origin: string; kits: Package[] }): Promi
     if (y - needed < MARGIN_BOTTOM) newPage();
   };
 
-  page.drawText("Grazie di cuore per il tuo acquisto!", {
+  page.drawText("Grazie per il tuo acquisto!", {
     x: 50,
     y,
     size: 24,
@@ -72,23 +118,24 @@ async function buildCoverPdf(params: { origin: string; kits: Package[] }): Promi
   });
 
   y -= 32;
+  // Paragrafo giustificato: ogni riga tranne l'ultima viene allargata a
+  // CONTENT_WIDTH (vedi drawLine) per il classico allineamento "giustificato".
   const introLines = [
-    "Siamo felicissimi di far parte della festa del tuo bambino: abbiamo preparato",
-    "ogni kit con tanta cura, pensando al sorriso di ogni piccolo invitato.",
+    "Siamo felicissimi di far parte della tua festa.",
+    "Abbiamo preparato ogni kit con tanta cura, pensando al sorriso di ogni piccolo invitato.",
   ];
-  for (const line of introLines) {
-    page.drawText(line, { x: 50, y, size: 12, font: fontRegular, color: GRIGIO });
+  introLines.forEach((line, i) => {
+    const isLast = i === introLines.length - 1;
+    drawLine(page, line, {
+      x: 50,
+      y,
+      size: 12,
+      font: fontRegular,
+      color: GRIGIO,
+      justifyWidth: isLast ? undefined : CONTENT_WIDTH,
+    });
     y -= 16;
-  }
-  y -= 8;
-  const howToLines = [
-    "Qui sotto trovi i link per scaricare i tuoi PDF: salvali sul telefono o sul",
-    "computer e stampali quando vuoi, anche più volte.",
-  ];
-  for (const line of howToLines) {
-    page.drawText(line, { x: 50, y, size: 12, font: fontRegular, color: GRIGIO });
-    y -= 16;
-  }
+  });
 
   y -= 34;
   ensureSpace(14);
@@ -133,22 +180,19 @@ async function buildCoverPdf(params: { origin: string; kits: Package[] }): Promi
     color: BLU_NOTTE,
   });
   y -= 18;
-  page.drawText("Se hai domande o ti serve una mano, rispondi pure a questa email:", {
-    x: 50,
-    y,
-    size: 10,
-    font: fontRegular,
-    color: GRIGIO,
-  });
-  y -= 14;
-  page.drawText("siamo sempre felici di aiutarti a far riuscire la festa.", {
-    x: 50,
-    y,
-    size: 10,
-    font: fontRegular,
-    color: GRIGIO,
-  });
-  y -= 24;
+  // Stessa dimensione del paragrafo introduttivo (12pt); le righe in grassetto
+  // sopra e sotto restano alle loro dimensioni originali.
+  const helpLines = wrapText(
+    "Se hai domande o ti serve aiuto, rispondi pure a questa email. Siamo sempre felici di aiutarti a far riuscire la festa.",
+    fontRegular,
+    12,
+    CONTENT_WIDTH,
+  );
+  for (const line of helpLines) {
+    page.drawText(line, { x: 50, y, size: 12, font: fontRegular, color: GRIGIO });
+    y -= 16;
+  }
+  y -= 8;
   page.drawText("Con affetto, il team di MisteroInFesta.it", {
     x: 50,
     y,
