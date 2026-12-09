@@ -44,6 +44,7 @@ function Catalogo() {
   const kits = age ? packagesByAge(age.value) : packages;
   const single = getOffer("singolo");
   const agePack = getOffer("eta");
+  const feste = getOffer("feste");
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:py-12">
@@ -112,7 +113,8 @@ function Catalogo() {
           </p>
           <ul aria-label="Edizioni speciali" className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {specialPackages.map((kit) => {
-              const natale = getOffer("natale");
+              const isNatale = kit.slug === "caccia-al-regalo-di-natale";
+              const offer = getOffer(isNatale ? "natale" : "befana");
               return (
                 <li key={kit.slug} className="flex flex-col rounded-lg border border-input bg-muted p-5">
                   <img
@@ -123,15 +125,35 @@ function Catalogo() {
                   <p className="mt-4 text-xs font-bold text-muted-foreground">{kit.ageRange} · {kit.place}</p>
                   <h3 className="mt-2 text-xl font-extrabold">{kit.title}</h3>
                   <p className="mt-2 flex-1 text-sm text-muted-foreground">{kit.short}</p>
-                  {natale && (
+                  {offer && (
                     <Button asChild className="mt-5 h-auto whitespace-normal py-3 font-bold">
-                      <Link to="/caccia-al-regalo-di-natale">Scopri · {euro(natale.price)}</Link>
+                      {isNatale ? (
+                        <Link to="/caccia-al-regalo-di-natale">Scopri · {euro(offer.price)}</Link>
+                      ) : (
+                        <Link to="/caccia-alla-calza-della-befana">Scopri · {euro(offer.price)}</Link>
+                      )}
                     </Button>
                   )}
                 </li>
               );
             })}
           </ul>
+
+          {feste && (
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-5 rounded-lg border border-input bg-[#1b5e3a] p-5 text-white">
+              <div>
+                <h3 className="text-lg font-extrabold">🎁 {feste.name}</h3>
+                <p className="mt-1 text-sm text-white/80">
+                  {euro(feste.price)}{" "}
+                  <span className="text-white/50 line-through">{euro(feste.compareAt!)}</span> ·{" "}
+                  {feste.tagline}
+                </p>
+              </div>
+              <Button asChild className="h-auto whitespace-normal bg-primary py-3 font-extrabold text-primary-foreground">
+                <Link to="/edizioni-festive">Scopri il bundle</Link>
+              </Button>
+            </div>
+          )}
         </div>
       )}
     </div>

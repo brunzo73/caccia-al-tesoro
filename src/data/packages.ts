@@ -182,6 +182,14 @@ export const specialPackages: Package[] = [
     emoji: "🎄",
     short: "Due squadre, Renne contro Elfi: grandi e piccoli insieme, a caccia del regalo di Natale.",
   },
+  {
+    slug: "caccia-alla-calza-della-befana",
+    title: "Caccia alla calza della Befana",
+    ageRange: "Tutte le età",
+    place: "Casa",
+    emoji: "🧙",
+    short: "Due squadre, Scope contro Calze: grandi e piccoli insieme, a caccia della calza dell'Epifania.",
+  },
 ];
 
 export const getPackage = (slug: string) =>
@@ -198,7 +206,7 @@ export const getKitCover = (slug: string) => `/images/covers/${slug}.png`;
 
 // ── Offerta ────────────────────────────────────────────────────────────────
 
-export type OfferId = "singolo" | "eta" | "completo" | "natale";
+export type OfferId = "singolo" | "eta" | "completo" | "natale" | "befana" | "feste";
 
 export type Offer = {
   id: OfferId;
@@ -218,6 +226,8 @@ export type Offer = {
 };
 
 const SINGLE = 12.9;
+/** Prezzo di una singola edizione speciale/stagionale (Natale, Epifania, ...). */
+const SPECIAL_SINGLE = 14.9;
 
 export const offers: Offer[] = [
   {
@@ -282,7 +292,7 @@ export const specialOffers: Offer[] = [
     name: "Caccia al regalo di Natale",
     tagline: "Sfida di Natale in famiglia, dopo il pranzo",
     badge: "Edizione di Natale 🎄",
-    price: 14.9,
+    price: SPECIAL_SINGLE,
     description:
       "Due squadre, grandi e piccoli insieme: Renne contro Elfi, a caccia del regalo di Natale nascosto in casa.",
     includes: [
@@ -291,6 +301,39 @@ export const specialOffers: Offer[] = [
       "Diploma dei Campioni di Natale incluso",
     ],
     cta: "Scegli la Caccia di Natale",
+  },
+  {
+    id: "befana",
+    name: "Caccia alla calza della Befana",
+    tagline: "Sfida dell'Epifania in famiglia",
+    badge: "Edizione dell'Epifania 🧦",
+    price: SPECIAL_SINGLE,
+    description:
+      "Due squadre, grandi e piccoli insieme: Scope contro Calze, a caccia della calza dei dolci nascosta in casa.",
+    includes: [
+      "La caccia alla calza della Befana completa in PDF",
+      "2 percorsi completi: squadra Scope e squadra Calze",
+      "Diploma dei Carboni dolci incluso",
+    ],
+    cta: "Scegli la Caccia della Befana",
+  },
+  {
+    id: "feste",
+    name: "Edizioni Festive",
+    tagline: "Natale + Epifania, un'avventura a testa",
+    badge: "Le due insieme, risparmi",
+    featured: true,
+    price: 22.9,
+    compareAt: SPECIAL_SINGLE * 2,
+    compareLabel: "le 2 edizioni acquistate singolarmente",
+    description:
+      "Non scegliere: prendi entrambe le sfide in famiglia, da Natale fino alla Befana.",
+    includes: [
+      "Caccia al regalo di Natale (Renne contro Elfi)",
+      "Caccia alla calza della Befana (Scope contro Calze)",
+      "4 percorsi completi in tutto, diplomi inclusi",
+    ],
+    cta: "Prendi Entrambe le Edizioni",
   },
 ];
 
@@ -314,6 +357,15 @@ export function resolveKits(offer: Offer, tema: string | undefined, eta: string 
   if (offer.id === "natale") {
     const kit = getPackage("caccia-al-regalo-di-natale");
     return kit ? [kit] : [];
+  }
+  if (offer.id === "befana") {
+    const kit = getPackage("caccia-alla-calza-della-befana");
+    return kit ? [kit] : [];
+  }
+  if (offer.id === "feste") {
+    return specialPackages.filter((p) =>
+      ["caccia-al-regalo-di-natale", "caccia-alla-calza-della-befana"].includes(p.slug),
+    );
   }
   const single = tema ? getPackage(tema) : undefined;
   return single ? [single] : [];

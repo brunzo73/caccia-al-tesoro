@@ -11,9 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CacciaAlRegaloDiNataleRouteImport } from './routes/caccia-al-regalo-di-natale'
+import { Route as CacciaAllaCalzaDellaBefanaRouteImport } from './routes/caccia-alla-calza-della-befana'
 import { Route as CatalogoRouteImport } from './routes/catalogo'
 import { Route as ConfermaRouteImport } from './routes/conferma'
 import { Route as ContattiRouteImport } from './routes/contatti'
+import { Route as EdizioniFestiveRouteImport } from './routes/edizioni-festive'
 import { Route as OrdineRouteImport } from './routes/ordine'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TerminiRouteImport } from './routes/termini'
@@ -31,6 +33,12 @@ const CacciaAlRegaloDiNataleRoute = CacciaAlRegaloDiNataleRouteImport.update({
   path: '/caccia-al-regalo-di-natale',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CacciaAllaCalzaDellaBefanaRoute =
+  CacciaAllaCalzaDellaBefanaRouteImport.update({
+    id: '/caccia-alla-calza-della-befana',
+    path: '/caccia-alla-calza-della-befana',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CatalogoRoute = CatalogoRouteImport.update({
   id: '/catalogo',
   path: '/catalogo',
@@ -44,6 +52,11 @@ const ConfermaRoute = ConfermaRouteImport.update({
 const ContattiRoute = ContattiRouteImport.update({
   id: '/contatti',
   path: '/contatti',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EdizioniFestiveRoute = EdizioniFestiveRouteImport.update({
+  id: '/edizioni-festive',
+  path: '/edizioni-festive',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrdineRoute = OrdineRouteImport.update({
@@ -80,9 +93,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/caccia-al-regalo-di-natale': typeof CacciaAlRegaloDiNataleRoute
+  '/caccia-alla-calza-della-befana': typeof CacciaAllaCalzaDellaBefanaRoute
   '/catalogo': typeof CatalogoRoute
   '/conferma': typeof ConfermaRoute
   '/contatti': typeof ContattiRoute
+  '/edizioni-festive': typeof EdizioniFestiveRoute
   '/ordine': typeof OrdineRoute
   '/privacy': typeof PrivacyRoute
   '/termini': typeof TerminiRoute
@@ -93,9 +108,11 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/caccia-al-regalo-di-natale': typeof CacciaAlRegaloDiNataleRoute
+  '/caccia-alla-calza-della-befana': typeof CacciaAllaCalzaDellaBefanaRoute
   '/catalogo': typeof CatalogoRoute
   '/conferma': typeof ConfermaRoute
   '/contatti': typeof ContattiRoute
+  '/edizioni-festive': typeof EdizioniFestiveRoute
   '/ordine': typeof OrdineRoute
   '/privacy': typeof PrivacyRoute
   '/termini': typeof TerminiRoute
@@ -107,9 +124,11 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/caccia-al-regalo-di-natale': typeof CacciaAlRegaloDiNataleRoute
+  '/caccia-alla-calza-della-befana': typeof CacciaAllaCalzaDellaBefanaRoute
   '/catalogo': typeof CatalogoRoute
   '/conferma': typeof ConfermaRoute
   '/contatti': typeof ContattiRoute
+  '/edizioni-festive': typeof EdizioniFestiveRoute
   '/ordine': typeof OrdineRoute
   '/privacy': typeof PrivacyRoute
   '/termini': typeof TerminiRoute
@@ -122,9 +141,11 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/caccia-al-regalo-di-natale'
+    | '/caccia-alla-calza-della-befana'
     | '/catalogo'
     | '/conferma'
     | '/contatti'
+    | '/edizioni-festive'
     | '/ordine'
     | '/privacy'
     | '/termini'
@@ -135,9 +156,11 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/caccia-al-regalo-di-natale'
+    | '/caccia-alla-calza-della-befana'
     | '/catalogo'
     | '/conferma'
     | '/contatti'
+    | '/edizioni-festive'
     | '/ordine'
     | '/privacy'
     | '/termini'
@@ -148,9 +171,11 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/caccia-al-regalo-di-natale'
+    | '/caccia-alla-calza-della-befana'
     | '/catalogo'
     | '/conferma'
     | '/contatti'
+    | '/edizioni-festive'
     | '/ordine'
     | '/privacy'
     | '/termini'
@@ -162,9 +187,11 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CacciaAlRegaloDiNataleRoute: typeof CacciaAlRegaloDiNataleRoute
+  CacciaAllaCalzaDellaBefanaRoute: typeof CacciaAllaCalzaDellaBefanaRoute
   CatalogoRoute: typeof CatalogoRoute
   ConfermaRoute: typeof ConfermaRoute
   ContattiRoute: typeof ContattiRoute
+  EdizioniFestiveRoute: typeof EdizioniFestiveRoute
   OrdineRoute: typeof OrdineRoute
   PrivacyRoute: typeof PrivacyRoute
   TerminiRoute: typeof TerminiRoute
@@ -189,6 +216,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CacciaAlRegaloDiNataleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/caccia-alla-calza-della-befana': {
+      id: '/caccia-alla-calza-della-befana'
+      path: '/caccia-alla-calza-della-befana'
+      fullPath: '/caccia-alla-calza-della-befana'
+      preLoaderRoute: typeof CacciaAllaCalzaDellaBefanaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/catalogo': {
       id: '/catalogo'
       path: '/catalogo'
@@ -208,6 +242,13 @@ declare module '@tanstack/react-router' {
       path: '/contatti'
       fullPath: '/contatti'
       preLoaderRoute: typeof ContattiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/edizioni-festive': {
+      id: '/edizioni-festive'
+      path: '/edizioni-festive'
+      fullPath: '/edizioni-festive'
+      preLoaderRoute: typeof EdizioniFestiveRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ordine': {
@@ -258,9 +299,11 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CacciaAlRegaloDiNataleRoute: CacciaAlRegaloDiNataleRoute,
+  CacciaAllaCalzaDellaBefanaRoute: CacciaAllaCalzaDellaBefanaRoute,
   CatalogoRoute: CatalogoRoute,
   ConfermaRoute: ConfermaRoute,
   ContattiRoute: ContattiRoute,
+  EdizioniFestiveRoute: EdizioniFestiveRoute,
   OrdineRoute: OrdineRoute,
   PrivacyRoute: PrivacyRoute,
   TerminiRoute: TerminiRoute,

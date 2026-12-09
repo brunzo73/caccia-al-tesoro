@@ -113,6 +113,16 @@ function CacciaAlRegaloDiNatale() {
         </ul>
       </section>
 
+      <div className="card-fun mt-8 flex flex-col items-center gap-2 bg-muted! p-6 text-center">
+        <p className="font-bold">Festeggi anche l'Epifania?</p>
+        <p className="text-sm text-muted-foreground">
+          Prendi entrambe le edizioni insieme e risparmi.
+        </p>
+        <Link to="/edizioni-festive" className="mt-1 text-sm font-bold text-primary hover:underline">
+          Scopri le Edizioni Festive →
+        </Link>
+      </div>
+
       <div className="mt-8 flex flex-col items-center gap-3 text-center">
         <Button asChild className="h-auto w-full max-w-sm whitespace-normal py-3 text-base font-bold sm:w-auto">
           <Link to="/ordine" search={{ offerta: "natale" }}>

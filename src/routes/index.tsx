@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Pricing } from "@/components/Pricing";
 import { Button } from "@/components/ui/button";
-import { ageGroups, euro, faqs, getOffer, getPackage, photos, reviews } from "@/data/packages";
+import { ageGroups, euro, faqs, getKitCover, getOffer, getPackage, photos, reviews } from "@/data/packages";
 
 const TITLE = "Caccia al tesoro pronta in 15 minuti: kit PDF per feste di bambini";
 const DESCRIPTION =
@@ -104,19 +104,9 @@ const reasons = [
 
 function Index() {
   const natale = getOffer("natale");
+  const feste = getOffer("feste");
   return (
     <>
-      {/* 0. BANNER STAGIONALE: da togliere/nascondere dopo l'Epifania. */}
-      {natale && (
-        <Link
-          to="/caccia-al-regalo-di-natale"
-          className="block bg-[#1a1a2e] px-4 py-2.5 text-center text-sm font-bold text-white transition-opacity hover:opacity-90"
-        >
-          🎄 Novità: Caccia al regalo di Natale, Renne contro Elfi — {euro(natale.price)}{" "}
-          <span className="underline">Scoprila →</span>
-        </Link>
-      )}
-
       {/* 1. HERO */}
       <Band className="py-6! sm:py-10!" tone="muted" confetti>
         <div className="card-fun bg-[#f9de79]! grid items-center gap-6 p-6 md:grid-cols-[1.25fr_1fr] md:gap-12 md:p-10">
@@ -144,6 +134,67 @@ function Index() {
           <HeroMockup />
         </div>
       </Band>
+
+      {/* 1b. BANNER STAGIONALE: da togliere/nascondere dopo l'Epifania. */}
+      {natale && feste && (
+        <Band className="py-6! sm:py-8!">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Link
+              to="/caccia-al-regalo-di-natale"
+              className="group flex items-center gap-4 rounded-3xl border-[3px] border-foreground bg-[#9c1f2e] p-5 shadow-[6px_6px_0_#131638] transition-transform hover:-translate-y-0.5 sm:p-6"
+            >
+              <img
+                src={getKitCover("caccia-al-regalo-di-natale")}
+                alt=""
+                className="h-24 w-auto shrink-0 rounded-lg shadow-lg sm:h-28"
+              />
+              <div>
+                <span className="text-xs font-extrabold uppercase tracking-wide text-[#f9de79]">
+                  🎄 Novità
+                </span>
+                <h2 className="mt-1 text-xl font-extrabold leading-tight text-white sm:text-2xl">
+                  Caccia al regalo di Natale
+                </h2>
+                <p className="mt-1 text-sm font-bold text-white/80">
+                  {euro(natale.price)} ·{" "}
+                  <span className="underline group-hover:no-underline">Scoprila →</span>
+                </p>
+              </div>
+            </Link>
+
+            <Link
+              to="/edizioni-festive"
+              className="group flex items-center gap-4 rounded-3xl border-[3px] border-foreground bg-[#1b5e3a] p-5 shadow-[6px_6px_0_#131638] transition-transform hover:-translate-y-0.5 sm:p-6"
+            >
+              <div className="relative h-24 w-20 shrink-0 sm:h-28 sm:w-24">
+                <img
+                  src={getKitCover("caccia-al-regalo-di-natale")}
+                  alt=""
+                  className="absolute left-0 top-1 h-24 w-auto -rotate-6 rounded-lg shadow-lg sm:h-28"
+                />
+                <img
+                  src={getKitCover("caccia-alla-calza-della-befana")}
+                  alt=""
+                  className="absolute left-4 top-0 h-24 w-auto rotate-6 rounded-lg shadow-lg sm:left-5 sm:h-28"
+                />
+              </div>
+              <div>
+                <span className="text-xs font-extrabold uppercase tracking-wide text-[#f9de79]">
+                  🎁 Natale + Epifania
+                </span>
+                <h2 className="mt-1 text-xl font-extrabold leading-tight text-white sm:text-2xl">
+                  Prendile entrambe, risparmi
+                </h2>
+                <p className="mt-1 text-sm font-bold text-white/80">
+                  {euro(feste.price)}{" "}
+                  <span className="text-white/50 line-through">{euro(feste.compareAt!)}</span>{" "}
+                  · <span className="underline group-hover:no-underline">Scoprile →</span>
+                </p>
+              </div>
+            </Link>
+          </div>
+        </Band>
+      )}
 
       {/* 2. IL PROBLEMA */}
       <Band>
