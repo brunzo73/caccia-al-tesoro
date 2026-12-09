@@ -149,7 +149,7 @@ function Index() {
                 className="h-24 w-auto shrink-0 rounded-lg shadow-lg sm:h-28"
               />
               <div>
-                <span className="text-xs font-extrabold uppercase tracking-wide text-[#f9de79]">
+                <span className="text-sm font-extrabold uppercase tracking-wide text-[#f9de79] sm:text-lg">
                   🎄 Novità
                 </span>
                 <h2 className="mt-1 text-xl font-extrabold leading-tight text-white sm:text-2xl">
@@ -172,7 +172,7 @@ function Index() {
                 className="h-24 w-auto shrink-0 rounded-lg shadow-lg sm:h-28"
               />
               <div>
-                <span className="text-xs font-extrabold uppercase tracking-wide text-[#f9de79]">
+                <span className="text-sm font-extrabold uppercase tracking-wide text-[#f9de79] sm:text-lg">
                   🧦 Novità
                 </span>
                 <h2 className="mt-1 text-xl font-extrabold leading-tight text-white sm:text-2xl">
