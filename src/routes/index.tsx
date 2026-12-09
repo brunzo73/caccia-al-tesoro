@@ -164,7 +164,7 @@ function Index() {
 
             <Link
               to="/caccia-alla-calza-della-befana"
-              className="group flex items-center gap-4 rounded-3xl border-[3px] border-foreground bg-[#5b3a7a] p-5 shadow-[6px_6px_0_#131638] transition-transform hover:-translate-y-0.5 sm:p-6"
+              className="group flex items-center gap-4 rounded-3xl border-[3px] border-foreground bg-age-toddler p-5 shadow-[6px_6px_0_#131638] transition-transform hover:-translate-y-0.5 sm:p-6"
             >
               <img
                 src={getKitCover("caccia-alla-calza-della-befana")}

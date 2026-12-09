@@ -30,7 +30,7 @@ function CacciaAllaCalzaDellaBefana() {
         ← Home
       </Link>
 
-      <div className="card-fun bg-[#e4d4f7]! mt-5 grid items-center gap-6 p-6 sm:grid-cols-[1fr_1.1fr] sm:gap-8 sm:p-10">
+      <div className="card-fun bg-[#cdeeea]! mt-5 grid items-center gap-6 p-6 sm:grid-cols-[1fr_1.1fr] sm:gap-8 sm:p-10">
         <img
           src={getKitCover("caccia-alla-calza-della-befana")}
           alt="Copertina del kit Caccia alla calza della Befana"
