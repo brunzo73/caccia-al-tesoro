@@ -1,4 +1,4 @@
-import { type PDFFont, PDFDocument, rgb, StandardFonts } from "pdf-lib";
+import { degrees, type PDFFont, PDFDocument, PDFPage, rgb, StandardFonts } from "pdf-lib";
 import kitFiles from "@/data/kit-files.json";
 import { LOGO_MISTEROINFESTA_BASE64 } from "@/data/logo-misteroinfesta-base64";
 import type { Package } from "@/data/packages";
@@ -8,6 +8,57 @@ import { fromAddress, resendClient } from "@/lib/resend.server";
 const BLU_NOTTE = rgb(0x1a / 255, 0x1a / 255, 0x2e / 255);
 const ROSA = rgb(0xe9 / 255, 0x1e / 255, 0x8c / 255);
 const GRIGIO = rgb(0x37 / 255, 0x47 / 255, 0x4f / 255);
+const TEAL = rgb(0x2a / 255, 0xb0 / 255, 0xab / 255);
+const GIALLO = rgb(0xf5 / 255, 0xc5 / 255, 0x1c / 255);
+const CONFETTI_COLORS = [ROSA, TEAL, GIALLO, BLU_NOTTE];
+
+/** Small seeded PRNG (mulberry32) so the confetti scatter looks random but is reproducible. */
+function mulberry32(seed: number): () => number {
+  let a = seed;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * Scatters small decorative confetti (dots and tiny rotated squares) down the
+ * left and right margins of a page — never inside the x: 50..width-50 text
+ * column, so it can't collide with whatever content ends up on that page.
+ */
+function drawConfetti(page: PDFPage, width: number, height: number) {
+  const rand = mulberry32(42);
+  const strips: Array<[number, number]> = [
+    [14, 38],
+    [width - 38, width - 14],
+  ];
+  for (const [xMin, xMax] of strips) {
+    const pieces = 11;
+    for (let i = 0; i < pieces; i++) {
+      const x = xMin + rand() * (xMax - xMin);
+      const y = 30 + rand() * (height - 60);
+      const color = CONFETTI_COLORS[Math.floor(rand() * CONFETTI_COLORS.length)]!;
+      const opacity = 0.45 + rand() * 0.3;
+      if (rand() > 0.5) {
+        page.drawCircle({ x, y, size: 2.5 + rand() * 2.5, color, opacity });
+      } else {
+        const size = 4 + rand() * 3;
+        page.drawRectangle({
+          x,
+          y,
+          width: size,
+          height: size,
+          color,
+          opacity,
+          rotate: degrees(rand() * 360),
+        });
+      }
+    }
+  }
+}
 
 /** Splits `text` into lines that each fit within `maxWidth` at the given font/size. */
 function wrapText(text: string, font: PDFFont, size: number, maxWidth: number): string[] {
@@ -52,6 +103,7 @@ async function buildCoverPdf(params: { origin: string; kits: Package[] }): Promi
   const { width, height } = page.getSize();
 
   const drawHeader = () => {
+    drawConfetti(page, width, height);
     page.drawImage(logoImage, {
       x: (width - logoDims.width) / 2,
       y: height - 50 - logoDims.height,
