@@ -173,6 +173,14 @@ export const packages: Package[] = [
  * quindi tenute in un elenco separato da `packages` invece che dentro di
  * esso, per non comparire nella griglia del catalogo o nei pack età/completo.
  */
+/**
+ * Fine della stagione delle feste: dal 7 gennaio 2027 (ora italiana) i banner
+ * di Natale e Befana in home spariscono da soli. Le pagine dei kit restano
+ * raggiungibili. Per la prossima stagione basta spostare questa data.
+ */
+export const FESTE_FINE = new Date("2027-01-07T00:00:00+01:00");
+export const isStagioneFeste = (now: Date = new Date()) => now < FESTE_FINE;
+
 export const specialPackages: Package[] = [
   {
     slug: "caccia-al-regalo-di-natale",

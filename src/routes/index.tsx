@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Pricing } from "@/components/Pricing";
 import { Button } from "@/components/ui/button";
-import { ageGroups, euro, faqs, getKitCover, getOffer, getPackage, photos, reviews } from "@/data/packages";
+import { ageGroups, euro, faqs, getKitCover, getOffer, getPackage, isStagioneFeste, photos, reviews } from "@/data/packages";
 
 const TITLE = "Caccia al tesoro pronta in 15 minuti: kit PDF per feste di bambini";
 const DESCRIPTION =
@@ -135,8 +135,8 @@ function Index() {
         </div>
       </Band>
 
-      {/* 1b. BANNER STAGIONALE: da togliere/nascondere dopo l'Epifania. */}
-      {natale && befana && (
+      {/* 1b. BANNER STAGIONALE: si nascondono da soli dopo l'Epifania (vedi FESTE_FINE). */}
+      {natale && befana && isStagioneFeste() && (
         <Band className="py-6! sm:py-8!">
           <div className="grid gap-5 sm:grid-cols-2">
             <Link
