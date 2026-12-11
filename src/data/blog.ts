@@ -6,6 +6,7 @@
 import type { ComponentType } from "react";
 import { CacciaAlTesoroInCasa } from "@/content/blog/caccia-al-tesoro-in-casa";
 import { GiochiCompleanno5AnniSenzaAnimatore } from "@/content/blog/giochi-compleanno-5-anni-senza-animatore";
+import { FestaATemaPiratiBambini } from "@/content/blog/festa-a-tema-pirati-bambini";
 
 export type BlogPost = {
   slug: string;
@@ -37,6 +38,15 @@ export const posts: BlogPost[] = [
     publishedAt: "2026-12-01",
     readingMinutes: 6,
     Content: GiochiCompleanno5AnniSenzaAnimatore,
+  },
+  {
+    slug: "festa-a-tema-pirati-bambini",
+    title: "Festa a tema pirati per bambini: idee, giochi e un tesoro vero da trovare",
+    description:
+      "Travestimenti in tre minuti, come invecchiare una mappa del tesoro e 5 giochi a tema pirati che funzionano davvero: la guida per una festa di compleanno indimenticabile.",
+    publishedAt: "2026-12-11",
+    readingMinutes: 6,
+    Content: FestaATemaPiratiBambini,
   },
 ];
 
