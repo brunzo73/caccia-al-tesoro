@@ -253,3 +253,61 @@ export async function sendOrderEmail(params: {
     throw new Error(`Invio email fallito: ${error.message}`);
   }
 }
+
+const escapeHtml = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+/**
+ * Destinatari interni avvisati a ogni ordine (es. titolari). Si impostano su
+ * Netlify con la variabile ORDER_NOTIFY_EMAIL, più indirizzi separati da
+ * virgola. Se manca, l'avviso semplicemente non parte.
+ */
+export function orderNotifyAddresses(): string[] {
+  return (process.env["ORDER_NOTIFY_EMAIL"] ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+/** Avviso interno "nuovo ordine": nessun allegato, solo il riepilogo. */
+export async function sendOrderNotification(params: {
+  to: string[];
+  customerEmail: string;
+  offerName: string;
+  kits: Package[];
+  amountTotal: number | null; // in centesimi, come lo dà Stripe
+  sessionId: string;
+}): Promise<void> {
+  const totale =
+    params.amountTotal == null
+      ? "n.d."
+      : new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" }).format(
+          params.amountTotal / 100,
+        );
+  const quando = new Intl.DateTimeFormat("it-IT", {
+    dateStyle: "full",
+    timeStyle: "short",
+    timeZone: "Europe/Rome",
+  }).format(new Date());
+  const kitList = params.kits.map((k) => `<li>${escapeHtml(k.title)}</li>`).join("");
+
+  const { error } = await resendClient().emails.send({
+    from: fromAddress(),
+    to: params.to,
+    subject: `🎉 Nuovo ordine: ${params.offerName} (${totale})`,
+    html: `
+      <p><b>Nuovo ordine su MisteroInFesta.it</b></p>
+      <p><b>Offerta:</b> ${escapeHtml(params.offerName)}<br>
+      <b>Totale:</b> ${totale}<br>
+      <b>Cliente:</b> ${escapeHtml(params.customerEmail)}<br>
+      <b>Quando:</b> ${quando}</p>
+      <p><b>Kit consegnati:</b></p>
+      <ul>${kitList}</ul>
+      <p style="color:#666;font-size:12px">Il cliente ha già ricevuto l'email con i link ai PDF.
+      Rif. Stripe: ${escapeHtml(params.sessionId)}</p>
+    `,
+  });
+  if (error) {
+    throw new Error(`Invio avviso ordine fallito: ${error.message}`);
+  }
+}

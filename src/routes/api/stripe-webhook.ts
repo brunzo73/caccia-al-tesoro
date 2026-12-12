@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getOffer, resolveKits } from "@/data/packages";
-import { sendOrderEmail } from "@/lib/order-email.server";
+import { orderNotifyAddresses, sendOrderEmail, sendOrderNotification } from "@/lib/order-email.server";
 import { getStripe } from "@/lib/stripe.server";
 
 /**
@@ -88,6 +88,26 @@ export const Route = createFileRoute("/api/stripe-webhook")({
           });
           // 500 so Stripe retries the webhook (it retries on non-2xx for a while).
           return new Response("Invio email fallito.", { status: 500 });
+        }
+
+        // Avviso interno ai titolari. Se fallisce lo registriamo e basta: il
+        // cliente è già servito, e un 500 farebbe ripartire anche la sua email.
+        const notifyTo = orderNotifyAddresses();
+        if (notifyTo.length > 0) {
+          try {
+            await sendOrderNotification({
+              to: notifyTo,
+              customerEmail,
+              offerName: offer.name,
+              kits,
+              amountTotal: session.amount_total ?? null,
+              sessionId: session.id,
+            });
+          } catch (error) {
+            console.error("Stripe webhook: avviso interno non inviato.", error, {
+              sessionId: session.id,
+            });
+          }
         }
 
         return new Response("ok", { status: 200 });
