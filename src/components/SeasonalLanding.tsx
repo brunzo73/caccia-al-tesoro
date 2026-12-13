@@ -56,7 +56,8 @@ export function SeasonalLanding({ c }: { c: SeasonalConfig }) {
         className={`card-fun ${c.heroBg} relative mt-2 grid items-center gap-3 overflow-hidden p-5 sm:mt-5 sm:grid-cols-[55fr_45fr] sm:items-start sm:gap-6 sm:px-6 sm:py-6`}
       >
         <Decorations kind={c.decorations} />
-        <div className="relative">
+        {/* sm:pt: il badge si allinea alla prima riga del titolo a destra. */}
+        <div className="relative sm:pt-1.5">
           {/* Da desktop il badge sta sopra il ventaglio; da mobile resta sopra il titolo. */}
           <span className="mb-3 hidden rounded-full border-2 border-foreground bg-primary px-[1.15rem] py-[0.3rem] text-[0.86rem] font-extrabold uppercase tracking-wide text-primary-foreground sm:inline-block">
             {offer.badge}
