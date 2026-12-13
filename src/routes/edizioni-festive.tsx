@@ -28,11 +28,7 @@ function EdizioniFestive() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:py-12">
-      <Link to="/" className="text-sm font-bold text-primary hover:underline">
-        ← Home
-      </Link>
-
-      <div className="card-fun mt-5 bg-[#1b5e3a]! p-6 text-center text-white sm:p-10">
+      <div className="card-fun bg-[#1b5e3a]! p-6 text-center text-white sm:p-10">
         <span className="inline-block rounded-full border-2 border-white/40 bg-white/10 px-4 py-1 text-xs font-extrabold uppercase tracking-wide">
           {bundle.badge}
         </span>

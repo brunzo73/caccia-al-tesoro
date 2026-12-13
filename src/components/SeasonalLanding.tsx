@@ -47,13 +47,9 @@ export function SeasonalLanding({ c }: { c: SeasonalConfig }) {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-4 sm:py-12">
-      <Link to="/" className="text-sm font-bold text-primary hover:underline">
-        ← Home
-      </Link>
-
       {/* 1. RIQUADRO INIZIALE */}
       <div
-        className={`card-fun ${c.heroBg} relative mt-2 grid items-center gap-3 overflow-hidden p-5 sm:mt-5 sm:grid-cols-[55fr_45fr] sm:items-start sm:gap-6 sm:px-6 sm:py-6`}
+        className={`card-fun ${c.heroBg} relative grid items-center gap-3 overflow-hidden p-5 sm:grid-cols-[55fr_45fr] sm:items-start sm:gap-6 sm:px-6 sm:py-6`}
       >
         <Decorations kind={c.decorations} />
         {/* sm:pt: il badge si allinea alla prima riga del titolo a destra. */}
