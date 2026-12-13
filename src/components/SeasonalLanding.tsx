@@ -57,6 +57,10 @@ export function SeasonalLanding({ c }: { c: SeasonalConfig }) {
       >
         <Decorations kind={c.decorations} />
         <div className="relative">
+          {/* Da desktop il badge sta sopra il ventaglio; da mobile resta sopra il titolo. */}
+          <span className="mb-3 hidden rounded-full border-2 border-foreground bg-primary px-[1.15rem] py-[0.3rem] text-[0.86rem] font-extrabold uppercase tracking-wide text-primary-foreground sm:inline-block">
+            {offer.badge}
+          </span>
           <img
             src={c.fan.src}
             alt={c.fan.alt}
@@ -77,10 +81,10 @@ export function SeasonalLanding({ c }: { c: SeasonalConfig }) {
           </ul>
         </div>
         <div className="relative">
-          <span className="inline-block rounded-full border-2 border-foreground bg-primary px-4 py-1 text-xs font-extrabold uppercase tracking-wide text-primary-foreground">
+          <span className="inline-block rounded-full border-2 border-foreground bg-primary px-4 py-1 text-xs font-extrabold uppercase tracking-wide text-primary-foreground sm:hidden">
             {offer.badge}
           </span>
-          <h1 className="mt-2 text-[1.75rem] leading-tight font-extrabold sm:mt-3 sm:text-4xl">
+          <h1 className="mt-2 text-[1.75rem] leading-tight font-extrabold sm:mt-0 sm:text-4xl">
             {c.titleStart} <span className="text-primary">{c.titleAccent}</span>
           </h1>
           <p className="mt-1 font-bold text-muted-foreground sm:mt-2">{offer.tagline}</p>
