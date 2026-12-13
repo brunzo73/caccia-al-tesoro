@@ -29,7 +29,7 @@ const CONFIG: SeasonalConfig = {
     src: "/images/kit/natale-ventaglio.png",
     alt: "Copertina, mappa e diploma del kit Caccia al regalo di Natale",
   },
-  festiveLine: "Quest'anno, dopo il pranzo, si gioca tutti insieme: nonni compresi! 🎁",
+  festiveLine: "Grandi e piccoli insieme, nonni compresi! 🎁",
   decorations: "natale",
   welcome: {
     title: "Benvenuti al Natale di MisteroInFesta! 🎄",
