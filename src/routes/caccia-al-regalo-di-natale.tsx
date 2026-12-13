@@ -59,8 +59,9 @@ const CONFIG: SeasonalConfig = {
             🧩
           </span>
           <span>
-            <b>Gli adulti</b> risolvono un indovinello e sussurrano la risposta ai bambini: solo
-            quando collaborano si legge l'indizio successivo.
+            <b>Gli adulti</b> risolvono un indovinello: la risposta è il posto di casa dove si
+            nasconde il pezzo. Quando i bambini hanno finito la prova, la dicono
+            all'organizzatore e, se è giusta, tutti di corsa a cercarlo!
           </span>
         </li>
         <li className="flex gap-3">
