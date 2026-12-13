@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -126,8 +127,17 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+// Pagine con una propria sezione "Domande frequenti" (id="faq"): lì il link
+// "Domande" del menu resta sulla pagina invece di tornare alla home.
+const PAGES_WITH_OWN_FAQ = new Set([
+  "/caccia-al-regalo-di-natale",
+  "/caccia-alla-calza-della-befana",
+]);
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const ownFaq = PAGES_WITH_OWN_FAQ.has(pathname);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -148,9 +158,15 @@ function RootComponent() {
             <Link to="/" hash="cosa-ricevi" className="transition-colors hover:text-primary">
               Cosa ricevi
             </Link>
-            <Link to="/" hash="faq" className="transition-colors hover:text-primary">
-              Domande
-            </Link>
+            {ownFaq ? (
+              <a href="#faq" className="transition-colors hover:text-primary">
+                Domande
+              </a>
+            ) : (
+              <Link to="/" hash="faq" className="transition-colors hover:text-primary">
+                Domande
+              </Link>
+            )}
             <Link to="/blog" className="transition-colors hover:text-primary">
               Blog
             </Link>

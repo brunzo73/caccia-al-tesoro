@@ -159,3 +159,23 @@
     border-color: var(--color-ring);
   }
 }
+
+/* Decorazioni festive delle pagine stagionali: oscillazione lenta, ferma con
+   prefers-reduced-motion. */
+@keyframes festa-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-4px) rotate(calc(var(--r, 0deg) + 12deg));
+  }
+}
+.festa-deco {
+  animation: festa-float 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .festa-deco {
+    animation: none;
+  }
+}

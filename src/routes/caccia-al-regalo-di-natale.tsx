@@ -1,6 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Button } from "@/components/ui/button";
-import { brand, euro, getKitCover, getOffer } from "@/data/packages";
+import { createFileRoute } from "@tanstack/react-router";
+import { SeasonalLanding, type SeasonalConfig } from "@/components/SeasonalLanding";
+import { brand } from "@/data/packages";
 
 const TITLE = "Caccia al regalo di Natale per bambini e famiglie";
 const DESCRIPTION =
@@ -20,119 +20,101 @@ export const Route = createFileRoute("/caccia-al-regalo-di-natale")({
   component: CacciaAlRegaloDiNatale,
 });
 
-function CacciaAlRegaloDiNatale() {
-  const offer = getOffer("natale");
-  if (!offer) return null;
-
-  return (
-    <div className="mx-auto max-w-3xl px-4 py-8 sm:py-12">
-      <Link to="/" className="text-sm font-bold text-primary hover:underline">
-        ← Home
-      </Link>
-
-      <div className="card-fun bg-[#f9de79]! mt-5 grid items-center gap-6 p-6 sm:grid-cols-[1fr_1.1fr] sm:gap-8 sm:p-10">
-        <img
-          src={getKitCover("caccia-al-regalo-di-natale")}
-          alt="Copertina del kit Caccia al regalo di Natale"
-          className="mx-auto w-40 rounded-xl shadow-[6px_6px_0_#131638] sm:w-full sm:max-w-56"
-        />
-        <div>
-          <span className="inline-block rounded-full border-2 border-foreground bg-primary px-4 py-1 text-xs font-extrabold uppercase tracking-wide text-primary-foreground">
-            {offer.badge}
+const CONFIG: SeasonalConfig = {
+  offerId: "natale",
+  titleStart: "Caccia al regalo",
+  titleAccent: "di Natale",
+  heroBg: "bg-[#f9de79]!",
+  fan: {
+    src: "/images/kit/natale-ventaglio.png",
+    alt: "Copertina, mappa e diploma del kit Caccia al regalo di Natale",
+  },
+  festiveLine: "Quest'anno, dopo il pranzo, si gioca tutti insieme: nonni compresi! 🎁",
+  decorations: "natale",
+  welcome: {
+    title: "Benvenuti al Natale di MisteroInFesta! 🎄",
+    text: "Il pranzo è finito, la tavola è ancora apparecchiata e i bambini non stanno più fermi… Proprio in quel momento l'Omino di Zenzero ha nascosto il regalo di Natale in casa! Dividetevi in due squadre, Renne ed Elfi, con grandi e piccoli insieme: chi ricompone per primo la mappa trova il regalo.",
+    bg: "bg-[#fdeaec]!",
+  },
+  howItWorks: (
+    <>
+      <p className="mt-3">
+        L'Omino di Zenzero ha nascosto il regalo di Natale! Dividete la famiglia in due squadre
+        miste, <b>grandi e piccoli insieme</b>: Renne ed Elfi. Ogni squadra segue il proprio
+        percorso di 6 tappe, da giocare in casa dopo il pranzo di Natale.
+      </p>
+      <ul className="mt-5 space-y-3">
+        <li className="flex gap-3">
+          <span aria-hidden className="text-xl">
+            🧒
           </span>
-          <h1 className="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">
-            Caccia al regalo <span className="text-primary">di Natale</span>
-          </h1>
-          <p className="mt-3 font-bold text-muted-foreground">{offer.tagline}</p>
-          <div className="mt-4">
-            <span className="font-display text-4xl font-extrabold">{euro(offer.price)}</span>
-          </div>
-          <Button asChild className="mt-5 h-auto w-full whitespace-normal py-3 text-base font-bold">
-            <Link to="/ordine" search={{ offerta: "natale" }}>
-              {offer.cta}
-            </Link>
-          </Button>
-        </div>
-      </div>
+          <span>
+            <b>I bambini</b> fanno una prova di abilità a ogni tappa (salti, slalom, piccole sfide
+            fisiche).
+          </span>
+        </li>
+        <li className="flex gap-3">
+          <span aria-hidden className="text-xl">
+            🧩
+          </span>
+          <span>
+            <b>Gli adulti</b> risolvono un indovinello e sussurrano la risposta ai bambini: solo
+            quando collaborano si legge l'indizio successivo.
+          </span>
+        </li>
+        <li className="flex gap-3">
+          <span aria-hidden className="text-xl">
+            🏆
+          </span>
+          <span>
+            Vince la squadra che ricompone per prima la mappa e trova il regalo. Per tutti gli
+            altri, il diploma dei <b>Campioni di Natale</b>.
+          </span>
+        </li>
+      </ul>
+    </>
+  ),
+  gallery: [
+    { src: "/images/kit/natale-tappa.jpg", caption: "Una tappa (indovinelli nascosti)" },
+    { src: "/images/kit/natale-retro.jpg", caption: "Il retro dei pezzi della mappa", wide: true },
+    { src: "/images/kit/natale-istruzioni.jpg", caption: "Le istruzioni per chi organizza" },
+  ],
+  extraInclude: "Istruzioni per l'organizzatore e nascondigli suggeriti per entrambe le squadre",
+  crossPromo: { question: "Festeggi anche l'Epifania?" },
+  reassurance:
+    "🔒 Pagamento sicuro con Stripe · 📩 PDF via email subito dopo il pagamento · 🖨️ Puoi stamparlo anche la mattina di Natale",
+  faqs: [
+    {
+      q: "Quante persone possono giocare?",
+      a: "Si adatta a famiglie piccole e a tavolate numerose: basta dividersi in due squadre miste, Renne ed Elfi, con grandi e piccoli in ognuna.",
+    },
+    {
+      q: "Che età devono avere i bambini?",
+      a: "Le prove di abilità sono semplici (salti, slalom, piccole sfide) e gli indovinelli li risolvono gli adulti: possono giocare insieme bambini piccoli, ragazzi, genitori e nonni.",
+    },
+    {
+      q: "Quanto tempo serve per prepararla?",
+      a: "Circa 15 minuti: stampi, ritagli i pezzi della mappa e li nascondi seguendo l'elenco dei nascondigli suggeriti.",
+    },
+    {
+      q: "Cosa serve oltre al PDF?",
+      a: "Una stampante, un paio di forbici, un regalo da far trovare alla squadra vincitrice e un piccolo premio di consolazione per l'altra. Gli altri oggetti sono cose che hai già in casa.",
+    },
+    {
+      q: "Serve una stampante a colori?",
+      a: "No, va bene anche in bianco e nero. A colori è più bella.",
+    },
+    {
+      q: "Quando ricevo il PDF?",
+      a: "Subito: dopo il pagamento arriva via email il link per scaricarlo.",
+    },
+    {
+      q: "E se ho un problema con il file?",
+      a: "Scrivici a info@misteroinfesta.it: ti rispondiamo in giornata.",
+    },
+  ],
+};
 
-      <section className="mt-10">
-        <h2 className="text-2xl font-extrabold">Come funziona</h2>
-        <p className="mt-3">
-          L'Omino di Zenzero ha nascosto il regalo di Natale! Dividete la famiglia in due squadre
-          miste, <b>grandi e piccoli insieme</b>: Renne ed Elfi. Ogni squadra segue il proprio
-          percorso di 6 tappe, da giocare in casa dopo il pranzo di Natale.
-        </p>
-        <ul className="mt-5 space-y-3">
-          <li className="flex gap-3">
-            <span aria-hidden className="text-xl">
-              🧒
-            </span>
-            <span>
-              <b>I bambini</b> fanno una prova di abilità a ogni tappa (salti, slalom, piccole
-              sfide fisiche).
-            </span>
-          </li>
-          <li className="flex gap-3">
-            <span aria-hidden className="text-xl">
-              🧩
-            </span>
-            <span>
-              <b>Gli adulti</b> risolvono un indovinello e sussurrano la risposta ai bambini: solo
-              quando collaborano si legge l'indizio successivo.
-            </span>
-          </li>
-          <li className="flex gap-3">
-            <span aria-hidden className="text-xl">
-              🏆
-            </span>
-            <span>
-              Vince la squadra che ricompone per prima la mappa e trova il regalo. Per tutti gli
-              altri, il diploma dei <b>Campioni di Natale</b>.
-            </span>
-          </li>
-        </ul>
-      </section>
-
-      <section className="card-fun mt-8 p-6">
-        <h2 className="text-xl font-extrabold">Cosa include il PDF</h2>
-        <ul className="mt-4 space-y-2">
-          {offer.includes.map((i) => (
-            <li key={i} className="flex gap-2">
-              <span aria-hidden className="font-extrabold text-secondary">
-                ✓
-              </span>
-              <span>{i}</span>
-            </li>
-          ))}
-          <li className="flex gap-2">
-            <span aria-hidden className="font-extrabold text-secondary">
-              ✓
-            </span>
-            <span>Istruzioni per l'organizzatore e nascondigli suggeriti per entrambe le squadre</span>
-          </li>
-        </ul>
-      </section>
-
-      <div className="card-fun mt-8 flex flex-col items-center gap-2 bg-muted! p-6 text-center">
-        <p className="font-bold">Festeggi anche l'Epifania?</p>
-        <p className="text-sm text-muted-foreground">
-          Prendi entrambe le edizioni insieme e risparmi.
-        </p>
-        <Link to="/edizioni-festive" className="mt-1 text-sm font-bold text-primary hover:underline">
-          Scopri le Edizioni Festive →
-        </Link>
-      </div>
-
-      <div className="mt-8 flex flex-col items-center gap-3 text-center">
-        <Button asChild className="h-auto w-full max-w-sm whitespace-normal py-3 text-base font-bold sm:w-auto">
-          <Link to="/ordine" search={{ offerta: "natale" }}>
-            {offer.cta} · {euro(offer.price)}
-          </Link>
-        </Button>
-        <p className="text-sm text-muted-foreground">
-          Download immediato: ricevi il PDF via email subito dopo il pagamento.
-        </p>
-      </div>
-    </div>
-  );
+function CacciaAlRegaloDiNatale() {
+  return <SeasonalLanding c={CONFIG} />;
 }
