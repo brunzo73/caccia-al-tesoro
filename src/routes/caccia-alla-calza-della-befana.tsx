@@ -30,6 +30,7 @@ const CONFIG: SeasonalConfig = {
     alt: "Copertina, mappa e diploma del kit Caccia alla calza della Befana",
   },
   festiveLine: "Il 6 gennaio si gioca tutti insieme: nonni compresi! 🧦",
+  pills: ["🗺️ Mappa da ricomporre", "🧹 2 percorsi: Scope e Calze", "🏆 Diploma per tutti"],
   decorations: "befana",
   welcome: {
     title: "Benvenuti all'Epifania di MisteroInFesta! 🧹",

@@ -15,6 +15,7 @@ export type SeasonalConfig = {
   heroBg: string; // classe Tailwind dello sfondo del riquadro iniziale
   fan: { src: string; alt: string };
   festiveLine: string;
+  pills: string[]; // etichette sotto il ventaglio (solo desktop)
   decorations: "natale" | "befana";
   welcome: { title: string; text: string; bg: string };
   howItWorks: ReactNode;
@@ -52,16 +53,29 @@ export function SeasonalLanding({ c }: { c: SeasonalConfig }) {
 
       {/* 1. RIQUADRO INIZIALE */}
       <div
-        className={`card-fun ${c.heroBg} relative mt-2 grid items-center gap-3 overflow-hidden p-5 sm:mt-5 sm:grid-cols-[1.15fr_1fr] sm:gap-8 sm:p-10`}
+        className={`card-fun ${c.heroBg} relative mt-2 grid items-center gap-3 overflow-hidden p-5 sm:mt-5 sm:grid-cols-[55fr_45fr] sm:items-start sm:gap-6 sm:px-6 sm:py-6`}
       >
         <Decorations kind={c.decorations} />
-        <img
-          src={c.fan.src}
-          alt={c.fan.alt}
-          width={973}
-          height={598}
-          className="relative mx-auto max-h-[180px] w-auto max-w-full sm:max-h-none"
-        />
+        <div className="relative">
+          <img
+            src={c.fan.src}
+            alt={c.fan.alt}
+            width={973}
+            height={598}
+            className="mx-auto max-h-[180px] w-auto max-w-full sm:max-h-none sm:w-full"
+          />
+          {/* Solo da desktop: su mobile lo spazio serve al pulsante. */}
+          <ul className="mt-4 hidden flex-wrap justify-center gap-2 sm:flex">
+            {c.pills.map((p) => (
+              <li
+                key={p}
+                className="rounded-full border-2 border-[#131638] bg-white px-3 py-1 text-xs font-bold"
+              >
+                {p}
+              </li>
+            ))}
+          </ul>
+        </div>
         <div className="relative">
           <span className="inline-block rounded-full border-2 border-foreground bg-primary px-4 py-1 text-xs font-extrabold uppercase tracking-wide text-primary-foreground">
             {offer.badge}

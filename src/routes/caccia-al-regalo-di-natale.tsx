@@ -30,6 +30,7 @@ const CONFIG: SeasonalConfig = {
     alt: "Copertina, mappa e diploma del kit Caccia al regalo di Natale",
   },
   festiveLine: "Grandi e piccoli insieme, nonni compresi! 🎁",
+  pills: ["🗺️ Mappa da ricomporre", "🦌 2 percorsi: Renne ed Elfi", "🏆 Diploma per tutti"],
   decorations: "natale",
   welcome: {
     title: "Benvenuti al Natale di MisteroInFesta! 🎄",
