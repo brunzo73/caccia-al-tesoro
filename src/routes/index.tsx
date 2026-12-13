@@ -144,9 +144,11 @@ function Index() {
               className="group flex items-center gap-4 rounded-3xl border-[3px] border-foreground bg-[#9c1f2e] p-5 shadow-[6px_6px_0_#131638] transition-transform hover:-translate-y-0.5 sm:p-6"
             >
               <img
-                src={getKitCover("caccia-al-regalo-di-natale")}
+                src="/images/kit/natale-ventaglio.png"
                 alt=""
-                className="h-24 w-auto shrink-0 rounded-lg shadow-lg sm:h-28"
+                width={973}
+                height={598}
+                className="h-24 w-auto shrink-0 sm:h-28"
               />
               <div>
                 <span className="text-sm font-extrabold uppercase tracking-wide text-[#f9de79] sm:text-lg">
@@ -167,9 +169,11 @@ function Index() {
               className="group flex items-center gap-4 rounded-3xl border-[3px] border-foreground bg-age-toddler p-5 shadow-[6px_6px_0_#131638] transition-transform hover:-translate-y-0.5 sm:p-6"
             >
               <img
-                src={getKitCover("caccia-alla-calza-della-befana")}
+                src="/images/kit/befana-ventaglio.png"
                 alt=""
-                className="h-24 w-auto shrink-0 rounded-lg shadow-lg sm:h-28"
+                width={973}
+                height={598}
+                className="h-24 w-auto shrink-0 sm:h-28"
               />
               <div>
                 <span className="text-sm font-extrabold uppercase tracking-wide text-[#f9de79] sm:text-lg">
