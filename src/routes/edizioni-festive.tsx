@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { brand, euro, getKitCover, getOffer } from "@/data/packages";
+import { brand, euro, getOffer } from "@/data/packages";
 
 const TITLE = "Edizioni Festive: Caccia di Natale + Caccia della Befana";
 const DESCRIPTION =
@@ -60,9 +60,11 @@ function EdizioniFestive() {
       <ul className="mt-8 grid gap-5 sm:grid-cols-2">
         <li className="flex flex-col rounded-lg border border-input bg-[#f9de79] p-5">
           <img
-            src={getKitCover("caccia-al-regalo-di-natale")}
-            alt="Copertina del kit Caccia al regalo di Natale"
-            className="mx-auto h-40 w-auto rounded-md object-contain shadow-sm"
+            src="/images/kit/natale-ventaglio.png"
+            alt="Copertina, mappa e diploma del kit Caccia al regalo di Natale"
+            width={973}
+            height={598}
+            className="mx-auto max-h-48 w-auto max-w-full"
           />
           <h2 className="mt-4 text-xl font-extrabold">Caccia al regalo di Natale</h2>
           <p className="mt-2 flex-1 text-sm text-muted-foreground">
@@ -77,9 +79,11 @@ function EdizioniFestive() {
         </li>
         <li className="flex flex-col rounded-lg border border-input bg-[#f9de79] p-5">
           <img
-            src={getKitCover("caccia-alla-calza-della-befana")}
-            alt="Copertina del kit Caccia alla calza della Befana"
-            className="mx-auto h-40 w-auto rounded-md object-contain shadow-sm"
+            src="/images/kit/befana-ventaglio.png"
+            alt="Copertina, mappa e diploma del kit Caccia alla calza della Befana"
+            width={973}
+            height={598}
+            className="mx-auto max-h-48 w-auto max-w-full"
           />
           <h2 className="mt-4 text-xl font-extrabold">Caccia alla calza della Befana</h2>
           <p className="mt-2 flex-1 text-sm text-muted-foreground">
