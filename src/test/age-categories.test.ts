@@ -4,7 +4,7 @@ import { ageGroups, getPackage, packagesByAge } from "@/data/packages";
 describe("Age categories", () => {
   const categories = [
     { age: "3-4", cover: "animali-del-bosco", kits: ["cuccioli-da-trovare", "trenino-scomparso", "animali-del-bosco", "festa-delle-fate"] },
-    { age: "5-7", cover: "dinosauri-in-azione", kits: ["magia-e-fate", "missione-spia", "pirati-del-tesoro", "dinosauri-in-azione"] },
+    { age: "5-7", cover: "dinosauri-in-azione", kits: ["il-regno-delle-principesse", "missione-spia", "pirati-del-tesoro", "dinosauri-in-azione"] },
     { age: "8-10", cover: "agenti-segreti", kits: ["escape-room", "scienziati-pazzi", "detective-in-azione", "agenti-segreti"] },
     { age: "11+", cover: "mystery-party", kits: ["mystery-party", "laboratorio-segreto", "incantesimo-perduto", "sopravvivenza-nel-bosco"] },
   ];

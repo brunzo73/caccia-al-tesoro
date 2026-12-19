@@ -68,12 +68,12 @@ export const packages: Package[] = [
   },
   // 5-7 anni
   {
-    slug: "magia-e-fate",
-    title: "Magia e fate",
+    slug: "il-regno-delle-principesse",
+    title: "Il regno delle principesse",
     ageRange: "5-7",
     place: "Casa",
-    emoji: "💎",
-    short: "Trilli la fatina dispettosa ha rubato le 6 gemme magiche.",
+    emoji: "👑",
+    short: "Scintilla il draghetto dispettoso ha rubato le 6 gemme della Corona Reale.",
   },
   {
     slug: "missione-spia",
