@@ -22,10 +22,10 @@ export type Package = {
 };
 
 export const ageGroups = [
-  { label: "3-4 anni", value: "3-4", emoji: "🐣", cover: "/images/covers/animali-del-bosco.png", featuredSlug: "animali-del-bosco" },
-  { label: "5-7 anni", value: "5-7", emoji: "🌟", cover: "/images/covers/dinosauri-in-azione.png", featuredSlug: "dinosauri-in-azione" },
-  { label: "8-10 anni", value: "8-10", emoji: "🔍", cover: "/images/covers/agenti-segreti.png", featuredSlug: "agenti-segreti" },
-  { label: "11+ anni", value: "11+", emoji: "🚀", cover: "/images/covers/mystery-party.png", featuredSlug: "mystery-party" },
+  { label: "3-4 anni", value: "3-4", fan: "/images/kit/eta-3-4-ventaglio.png", emoji: "🐣", cover: "/images/covers/animali-del-bosco.png", featuredSlug: "animali-del-bosco" },
+  { label: "5-7 anni", value: "5-7", fan: "/images/kit/eta-5-7-ventaglio.png", emoji: "🌟", cover: "/images/covers/dinosauri-in-azione.png", featuredSlug: "dinosauri-in-azione" },
+  { label: "8-10 anni", value: "8-10", fan: "/images/kit/eta-8-10-ventaglio.png", emoji: "🔍", cover: "/images/covers/agenti-segreti.png", featuredSlug: "agenti-segreti" },
+  { label: "11+ anni", value: "11+", fan: "/images/kit/eta-11-ventaglio.png", emoji: "🚀", cover: "/images/covers/mystery-party.png", featuredSlug: "mystery-party" },
 ];
 // Nota: ageGroups.cover coincide sempre con getKitCover(featuredSlug); tenuto
 // come stringa esplicita per compatibilità col resto del codice che legge

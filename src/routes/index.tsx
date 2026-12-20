@@ -109,7 +109,7 @@ function Index() {
     <>
       {/* 1. HERO */}
       <Band className="py-6! sm:py-10!" tone="muted" confetti>
-        <div className="card-fun bg-[#f9de79]! grid items-center gap-6 p-6 md:grid-cols-[1.25fr_1fr] md:gap-12 md:p-10">
+        <div className="card-fun bg-[#f9de79]! grid items-center gap-6 p-6 md:grid-cols-[1fr_1.15fr] md:gap-8 md:p-10">
           <div className="text-left">
             <h1 className="text-3xl leading-tight font-extrabold sm:text-4xl">
               La tua caccia al tesoro per bambini,<br />
@@ -522,15 +522,13 @@ function HeroMockup() {
     "bg-age-teen text-background",
   ];
   return (
-    <nav aria-label="Scegli i kit per età" className="mx-auto grid w-full max-w-sm grid-cols-2 justify-items-center gap-x-6 gap-y-3 sm:gap-y-5 md:ml-auto md:mr-0">
+    <nav aria-label="Scegli i kit per età" className="mx-auto grid w-full max-w-xl grid-cols-2 justify-items-center gap-x-3 gap-y-4 sm:gap-x-6 sm:gap-y-6 md:ml-auto md:mr-0">
       {ageGroups.map((group, index) => (
         <Link key={group.value} to="/catalogo" search={{ eta: group.value }}
           aria-label={`Scopri i kit ${group.label}`}
-          className="group flex flex-col items-center gap-2 rounded-lg outline-offset-4 transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none">
-          <div className="w-28 overflow-hidden rounded-2xl bg-card shadow-[0_8px_20px_-6px_rgba(19,22,56,0.35)] sm:w-40">
-            <img src={group.cover} alt={`Copertina ${getPackage(group.featuredSlug)?.title ?? group.label}`}
-              width={520} height={751} className="aspect-[520/751] w-full object-cover" />
-          </div>
+          className="group flex w-full flex-col items-center gap-2 rounded-lg outline-offset-4 transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none">
+          <img src={group.fan} alt={`Le 4 cacce al tesoro per ${group.label}`}
+            width={822} height={496} className="aspect-[822/496] w-full" />
           <span className={`rounded-full px-3 py-1 text-xs leading-none font-extrabold sm:text-sm ${badgeClasses[index] ?? "bg-primary text-primary-foreground"}`}>
             {group.label}
           </span>
