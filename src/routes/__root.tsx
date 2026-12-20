@@ -137,7 +137,7 @@ const PAGES_WITH_OWN_FAQ = new Set([
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const ownFaq = PAGES_WITH_OWN_FAQ.has(pathname);
+  const ownFaq = PAGES_WITH_OWN_FAQ.has(pathname) || pathname.startsWith("/kit/");
 
   return (
     <QueryClientProvider client={queryClient}>

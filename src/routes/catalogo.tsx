@@ -11,6 +11,7 @@ import {
   packagesByAge,
   specialPackages,
 } from "@/data/packages";
+import { getKitDetail } from "@/data/kit-details";
 
 type Search = { eta?: string | undefined };
 
@@ -74,17 +75,45 @@ function Catalogo() {
         {kits.map((kit) => {
           return (
             <li key={kit.slug} className="flex flex-col rounded-lg border border-input bg-muted p-5">
-              <img
-                src={getKitFan(kit.slug)}
-                alt={`Copertina e pagine interne del kit ${kit.title}`}
-                width={973}
-                height={598}
-                loading="lazy"
-                className="mx-auto h-auto max-h-44 w-full object-contain"
-              />
+              {(() => {
+                const fan = (
+                  <img
+                    src={getKitFan(kit.slug)}
+                    alt={`Copertina e pagine interne del kit ${kit.title}`}
+                    width={973}
+                    height={598}
+                    loading="lazy"
+                    className="mx-auto h-auto max-h-44 w-full object-contain"
+                  />
+                );
+                return getKitDetail(kit.slug) ? (
+                  <Link to="/kit/$slug" params={{ slug: kit.slug }} className="block transition-transform hover:-translate-y-0.5">
+                    {fan}
+                  </Link>
+                ) : (
+                  fan
+                );
+              })()}
               <p className="mt-4 text-xs font-bold text-muted-foreground">{kit.ageRange} anni · {kit.place}</p>
-              <h2 className="mt-2 text-xl font-extrabold">{kit.title}</h2>
+              <h2 className="mt-2 text-xl font-extrabold">
+                {getKitDetail(kit.slug) ? (
+                  <Link to="/kit/$slug" params={{ slug: kit.slug }} className="hover:text-primary">
+                    {kit.title}
+                  </Link>
+                ) : (
+                  kit.title
+                )}
+              </h2>
               <p className="mt-2 flex-1 text-sm text-muted-foreground">{kit.short}</p>
+              {getKitDetail(kit.slug) && (
+                <Link
+                  to="/kit/$slug"
+                  params={{ slug: kit.slug }}
+                  className="mt-3 text-sm font-bold text-primary hover:underline"
+                >
+                  Guarda cosa contiene →
+                </Link>
+              )}
               {single && (
                 <Button asChild className="mt-5 h-auto whitespace-normal py-3 font-bold">
                   <Link to="/ordine" search={{ offerta: "singolo", tema: kit.slug }}>
