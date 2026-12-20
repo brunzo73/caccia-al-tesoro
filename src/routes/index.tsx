@@ -73,9 +73,9 @@ const contents = [
     d: "Da leggere ad alta voce, con un cattivo simpatico che tiene i bambini incollati.",
   },
   {
-    img: "/images/kit/scienziati-mappa.jpg",
-    t: "Carte-indizio illustrate",
-    d: "A colori, con la linea tratteggiata per ritagliarle in un attimo.",
+    img: "/images/kit/befana-mappa-verticale.jpg",
+    t: "Mappa del tesoro a puzzle",
+    d: "Illustrata a colori: si ritaglia in 6 pezzi e, pezzo dopo pezzo, svela dov'è il tesoro.",
   },
   {
     img: "/images/kit/scienziati-diploma.jpg",
