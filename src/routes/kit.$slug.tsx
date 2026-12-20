@@ -49,15 +49,21 @@ function KitPage() {
   const faqs = [
     {
       q: "Quanti bambini possono giocare?",
-      a: "Il gioco funziona sia con pochi bambini sia con tutta la classe: se sono tanti, formate piccoli gruppi che fanno le prove insieme. Si gioca tutti dalla stessa parte, senza gare.",
+      a:
+        detail.teams ??
+        "Il gioco funziona sia con pochi bambini sia con tutta la classe: se sono tanti, formate piccoli gruppi che fanno le prove insieme. Si gioca tutti dalla stessa parte, senza gare.",
     },
     {
       q: "Quanto tempo serve per prepararla?",
-      a: "Circa 15 minuti: stampi, ritagli i pezzi della mappa e li nascondi seguendo l'elenco dei nascondigli suggeriti.",
+      a:
+        detail.prep ??
+        "Circa 15 minuti: stampi, ritagli i pezzi della mappa e li nascondi seguendo l'elenco dei nascondigli suggeriti.",
     },
     {
       q: "Cosa serve oltre al PDF?",
-      a: "Una stampante, un paio di forbici e un piccolo tesoro finale (caramelle, adesivi o una sorpresina). Il resto lo trovi già in casa.",
+      a:
+        detail.needs ??
+        "Una stampante, un paio di forbici e un piccolo tesoro finale (caramelle, adesivi o una sorpresina). Il resto lo trovi già in casa.",
     },
     {
       q: "Serve una stampante a colori?",
