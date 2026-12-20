@@ -211,6 +211,12 @@ export const packagesByAge = (age: string) => packages.filter((p) => p.ageRange 
  * con pdf2image se il PDF cambia.
  */
 export const getKitCover = (slug: string) => `/images/covers/${slug}.png`;
+/** Ventaglio di 3 pagine del PDF (copertina, mappa o indizi, diploma), PNG trasparente. */
+const FAN_ALIASES: Record<string, string> = {
+  "caccia-al-regalo-di-natale": "natale",
+  "caccia-alla-calza-della-befana": "befana",
+};
+export const getKitFan = (slug: string) => `/images/kit/${FAN_ALIASES[slug] ?? slug}-ventaglio.png`;
 
 // ── Offerta ────────────────────────────────────────────────────────────────
 

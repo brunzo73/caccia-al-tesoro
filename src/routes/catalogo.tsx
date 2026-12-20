@@ -5,6 +5,7 @@ import {
   brand,
   euro,
   getKitCover,
+  getKitFan,
   getOffer,
   packages,
   packagesByAge,
@@ -74,9 +75,12 @@ function Catalogo() {
           return (
             <li key={kit.slug} className="flex flex-col rounded-lg border border-input bg-muted p-5">
               <img
-                src={getKitCover(kit.slug)}
-                alt={`Copertina ${kit.title}`}
-                className="mx-auto h-40 w-auto rounded-md object-contain shadow-sm"
+                src={getKitFan(kit.slug)}
+                alt={`Copertina e pagine interne del kit ${kit.title}`}
+                width={973}
+                height={598}
+                loading="lazy"
+                className="mx-auto h-auto max-h-44 w-full object-contain"
               />
               <p className="mt-4 text-xs font-bold text-muted-foreground">{kit.ageRange} anni · {kit.place}</p>
               <h2 className="mt-2 text-xl font-extrabold">{kit.title}</h2>
@@ -118,9 +122,12 @@ function Catalogo() {
               return (
                 <li key={kit.slug} className="flex flex-col rounded-lg border border-input bg-muted p-5">
                   <img
-                    src={getKitCover(kit.slug)}
-                    alt={`Copertina ${kit.title}`}
-                    className="mx-auto h-40 w-auto rounded-md object-contain shadow-sm"
+                    src={getKitFan(kit.slug)}
+                    alt={`Copertina e pagine interne del kit ${kit.title}`}
+                    width={973}
+                    height={598}
+                    loading="lazy"
+                    className="mx-auto h-auto max-h-44 w-full object-contain"
                   />
                   <p className="mt-4 text-xs font-bold text-muted-foreground">{kit.ageRange} · {kit.place}</p>
                   <h3 className="mt-2 text-xl font-extrabold">{kit.title}</h3>
