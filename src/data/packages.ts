@@ -233,9 +233,9 @@ export type Offer = {
   cta: string;
 };
 
-const SINGLE = 12.9;
+const SINGLE = 9.9;
 /** Prezzo di una singola edizione speciale/stagionale (Natale, Epifania, ...). */
-const SPECIAL_SINGLE = 14.9;
+const SPECIAL_SINGLE = 11.9;
 
 export const offers: Offer[] = [
   {
@@ -257,10 +257,10 @@ export const offers: Offer[] = [
     tagline: "Zero Imprevisti: Casa + Giardino",
     badge: "Il più scelto",
     featured: true,
-    price: 24.9,
+    price: 18.9,
     compareAt: SINGLE * 4,
     compareLabel: "4 kit acquistati singolarmente",
-    perUnit: "6,23 € a caccia invece di 12,90 €",
+    perUnit: "4,73 € a caccia invece di 9,90 €",
     description: "La tranquillità assoluta per la fascia d'età del tuo bambino, a prova di meteo.",
     includes: [
       "Tutti e 4 i kit PDF dell'età scelta",
@@ -273,10 +273,10 @@ export const offers: Offer[] = [
     name: "Cofanetto Completo",
     tagline: `${brand.name} VIP Pass`,
     badge: "Miglior valore",
-    price: 47,
+    price: 35.9,
     compareAt: SINGLE * 16,
     compareLabel: "16 kit acquistati singolarmente",
-    perUnit: "Meno di 3 € a kit",
+    perUnit: "Meno di 2,25 € a kit",
     description:
       "Per famiglie con più figli, educatori, o per essere coperti per tutte le feste future.",
     includes: [
@@ -331,7 +331,7 @@ export const specialOffers: Offer[] = [
     tagline: "Natale + Epifania, un'avventura a testa",
     badge: "Le due insieme, risparmi",
     featured: true,
-    price: 22.9,
+    price: 17.9,
     compareAt: SPECIAL_SINGLE * 2,
     compareLabel: "le 2 edizioni acquistate singolarmente",
     description:

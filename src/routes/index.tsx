@@ -373,7 +373,7 @@ function Index() {
             la casa e 2 per l'aperto: qualunque sia il meteo, la festa è salva.
           </p>
           <a href="#pacchetti" className="btn mt-7 bg-accent px-8 py-4 text-lg text-foreground">
-            Sblocca i 4 Kit Età a 24,90 €
+            Sblocca i 4 Kit Età a {euro(getOffer("eta")?.price ?? 0)}
           </a>
         </div>
       </Band>
