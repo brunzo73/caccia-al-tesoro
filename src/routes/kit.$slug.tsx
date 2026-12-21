@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { GiftLine } from "@/components/GiftLine";
 import { Button } from "@/components/ui/button";
 import { getKitDetail, type KitDetail } from "@/data/kit-details";
 import { faqLd, productLd } from "@/lib/seo";
@@ -143,6 +144,7 @@ function KitPage() {
             </li>
           ))}
         </ul>
+        <GiftLine />
       </section>
 
       {/* GALLERIA */}

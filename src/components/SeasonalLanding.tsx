@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { GiftLine } from "@/components/GiftLine";
 import type { CSSProperties, ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { euro, getOffer } from "@/data/packages";
@@ -147,6 +148,7 @@ export function SeasonalLanding({ c }: { c: SeasonalConfig }) {
             </li>
           ))}
         </ul>
+        <GiftLine />
       </section>
 
       <div className="card-fun mt-8 flex flex-col items-center gap-2 bg-muted! p-6 text-center">
