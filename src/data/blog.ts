@@ -8,6 +8,7 @@ import { CacciaAlTesoroInCasa } from "@/content/blog/caccia-al-tesoro-in-casa";
 import { GiochiCompleanno5AnniSenzaAnimatore } from "@/content/blog/giochi-compleanno-5-anni-senza-animatore";
 import { FestaATemaPiratiBambini } from "@/content/blog/festa-a-tema-pirati-bambini";
 import { FestaDiCompleannoSePiove } from "@/content/blog/festa-di-compleanno-se-piove";
+import { GiochiPranzoDiNatale, GIOCHI_NATALE_FAQ } from "@/content/blog/giochi-pranzo-di-natale-alternative-tombola";
 
 export type BlogPost = {
   slug: string;
@@ -19,6 +20,8 @@ export type BlogPost = {
   /** YYYY-MM-DD, solo se l'articolo è stato rivisto dopo la pubblicazione. */
   updatedAt?: string;
   readingMinutes: number;
+  /** Domande frequenti presenti nell'articolo (diventano dati strutturati FAQPage). */
+  faqs?: { q: string; a: string }[];
   /** Corpo dell'articolo, come componente React. */
   Content: ComponentType;
 };
@@ -59,6 +62,16 @@ export const posts: BlogPost[] = [
     publishedAt: "2026-12-21",
     readingMinutes: 6,
     Content: FestaDiCompleannoSePiove,
+  },
+  {
+    slug: "giochi-pranzo-di-natale-alternative-tombola",
+    title: "Giochi per il pranzo di Natale in famiglia: 7 alternative alla tombola",
+    description:
+      "7 giochi per il pranzo di Natale in famiglia, alternativi alla tombola: per bambini, genitori e nonni insieme, con poco o nessun materiale. Tabella rapida e consigli pratici.",
+    publishedAt: "2026-12-21",
+    readingMinutes: 5,
+    faqs: GIOCHI_NATALE_FAQ,
+    Content: GiochiPranzoDiNatale,
   },
 ];
 

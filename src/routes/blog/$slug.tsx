@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { formatDate, getPost } from "@/data/blog";
-import { articleLd } from "@/lib/seo";
+import { articleLd, faqLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/blog/$slug")({
   // Niente loader: i post sono dati statici importati nel bundle, non serve
@@ -29,6 +29,7 @@ export const Route = createFileRoute("/blog/$slug")({
           publishedAt: post.publishedAt,
           updatedAt: post.updatedAt,
         }),
+        ...(post.faqs ? [faqLd(post.faqs)] : []),
       ],
     };
   },
