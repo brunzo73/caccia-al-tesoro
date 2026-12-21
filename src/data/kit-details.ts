@@ -386,15 +386,16 @@ export const kitDetails: Record<string, KitDetail> = {
   "mystery-party": {
     story:
       "Il tesoro della festa è sparito! Al suo posto c'è solo un bigliettino firmato «il Ladro Misterioso», che ha nascosto le caramelle in casa e lasciato una pista di indizi. Chi risolve tutti gli enigmi, nell'ordine giusto, trova il tesoro.",
-    pages: 9,
+    pages: 12,
     contents: [
       "Istruzioni e soluzioni solo per l'organizzatore",
       "L'incipit da leggere ad alta voce",
       "10 bigliettini indizio per ciascuna squadra: ogni soluzione porta al nascondiglio successivo",
+      "Tra gli indizi, un cerca-parole e un gioco da colorare che nascondono il prossimo nascondiglio, con le soluzioni per l'organizzatore",
       "Il diploma di Detective dell'Anno",
     ],
     needs:
-      "Una stampante, le forbici, una pentola con coperchio in cui nascondere il tesoro e caramelle o dolcetti da metterci dentro.",
+      "Una stampante, le forbici, una pentola con coperchio in cui nascondere il tesoro, caramelle o dolcetti da metterci dentro e dei pennarelli per il gioco da colorare.",
     teams:
       "Due squadre giocano in parallelo con le stesse schede, ognuna con il suo foglio delle risposte. Va bene anche con squadre di due o tre ragazzi.",
     prep: "Circa 20 minuti: stampi, ritagli i bigliettini e li nascondi a ritroso, dal 10 al 2, seguendo le istruzioni. Il primo lo consegni a mano.",
@@ -405,6 +406,10 @@ export const kitDetails: Record<string, KitDetail> = {
       },
       { src: "/images/kit/mystery-party-schede.jpg", caption: "Le schede enigma (testo nascosto)" },
       {
+        src: "/images/kit/mystery-party-cercaparole.jpg",
+        caption: "Il cerca-parole con il mobile nascosto",
+      },
+      {
         src: "/images/kit/mystery-party-diploma.jpg",
         caption: "Il diploma di Detective dell'Anno",
       },
@@ -413,15 +418,16 @@ export const kitDetails: Record<string, KitDetail> = {
   "incantesimo-perduto": {
     story:
       "La strega Morgana ha rubato il Libro degli Incantesimi dell'Accademia di Magia! Gli apprendisti maghi risolvono gli enigmi magici, trovano il Codice Segreto e seguono gli ultimi indizi per recuperare il Libro, fatto di caramelle e dolci.",
-    pages: 10,
+    pages: 13,
     contents: [
       "Guida e soluzioni solo per l'organizzatore",
       "Il messaggio urgente da leggere alle squadre e il foglio del codice",
       "8 schede enigma per ciascuna squadra: le prime 6 formano il Codice Segreto, le ultime 2 portano al Libro",
+      "Tra gli enigmi, un cerca-parole e un gioco da colorare che nascondono un numero, con le soluzioni per l'organizzatore",
       "Il diploma di Mago Certificato",
     ],
     needs:
-      "Una stampante, le forbici, fogli e penne per i calcoli, un fiocco colorato per segnare l'albero finale e una scatola o un libro decorato pieno di caramelle.",
+      "Una stampante, le forbici, fogli e penne per i calcoli, pennarelli per il gioco da colorare, un fiocco colorato per segnare l'albero finale e una scatola o un libro decorato pieno di caramelle.",
     teams:
       "Due squadre giocano in parallelo con le stesse schede, ognuna con il suo foglio delle risposte. Va bene anche con squadre di due o tre ragazzi.",
     gallery: [
@@ -434,6 +440,10 @@ export const kitDetails: Record<string, KitDetail> = {
         caption: "Le schede enigma (testo nascosto)",
       },
       {
+        src: "/images/kit/incantesimo-perduto-cercaparole.jpg",
+        caption: "Il cerca-parole con il numero nascosto",
+      },
+      {
         src: "/images/kit/incantesimo-perduto-diploma.jpg",
         caption: "Il diploma di Mago Certificato",
       },
@@ -442,15 +452,16 @@ export const kitDetails: Record<string, KitDetail> = {
   "laboratorio-segreto": {
     story:
       "Il Dottor X ha fatto irruzione nel Laboratorio Gamma e ha rubato la Formula Z-9, la ricetta del dolce più buono del mondo, chiudendola in una cassaforte digitale. Gli agenti scelti risolvono 8 enigmi per scoprire il codice a 4 cifre.",
-    pages: 10,
+    pages: 13,
     contents: [
       "Guida e soluzioni solo per l'organizzatore",
       "Il messaggio urgente da leggere alle squadre e il foglio del codice",
       "8 schede enigma per ciascuna squadra, da risolvere a coppie per ottenere le 4 cifre",
+      "Tra gli enigmi, un cerca-parole e un gioco da colorare che nascondono un numero, con le soluzioni per l'organizzatore",
       "Il diploma di Agente Speciale",
     ],
     needs:
-      "Una stampante, le forbici, matite o penne e fogli per i calcoli, un tavolo grande e una scatola di caramelle come premio finale.",
+      "Una stampante, le forbici, matite o penne e fogli per i calcoli, pennarelli per il gioco da colorare, un tavolo grande e una scatola di caramelle come premio finale.",
     teams:
       "Due squadre giocano in parallelo con le stesse schede, ognuna con il suo foglio delle risposte. Va bene anche con squadre di due o tre ragazzi.",
     prep: "Circa 15 minuti: stampi, ritagli le schede enigma e le dividi tra le due squadre. Si gioca seduti al tavolo, senza nascondere niente.",
@@ -464,6 +475,10 @@ export const kitDetails: Record<string, KitDetail> = {
         caption: "Le schede enigma (testo nascosto)",
       },
       {
+        src: "/images/kit/laboratorio-segreto-cercaparole.jpg",
+        caption: "Il cerca-parole con il numero nascosto",
+      },
+      {
         src: "/images/kit/laboratorio-segreto-diploma.jpg",
         caption: "Il diploma di Agente Speciale",
       },
@@ -472,15 +487,16 @@ export const kitDetails: Record<string, KitDetail> = {
   "sopravvivenza-nel-bosco": {
     story:
       "Il campo base con le scorte è stato nascosto per sicurezza, e un ranger ha creato un percorso di enigmi per proteggerlo. Due squadre, gli Orsi e le Volpi, risolvono gli enigmi, scoprono il codice e trovano il campo base.",
-    pages: 9,
+    pages: 12,
     contents: [
       "Guida e soluzioni solo per l'organizzatore",
       "Il messaggio urgente da leggere alle squadre e il foglio del codice",
       "8 schede enigma per gli Orsi e 8 per le Volpi, da appendere a 6 punti stazione",
+      "Tra gli enigmi, un cerca-parole e un gioco da colorare che nascondono un numero, con le soluzioni per l'organizzatore",
       "Il diploma di Esploratori Certificati",
     ],
     needs:
-      "Uno spazio all'aperto con 5-6 punti distinti, una stampante, le forbici, nastro adesivo, un fiocco colorato per l'albero finale e una scatola di caramelle da nascondere.",
+      "Uno spazio all'aperto con 5-6 punti distinti, una stampante, le forbici, nastro adesivo, pennarelli per il gioco da colorare, un fiocco colorato per l'albero finale e una scatola di caramelle da nascondere.",
     teams:
       "Due squadre giocano in parallelo con le stesse schede, ognuna con il suo foglio delle risposte. Va bene anche con squadre di due o tre ragazzi.",
     prep: "Circa 30 minuti: stampi, ritagli le schede, nascondi il tesoro e appendi gli enigmi ai 6 punti stazione.",
@@ -492,6 +508,10 @@ export const kitDetails: Record<string, KitDetail> = {
       {
         src: "/images/kit/sopravvivenza-nel-bosco-schede.jpg",
         caption: "Le schede enigma (testo nascosto)",
+      },
+      {
+        src: "/images/kit/sopravvivenza-nel-bosco-cercaparole.jpg",
+        caption: "Il cerca-parole con il numero nascosto",
       },
       {
         src: "/images/kit/sopravvivenza-nel-bosco-diploma.jpg",
