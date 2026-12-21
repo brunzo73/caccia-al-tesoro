@@ -1,4 +1,5 @@
 import { degrees, type PDFFont, PDFDocument, PDFPage, rgb, StandardFonts } from "pdf-lib";
+import giftFiles from "@/data/gift-files.json";
 import kitFiles from "@/data/kit-files.json";
 import { LOGO_MISTEROINFESTA_BASE64 } from "@/data/logo-misteroinfesta-base64";
 import type { Package } from "@/data/packages";
@@ -90,7 +91,7 @@ function wrapText(text: string, font: PDFFont, size: number, maxWidth: number): 
 const PAGE_SIZE: [number, number] = [595.28, 841.89]; // A4
 const MARGIN_BOTTOM = 60;
 
-async function buildCoverPdf(params: { origin: string; kits: Package[] }): Promise<Uint8Array> {
+export async function buildCoverPdf(params: { origin: string; kits: Package[] }): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   const font = await doc.embedFont(StandardFonts.HelveticaBold);
   const fontRegular = await doc.embedFont(StandardFonts.Helvetica);
@@ -186,6 +187,29 @@ async function buildCoverPdf(params: { origin: string; kits: Package[] }): Promi
       font: fontRegular,
       color: rgb(0.1, 0.3, 0.7),
     });
+
+    // Regali in omaggio con il kit (es. disegno da colorare): elenco per slug in
+    // src/data/gift-files.json, così se ne possono aggiungere altri senza toccare il codice.
+    const gifts = (giftFiles as Record<string, Array<{ label: string; file: string }>>)[kit.slug] ?? [];
+    for (const gift of gifts) {
+      ensureSpace(40);
+      y -= 18;
+      page.drawText(`In regalo: ${gift.label}`, {
+        x: 70,
+        y,
+        size: 11,
+        font,
+        color: ROSA,
+      });
+      y -= 14;
+      page.drawText(`${params.origin}/downloads/${gift.file}.pdf`, {
+        x: 70,
+        y,
+        size: 10,
+        font: fontRegular,
+        color: rgb(0.1, 0.3, 0.7),
+      });
+    }
   }
 
   ensureSpace(90);
@@ -238,7 +262,7 @@ export async function sendOrderEmail(params: {
     html: `
       <p>Ciao!</p>
       <p>Grazie per aver acquistato <b>${params.offerName}</b> su MisteroInFesta.it.</p>
-      <p>In allegato trovi un PDF con i link per scaricare i tuoi kit.</p>
+      <p>In allegato trovi un PDF con i link per scaricare i tuoi kit, più un disegno da colorare in regalo.</p>
       <p>Buona caccia al tesoro! 🎉</p>
     `,
     attachments: [

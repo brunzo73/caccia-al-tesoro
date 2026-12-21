@@ -42,11 +42,11 @@ function Conferma() {
         <p className="mt-2 text-muted-foreground">
           {email ? (
             <>
-              Il pagamento è andato a buon fine. Riceverai a breve un'email con i tuoi PDF
-              all'indirizzo <span className="font-bold text-foreground">{email}</span>.
+              Il pagamento è andato a buon fine. Riceverai a breve un'email con i tuoi PDF e il
+              disegno da colorare in regalo all'indirizzo <span className="font-bold text-foreground">{email}</span>.
             </>
           ) : (
-            "Il pagamento è andato a buon fine. Riceverai a breve un'email con i tuoi PDF."
+            "Il pagamento è andato a buon fine. Riceverai a breve un'email con i tuoi PDF e il disegno da colorare in regalo."
           )}
         </p>
         <Link to="/" className="btn mt-5 bg-secondary text-secondary-foreground">
