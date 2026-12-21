@@ -7,6 +7,7 @@ import type { ComponentType } from "react";
 import { CacciaAlTesoroInCasa } from "@/content/blog/caccia-al-tesoro-in-casa";
 import { GiochiCompleanno5AnniSenzaAnimatore } from "@/content/blog/giochi-compleanno-5-anni-senza-animatore";
 import { FestaATemaPiratiBambini } from "@/content/blog/festa-a-tema-pirati-bambini";
+import { FestaDiCompleannoSePiove } from "@/content/blog/festa-di-compleanno-se-piove";
 
 export type BlogPost = {
   slug: string;
@@ -47,6 +48,15 @@ export const posts: BlogPost[] = [
     publishedAt: "2026-12-11",
     readingMinutes: 6,
     Content: FestaATemaPiratiBambini,
+  },
+  {
+    slug: "festa-di-compleanno-se-piove",
+    title: "Cosa fare se piove il giorno della festa di compleanno",
+    description:
+      "Il piano B si prepara prima, non la mattina stessa: quanto spazio serve in casa, quali giochi reggono il passaggio dal giardino al salotto e gli errori da evitare.",
+    publishedAt: "2026-12-21",
+    readingMinutes: 6,
+    Content: FestaDiCompleannoSePiove,
   },
 ];
 
