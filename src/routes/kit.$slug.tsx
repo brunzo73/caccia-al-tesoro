@@ -151,11 +151,11 @@ function KitPage() {
       <section className="mt-10">
         <h2 className="text-2xl font-extrabold">Guarda cosa c'è dentro</h2>
         <p className="mt-1 text-sm text-muted-foreground">Tocca un'immagine per ingrandirla.</p>
-        <ul className="-mx-4 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
+        <ul className={`-mx-4 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid ${detail.gallery.length === 4 ? "sm:grid-cols-4" : "sm:grid-cols-3"} sm:overflow-visible sm:px-0`}>
           {detail.gallery.map((g) => (
             <li key={g.src} className="w-[72%] shrink-0 snap-center sm:w-auto">
               <a
-                href={g.src}
+                href={g.full ?? g.src}
                 target="_blank"
                 rel="noopener"
                 className="block overflow-hidden rounded-xl border-2 border-foreground bg-white shadow-[4px_4px_0_#131638] transition-transform hover:-translate-y-0.5"

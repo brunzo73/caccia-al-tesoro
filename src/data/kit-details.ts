@@ -14,7 +14,7 @@ export type KitDetail = {
   teams?: string;
   prep?: string;
   /** Tre anteprime in public/images/kit (indizi e nascondigli sfocati). */
-  gallery: { src: string; caption: string; wide?: boolean }[];
+  gallery: { src: string; caption: string; wide?: boolean; full?: string }[];
 };
 
 export const kitDetails: Record<string, KitDetail> = {
@@ -36,8 +36,8 @@ export const kitDetails: Record<string, KitDetail> = {
       },
       {
         src: "/images/kit/il-regno-delle-principesse-mappa.jpg",
+        full: "/images/kit/il-regno-delle-principesse-mappa-intera.jpg",
         caption: "La mappa da ricomporre",
-        wide: true,
       },
       {
         src: "/images/kit/il-regno-delle-principesse-diploma.jpg",
@@ -68,8 +68,8 @@ export const kitDetails: Record<string, KitDetail> = {
       },
       {
         src: "/images/kit/cuccioli-da-trovare-mappa.jpg",
+        full: "/images/kit/cuccioli-da-trovare-mappa-intera.jpg",
         caption: "La mappa da ricomporre",
-        wide: true,
       },
       {
         src: "/images/kit/cuccioli-da-trovare-diploma.jpg",
@@ -100,8 +100,8 @@ export const kitDetails: Record<string, KitDetail> = {
       },
       {
         src: "/images/kit/trenino-scomparso-mappa.jpg",
+        full: "/images/kit/trenino-scomparso-mappa-intera.jpg",
         caption: "La mappa da ricomporre",
-        wide: true,
       },
       {
         src: "/images/kit/trenino-scomparso-diploma.jpg",
@@ -132,8 +132,8 @@ export const kitDetails: Record<string, KitDetail> = {
       },
       {
         src: "/images/kit/animali-del-bosco-mappa.jpg",
+        full: "/images/kit/animali-del-bosco-mappa-intera.jpg",
         caption: "La mappa da ricomporre",
-        wide: true,
       },
       {
         src: "/images/kit/animali-del-bosco-diploma.jpg",
@@ -164,8 +164,8 @@ export const kitDetails: Record<string, KitDetail> = {
       },
       {
         src: "/images/kit/festa-delle-fate-mappa.jpg",
+        full: "/images/kit/festa-delle-fate-mappa-intera.jpg",
         caption: "La mappa da ricomporre",
-        wide: true,
       },
       { src: "/images/kit/festa-delle-fate-diploma.jpg", caption: "Il diploma di Aiutante Magico" },
     ],
@@ -191,8 +191,8 @@ export const kitDetails: Record<string, KitDetail> = {
       },
       {
         src: "/images/kit/pirati-del-tesoro-mappa.jpg",
+        full: "/images/kit/pirati-del-tesoro-mappa-intera.jpg",
         caption: "La mappa da ricomporre",
-        wide: true,
       },
       { src: "/images/kit/pirati-del-tesoro-diploma.jpg", caption: "La patente da pirata" },
     ],
@@ -214,7 +214,11 @@ export const kitDetails: Record<string, KitDetail> = {
       "Si gioca tutti insieme, dalla stessa parte: nessuna gara e nessuno che perde. Va bene sia con pochi bambini sia con tanti.",
     gallery: [
       { src: "/images/kit/missione-spia-tappa.jpg", caption: "Due capitoli (indizi nascosti)" },
-      { src: "/images/kit/missione-spia-mappa.jpg", caption: "La mappa da ricomporre", wide: true },
+      {
+        src: "/images/kit/missione-spia-mappa.jpg",
+        full: "/images/kit/missione-spia-mappa-intera.jpg",
+        caption: "La mappa da ricomporre",
+      },
       { src: "/images/kit/missione-spia-diploma.jpg", caption: "Il diploma di Agente Speciale" },
     ],
   },
@@ -240,8 +244,8 @@ export const kitDetails: Record<string, KitDetail> = {
       },
       {
         src: "/images/kit/dinosauri-in-azione-mappa.jpg",
+        full: "/images/kit/dinosauri-in-azione-mappa-intera.jpg",
         caption: "La mappa da ricomporre",
-        wide: true,
       },
       {
         src: "/images/kit/dinosauri-in-azione-diploma.jpg",
@@ -252,25 +256,30 @@ export const kitDetails: Record<string, KitDetail> = {
   "agenti-segreti": {
     story:
       "La Talpa ha rubato i 6 file segreti dell'Agenzia Giardino e li ha sepolti in giro! L'agente Z affida la missione alle squadre: risolvere codici, calcoli e rebus per ritrovare ogni file e smascherare la Talpa.",
-    pages: 9,
+    pages: 11,
     contents: [
       "Istruzioni per chi organizza, con l'elenco dei nascondigli",
       "Il caso della Talpa in 6 capitoli",
-      "6 enigmi (codici, calcoli, rebus), ognuno con la sua prova fisica",
+      "6 enigmi (codici, logica e calcoli), ognuno con la sua prova fisica",
+      "Tra questi, 2 giochi da colorare: colorando solo le caselle giuste appare il numero che risolve l'enigma",
       "Risposte e indizi per l'organizzatore",
       "La mappa in 6 pezzi da ritagliare e ricomporre",
       "Il certificato di squadra Agenti Speciali",
     ],
     needs:
-      "Una stampante, le forbici, un foglietto e una penna per squadra per le risposte, e un baule o un sacchetto con il premio finale.",
+      "Una stampante, le forbici, un foglietto e una penna per squadra per le risposte,, pennarelli per i giochi da colorare e un baule o un sacchetto con il premio finale.",
     teams:
       "I bambini si dividono in due squadre che risolvono gli stessi enigmi in contemporanea: vince il turno chi risponde prima, ma il punteggio è solo per gioco. Alla fine tutti cercano insieme il tesoro.",
     gallery: [
       { src: "/images/kit/agenti-segreti-tappa.jpg", caption: "Due enigmi (risposte nascoste)" },
       {
+        src: "/images/kit/agenti-segreti-colora.jpg",
+        caption: "Il gioco da colorare con il numero nascosto",
+      },
+      {
         src: "/images/kit/agenti-segreti-mappa.jpg",
+        full: "/images/kit/agenti-segreti-mappa-intera.jpg",
         caption: "La mappa da ricomporre",
-        wide: true,
       },
       { src: "/images/kit/agenti-segreti-diploma.jpg", caption: "Il certificato di squadra" },
     ],
@@ -278,47 +287,64 @@ export const kitDetails: Record<string, KitDetail> = {
   "escape-room": {
     story:
       "Il Computer Malefico si è impossessato della casa e ha bloccato ogni porta con codici segreti! Per uscire bisogna sbloccare 6 livelli risolvendo i suoi enigmi: numeri, indovinelli e rebus.",
-    pages: 9,
+    pages: 11,
     contents: [
       "Istruzioni per chi organizza, con l'elenco dei nascondigli",
       "La storia del Computer Malefico in 6 livelli",
-      "6 enigmi (numeri, indovinelli, rebus), ognuno con la sua prova fisica",
+      "6 enigmi (numeri, indovinelli e logica), ognuno con la sua prova fisica",
+      "Tra questi, 2 giochi da colorare: colorando solo le caselle giuste appare il numero che risolve l'enigma",
       "Risposte e indizi per l'organizzatore",
       "La mappa in 6 pezzi da ritagliare e ricomporre",
       "Il certificato di squadra Escape Room Master",
     ],
     needs:
-      "Una stampante, le forbici, un foglietto e una penna per squadra (per non farsi copiare le risposte) e un baule o un sacchetto con caramelle e premi.",
+      "Una stampante, le forbici, un foglietto e una penna per squadra (per non farsi copiare le risposte), pennarelli per i giochi da colorare e un baule o un sacchetto con caramelle e premi.",
     teams:
       "I bambini si dividono in due squadre che risolvono gli stessi enigmi in contemporanea: vince il turno chi risponde prima, ma il punteggio è solo per gioco. Alla fine tutti cercano insieme il tesoro.",
     gallery: [
       { src: "/images/kit/escape-room-tappa.jpg", caption: "Due enigmi (risposte nascoste)" },
-      { src: "/images/kit/escape-room-mappa.jpg", caption: "La mappa da ricomporre", wide: true },
+      {
+        src: "/images/kit/escape-room-colora.jpg",
+        caption: "Il gioco da colorare con il numero nascosto",
+      },
+      {
+        src: "/images/kit/escape-room-mappa.jpg",
+        full: "/images/kit/escape-room-mappa-intera.jpg",
+        caption: "La mappa da ricomporre",
+      },
       { src: "/images/kit/escape-room-diploma.jpg", caption: "Il certificato di squadra" },
     ],
   },
   "scienziati-pazzi": {
     story:
       "Il Professor Caos ha mescolato le 6 formule segrete del laboratorio e le ha nascoste in giro per casa! Per ritrovarle servono veri scienziati: ogni esperimento nasconde un enigma di fisica, chimica o logica.",
-    pages: 9,
+    pages: 11,
     contents: [
       "Istruzioni per chi organizza, con l'elenco dei nascondigli",
       "La storia del Professor Caos in 6 esperimenti",
-      "6 enigmi di fisica, chimica e logica, ognuno con la sua prova fisica",
+      "6 esperimenti di fisica, chimica e logica, ognuno con la sua prova fisica",
+      "Tra questi, 2 giochi da colorare: colorando solo le caselle giuste appare la parola che risolve l'enigma",
       "Risposte e indizi per l'organizzatore",
       "La mappa in 6 pezzi da ritagliare e ricomporre",
       "Il diploma di squadra Scienziati Pazzi",
     ],
     needs:
-      "Una stampante, le forbici, un foglietto e una penna per squadra, un foglio di carta per l'esperimento 4 e un baule o un sacchetto con caramelle e premi.",
+      "Una stampante, le forbici, un foglietto e una penna per squadra, un foglio di carta per l'esperimento 4, pennarelli per i giochi da colorare e un baule o un sacchetto con caramelle e premi.",
     teams:
       "I bambini si dividono in due squadre che risolvono gli stessi enigmi in contemporanea: vince il turno chi risponde prima, ma il punteggio è solo per gioco. Alla fine tutti cercano insieme il tesoro.",
     gallery: [
-      { src: "/images/kit/scienziati-pazzi-tappa.jpg", caption: "Due enigmi (risposte nascoste)" },
+      {
+        src: "/images/kit/scienziati-pazzi-tappa.jpg",
+        caption: "Due esperimenti (risposte nascoste)",
+      },
+      {
+        src: "/images/kit/scienziati-pazzi-colora.jpg",
+        caption: "Il gioco da colorare con la parola nascosta",
+      },
       {
         src: "/images/kit/scienziati-pazzi-mappa.jpg",
+        full: "/images/kit/scienziati-pazzi-mappa-intera.jpg",
         caption: "La mappa da ricomporre",
-        wide: true,
       },
       { src: "/images/kit/scienziati-pazzi-diploma.jpg", caption: "Il diploma di squadra" },
     ],
@@ -326,17 +352,18 @@ export const kitDetails: Record<string, KitDetail> = {
   "detective-in-azione": {
     story:
       "Qualcuno ha rubato le prove in giro per il parco, e tutti i sospetti portano al Fantasma! Il detective Aldo ha bisogno di aiuto: ragionare sugli indizi, smascherare le bugie, risolvere codici e calcoli e raccogliere le 6 prove per chiudere il caso.",
-    pages: 9,
+    pages: 11,
     contents: [
       "Istruzioni per chi organizza, con l'elenco dei nascondigli",
       "Il caso del Fantasma in 6 capitoli",
       "6 enigmi (codici, calcoli, bugie da smascherare), ognuno con la sua prova fisica",
+      "Tra questi, 2 giochi da colorare: colorando solo le caselle giuste appare il numero che risolve l'enigma",
       "Risposte e indizi per l'organizzatore",
       "La mappa del parco in 6 pezzi da ritagliare e ricomporre",
       "Il certificato di squadra Detective Esperti",
     ],
     needs:
-      "Una stampante, le forbici, un taccuino (o un foglio e una penna) per squadra e un baule o un sacchetto con caramelle e premi.",
+      "Una stampante, le forbici, un taccuino (o un foglio e una penna) per squadra, pennarelli per i giochi da colorare e un baule o un sacchetto con caramelle e premi.",
     teams:
       "I bambini si dividono in due squadre che risolvono gli stessi enigmi in contemporanea: vince il turno chi risponde prima, ma il punteggio è solo per gioco. Alla fine tutti cercano insieme il tesoro.",
     gallery: [
@@ -345,9 +372,13 @@ export const kitDetails: Record<string, KitDetail> = {
         caption: "Due enigmi (risposte nascoste)",
       },
       {
+        src: "/images/kit/detective-in-azione-colora.jpg",
+        caption: "Il gioco da colorare con il numero nascosto",
+      },
+      {
         src: "/images/kit/detective-in-azione-mappa.jpg",
+        full: "/images/kit/detective-in-azione-mappa-intera.jpg",
         caption: "La mappa da ricomporre",
-        wide: true,
       },
       { src: "/images/kit/detective-in-azione-diploma.jpg", caption: "Il certificato di squadra" },
     ],
