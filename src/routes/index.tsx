@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Pricing } from "@/components/Pricing";
 import { Button } from "@/components/ui/button";
+import { faqLd } from "@/lib/seo";
 import { ageGroups, euro, faqs, getKitCover, getOffer, getPackage, isStagioneFeste, photos, reviews } from "@/data/packages";
 
 const TITLE = "Caccia al tesoro pronta in 15 minuti: kit PDF per feste di bambini";
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [faqLd(faqs)],
   }),
   component: Index,
 });

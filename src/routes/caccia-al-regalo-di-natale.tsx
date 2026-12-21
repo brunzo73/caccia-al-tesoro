@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SeasonalLanding, type SeasonalConfig } from "@/components/SeasonalLanding";
-import { brand } from "@/data/packages";
+import { brand, getOffer } from "@/data/packages";
+import { faqLd, offerProductLd } from "@/lib/seo";
 
 const TITLE = "Caccia al regalo di Natale per bambini e famiglie";
 const DESCRIPTION =
@@ -15,6 +16,10 @@ export const Route = createFileRoute("/caccia-al-regalo-di-natale")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+    ],
+    scripts: [
+      ...(getOffer("natale") ? [offerProductLd(getOffer("natale")!, "/caccia-al-regalo-di-natale", "/images/kit/natale-ventaglio.png")] : []),
+      faqLd(CONFIG.faqs),
     ],
   }),
   component: CacciaAlRegaloDiNatale,

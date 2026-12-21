@@ -14,6 +14,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { brand } from "@/data/packages";
+import { organizationLd } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -106,6 +107,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/images/icon-misteroinfesta.png", type: "image/png", sizes: "512x512" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
+    scripts: [organizationLd()],
   }),
   shellComponent: RootShell,
   component: RootComponent,

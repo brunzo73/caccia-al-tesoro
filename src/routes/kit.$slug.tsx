@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { getKitDetail } from "@/data/kit-details";
+import { getKitDetail, type KitDetail } from "@/data/kit-details";
+import { faqLd, productLd } from "@/lib/seo";
 import { brand, euro, getKitFan, getOffer, getPackage } from "@/data/packages";
 
 export const Route = createFileRoute("/kit/$slug")({
@@ -12,9 +13,10 @@ export const Route = createFileRoute("/kit/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) return {};
-    const { kit } = loaderData;
+    const { kit, detail } = loaderData;
+    const single = getOffer("singolo");
     const title = `${kit.title}: caccia al tesoro per bambini ${kit.ageRange} anni`;
-    const description = `${kit.short} Kit PDF da stampare per feste di ${kit.ageRange} anni, ${kit.place.toLowerCase()}: storia, prove, mappa e diplomi. Pronto in 15 minuti.`;
+    const description = `${kit.short} Kit PDF da stampare per feste di ${kit.ageRange} anni, da giocare ${kit.place === "Casa" ? "in casa" : "all'aperto"}: storia, prove, mappa e diplomi. Pronto in 15 minuti.`;
     return {
       meta: [
         { title: `${title} | ${brand.name}` },
@@ -24,29 +26,24 @@ export const Route = createFileRoute("/kit/$slug")({
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
       ],
+      scripts: [
+        productLd({
+          name: `${kit.title}: caccia al tesoro in PDF (${kit.ageRange} anni)`,
+          description,
+          path: `/kit/${kit.slug}`,
+          image: [getKitFan(kit.slug), ...detail.gallery.map((g) => g.src)],
+          price: single?.price ?? 0,
+          sku: kit.slug,
+        }),
+        faqLd(kitFaqs(detail)),
+      ],
     };
   },
   component: KitPage,
 });
 
-const REASSURANCE =
-  "🔒 Pagamento sicuro con Stripe · 📩 PDF via email subito dopo il pagamento · 🖨️ Lo stampi anche il giorno della festa";
-
-function KitPage() {
-  const { kit, detail } = Route.useLoaderData();
-  const single = getOffer("singolo");
-  const agePack = getOffer("eta");
-  if (!single) return null;
-
-  const BuyButton = ({ withPrice, className }: { withPrice?: boolean; className?: string }) => (
-    <Button asChild className={`h-auto whitespace-normal py-3 text-base font-bold ${className ?? ""}`}>
-      <Link to="/ordine" search={{ offerta: "singolo", tema: kit.slug }}>
-        Scegli questo kit{withPrice ? ` · ${euro(single.price)}` : ""}
-      </Link>
-    </Button>
-  );
-
-  const faqs = [
+function kitFaqs(detail: KitDetail) {
+  return [
     {
       q: "Quanti bambini possono giocare?",
       a:
@@ -78,6 +75,25 @@ function KitPage() {
       a: "Scrivici a info@misteroinfesta.it: ti rispondiamo in giornata.",
     },
   ];
+}
+
+const REASSURANCE =
+  "🔒 Pagamento sicuro con Stripe · 📩 PDF via email subito dopo il pagamento · 🖨️ Lo stampi anche il giorno della festa";
+
+function KitPage() {
+  const { kit, detail } = Route.useLoaderData();
+  const single = getOffer("singolo");
+  const agePack = getOffer("eta");
+  if (!single) return null;
+
+  const BuyButton = ({ withPrice, className }: { withPrice?: boolean; className?: string }) => (
+    <Button asChild className={`h-auto whitespace-normal py-3 text-base font-bold ${className ?? ""}`}>
+      <Link to="/ordine" search={{ offerta: "singolo", tema: kit.slug }}>
+        Scegli questo kit{withPrice ? ` · ${euro(single.price)}` : ""}
+      </Link>
+    </Button>
+  );
+
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-4 sm:py-12">
@@ -176,7 +192,7 @@ function KitPage() {
       <section id="faq" className="mt-10 scroll-mt-24">
         <h2 className="text-2xl font-extrabold">Domande frequenti</h2>
         <div className="mt-5 space-y-3">
-          {faqs.map((f) => (
+          {kitFaqs(detail).map((f) => (
             <details key={f.q} className="pop group rounded-2xl bg-card px-5 py-4">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-extrabold">
                 {f.q}

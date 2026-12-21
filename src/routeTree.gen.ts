@@ -18,6 +18,7 @@ import { Route as ContattiRouteImport } from './routes/contatti'
 import { Route as EdizioniFestiveRouteImport } from './routes/edizioni-festive'
 import { Route as OrdineRouteImport } from './routes/ordine'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TerminiRouteImport } from './routes/termini'
 import { Route as ApiStripeWebhookRouteImport } from './routes/api/stripe-webhook'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
@@ -70,6 +71,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TerminiRoute = TerminiRouteImport.update({
   id: '/termini',
   path: '/termini',
@@ -106,6 +112,7 @@ export interface FileRoutesByFullPath {
   '/edizioni-festive': typeof EdizioniFestiveRoute
   '/ordine': typeof OrdineRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/termini': typeof TerminiRoute
   '/api/stripe-webhook': typeof ApiStripeWebhookRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -122,6 +129,7 @@ export interface FileRoutesByTo {
   '/edizioni-festive': typeof EdizioniFestiveRoute
   '/ordine': typeof OrdineRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/termini': typeof TerminiRoute
   '/api/stripe-webhook': typeof ApiStripeWebhookRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -139,6 +147,7 @@ export interface FileRoutesById {
   '/edizioni-festive': typeof EdizioniFestiveRoute
   '/ordine': typeof OrdineRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/termini': typeof TerminiRoute
   '/api/stripe-webhook': typeof ApiStripeWebhookRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -157,6 +166,7 @@ export interface FileRouteTypes {
     | '/edizioni-festive'
     | '/ordine'
     | '/privacy'
+    | '/sitemap.xml'
     | '/termini'
     | '/api/stripe-webhook'
     | '/blog/$slug'
@@ -173,6 +183,7 @@ export interface FileRouteTypes {
     | '/edizioni-festive'
     | '/ordine'
     | '/privacy'
+    | '/sitemap.xml'
     | '/termini'
     | '/api/stripe-webhook'
     | '/blog/$slug'
@@ -189,6 +200,7 @@ export interface FileRouteTypes {
     | '/edizioni-festive'
     | '/ordine'
     | '/privacy'
+    | '/sitemap.xml'
     | '/termini'
     | '/api/stripe-webhook'
     | '/blog/$slug'
@@ -206,6 +218,7 @@ export interface RootRouteChildren {
   EdizioniFestiveRoute: typeof EdizioniFestiveRoute
   OrdineRoute: typeof OrdineRoute
   PrivacyRoute: typeof PrivacyRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TerminiRoute: typeof TerminiRoute
   ApiStripeWebhookRoute: typeof ApiStripeWebhookRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -278,6 +291,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/termini': {
       id: '/termini'
       path: '/termini'
@@ -326,6 +346,7 @@ const rootRouteChildren: RootRouteChildren = {
   EdizioniFestiveRoute: EdizioniFestiveRoute,
   OrdineRoute: OrdineRoute,
   PrivacyRoute: PrivacyRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TerminiRoute: TerminiRoute,
   ApiStripeWebhookRoute: ApiStripeWebhookRoute,
   BlogSlugRoute: BlogSlugRoute,

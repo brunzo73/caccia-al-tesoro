@@ -16,6 +16,8 @@ export type BlogPost = {
   description: string;
   /** YYYY-MM-DD */
   publishedAt: string;
+  /** YYYY-MM-DD, solo se l'articolo è stato rivisto dopo la pubblicazione. */
+  updatedAt?: string;
   readingMinutes: number;
   /** Corpo dell'articolo, come componente React. */
   Content: ComponentType;

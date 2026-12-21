@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { brand, euro, getOffer } from "@/data/packages";
+import { offerProductLd } from "@/lib/seo";
 
 const TITLE = "Edizioni Festive: Caccia di Natale + Caccia della Befana";
 const DESCRIPTION =
@@ -16,6 +17,9 @@ export const Route = createFileRoute("/edizioni-festive")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: getOffer("feste")
+      ? [offerProductLd(getOffer("feste")!, "/edizioni-festive", ["/images/kit/natale-ventaglio.png", "/images/kit/befana-ventaglio.png"])]
+      : [],
   }),
   component: EdizioniFestive,
 });
