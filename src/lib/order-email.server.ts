@@ -1,4 +1,4 @@
-import { degrees, type PDFFont, PDFDocument, PDFPage, rgb, StandardFonts } from "pdf-lib";
+import { degrees, PDFDocument, type PDFFont, PDFName, PDFPage, PDFString, rgb, StandardFonts } from "pdf-lib";
 import giftFiles from "@/data/gift-files.json";
 import kitFiles from "@/data/kit-files.json";
 import { LOGO_MISTEROINFESTA_BASE64 } from "@/data/logo-misteroinfesta-base64";
@@ -25,6 +25,41 @@ function mulberry32(seed: number): () => number {
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
+}
+
+const LINK_BLUE = rgb(0.1, 0.3, 0.7);
+
+/**
+ * Scritta cliccabile (blu e sottolineata) al posto dell'indirizzo lungo:
+ * il link vero resta nascosto dietro il testo, come in una pagina web.
+ */
+function drawLink(
+  page: PDFPage,
+  text: string,
+  url: string,
+  opts: { x: number; y: number; size: number; font: PDFFont },
+): number {
+  const width = opts.font.widthOfTextAtSize(text, opts.size);
+  page.drawText(text, { x: opts.x, y: opts.y, size: opts.size, font: opts.font, color: LINK_BLUE });
+  page.drawLine({
+    start: { x: opts.x, y: opts.y - 2 },
+    end: { x: opts.x + width, y: opts.y - 2 },
+    thickness: 0.7,
+    color: LINK_BLUE,
+  });
+  const link = page.doc.context.register(
+    page.doc.context.obj({
+      Type: "Annot",
+      Subtype: "Link",
+      Rect: [opts.x, opts.y - 4, opts.x + width, opts.y + opts.size],
+      Border: [0, 0, 0],
+      A: { Type: "Action", S: "URI", URI: PDFString.of(url) },
+    }),
+  );
+  const annots = page.node.lookup(PDFName.of("Annots"));
+  if (annots && "push" in annots) (annots as { push: (r: unknown) => void }).push(link);
+  else page.node.set(PDFName.of("Annots"), page.doc.context.obj([link]));
+  return width;
 }
 
 /**
@@ -164,7 +199,10 @@ export async function buildCoverPdf(params: { origin: string; kits: Package[] })
   );
 
   for (const kit of params.kits) {
-    ensureSpace(44);
+    // Il blocco del kit (titolo, link e regali) resta tutto sulla stessa pagina:
+    // altrimenti il link del regalo può finire da solo in cima alla pagina dopo.
+    const giftCount = ((giftFiles as Record<string, unknown[]>)[kit.slug] ?? []).length;
+    ensureSpace(45 + giftCount * 16);
     y -= 28;
     const token = (kitFiles as Record<string, string>)[kit.slug];
     const url = `${params.origin}/downloads/${token}.pdf`;
@@ -179,35 +217,21 @@ export async function buildCoverPdf(params: { origin: string; kits: Package[] })
       font,
       color: BLU_NOTTE,
     });
-    y -= 16;
-    page.drawText(url, {
-      x: 70,
-      y,
-      size: 10,
-      font: fontRegular,
-      color: rgb(0.1, 0.3, 0.7),
-    });
+    y -= 17;
+    drawLink(page, "Scarica il kit", url, { x: 70, y, size: 11, font: fontRegular });
 
     // Regali in omaggio con il kit (es. disegno da colorare): elenco per slug in
     // src/data/gift-files.json, così se ne possono aggiungere altri senza toccare il codice.
     const gifts = (giftFiles as Record<string, Array<{ label: string; file: string }>>)[kit.slug] ?? [];
     for (const gift of gifts) {
-      ensureSpace(40);
-      y -= 18;
-      page.drawText(`In regalo: ${gift.label}`, {
-        x: 70,
+      y -= 16;
+      const label = "In regalo: ";
+      page.drawText(label, { x: 70, y, size: 11, font, color: ROSA });
+      drawLink(page, gift.label, `${params.origin}/downloads/${gift.file}.pdf`, {
+        x: 70 + font.widthOfTextAtSize(label, 11),
         y,
         size: 11,
-        font,
-        color: ROSA,
-      });
-      y -= 14;
-      page.drawText(`${params.origin}/downloads/${gift.file}.pdf`, {
-        x: 70,
-        y,
-        size: 10,
         font: fontRegular,
-        color: rgb(0.1, 0.3, 0.7),
       });
     }
   }

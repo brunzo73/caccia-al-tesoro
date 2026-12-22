@@ -76,6 +76,11 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
       // di sola lettura quando riceve customer_email, quindi l'autocompilazione
       // del browser (o di Stripe Link) non può più sovrascriverlo.
       customer_email: data.email,
+      // Campo "Aggiungi codice promozionale" sulla pagina Stripe. I codici si creano
+      // dalla Dashboard Stripe (Catalogo prodotti → Coupon). Con un codice al 100%
+      // l'ordine costa 0 € e Stripe lo chiude senza chiedere la carta
+      // (payment_status "no_payment_required"): il webhook consegna i kit lo stesso.
+      allow_promotion_codes: true,
       line_items: [
         {
           price_data: {
