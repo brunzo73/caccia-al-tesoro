@@ -17,7 +17,7 @@ export const Route = createFileRoute("/kit/$slug")({
     const { kit, detail } = loaderData;
     const single = getOffer("singolo");
     const title = `${kit.title}: caccia al tesoro per bambini ${kit.ageRange} anni`;
-    const description = `${kit.short} Kit PDF da stampare per feste di ${kit.ageRange} anni, da giocare ${kit.place === "Casa" ? "in casa" : "all'aperto"}: storia, prove, mappa e diplomi. Pronto in 15 minuti.`;
+    const description = `${kit.short} Kit PDF da stampare per feste di ${kit.ageRange} anni, da giocare ${kit.place === "Casa" ? "in casa" : "all'aperto"}: ${kit.ageRange === "11+" ? "storia, enigmi e diplomi" : "storia, prove, mappa e diplomi"}. Pronto in 15 minuti.`;
     return {
       meta: [
         { title: `${title} | ${brand.name}` },
@@ -106,7 +106,7 @@ function KitPage() {
       <div className="card-fun bg-[#f9de79]! mt-2 grid items-center gap-3 p-5 sm:mt-4 sm:grid-cols-[55fr_45fr] sm:items-start sm:gap-6 sm:p-6">
         <img
           src={getKitFan(kit.slug)}
-          alt={`Copertina, mappa e diploma del kit ${kit.title}`}
+          alt={`Copertina, ${kit.ageRange === "11+" ? "schede enigma" : "mappa"} e diploma del kit ${kit.title}`}
           width={973}
           height={598}
           className="mx-auto max-h-[180px] w-auto max-w-full sm:max-h-none sm:w-full"

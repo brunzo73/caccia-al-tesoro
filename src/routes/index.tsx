@@ -77,7 +77,7 @@ const contents = [
   {
     img: "/images/kit/befana-mappa-verticale.jpg",
     t: "Mappa del tesoro a puzzle",
-    d: "Illustrata a colori: si ritaglia in 6 pezzi e, pezzo dopo pezzo, svela dov'è il tesoro.",
+    d: "Illustrata a colori: si ritaglia in 6 pezzi e, pezzo dopo pezzo, svela dov'è il tesoro. Per gli 11+, al posto della mappa, ci sono enigmi e indizi a catena.",
   },
   {
     img: "/images/kit/scienziati-diploma.jpg",

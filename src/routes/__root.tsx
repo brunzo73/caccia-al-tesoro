@@ -134,6 +134,7 @@ function RootShell({ children }: { children: ReactNode }) {
 const PAGES_WITH_OWN_FAQ = new Set([
   "/caccia-al-regalo-di-natale",
   "/caccia-alla-calza-della-befana",
+  "/caccia-al-tesoro-quando-piove",
 ]);
 
 function RootComponent() {

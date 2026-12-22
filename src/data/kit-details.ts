@@ -430,6 +430,7 @@ export const kitDetails: Record<string, KitDetail> = {
       "Una stampante, le forbici, fogli e penne per i calcoli, pennarelli per il gioco da colorare, un fiocco colorato per segnare l'albero finale e una scatola o un libro decorato pieno di caramelle.",
     teams:
       "Due squadre giocano in parallelo con le stesse schede, ognuna con il suo foglio delle risposte. Va bene anche con squadre di due o tre ragazzi.",
+    prep: "Circa 20 minuti: stampi, ritagli le schede enigma e le dividi tra le due squadre, leghi il fiocco colorato all'albero finale e nascondi il Libro degli Incantesimi con le caramelle.",
     gallery: [
       {
         src: "/images/kit/incantesimo-perduto-missione.jpg",

@@ -95,6 +95,20 @@ export function FestaDiCompleannoSePiove() {
         </li>
       </ul>
 
+      <div className="card-fun mt-6 bg-accent/30 p-5">
+        <p className="font-extrabold">🌧️ Una caccia al tesoro in casa, gratis da stampare</p>
+        <p className="mt-1 text-muted-foreground">
+          Per un pomeriggio di pioggia abbiamo preparato una caccia al tesoro per grandi e bambini:
+          4 indovinelli e 3 disegni da colorare svelano la parola che porta al tesoro.
+        </p>
+        <Link
+          to="/caccia-al-tesoro-quando-piove"
+          className="mt-2 inline-block font-bold text-primary underline"
+        >
+          Scaricala gratis →
+        </Link>
+      </div>
+
       <H2>Tre errori che rovinano il piano B (anche quando c'è)</H2>
       <P>
         <strong className="text-foreground">Avere un piano B "a parole" ma senza materiale pronto.</strong>{" "}

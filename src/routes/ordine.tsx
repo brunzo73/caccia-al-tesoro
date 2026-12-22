@@ -40,20 +40,22 @@ function Ordine() {
   const emailValid = EMAIL_RE.test(email.trim());
   const [recessoAccettato, setRecessoAccettato] = useState(false);
   const [recessoTouched, setRecessoTouched] = useState(false);
-  const offer = getOffer(search.offerta ?? "") ?? offers[1]!;
+  const baseOffer = getOffer(search.offerta ?? "") ?? offers[1]!;
   const age = ageGroups.find((g) => g.value === search.eta);
   // Stessa funzione usata server-side per creare la sessione Stripe e dal
   // webhook: qui e lì non possono mai risultare in disaccordo su cosa
   // comprende l'offerta scelta (es. "natale", che non richiede tema/età).
+  // Upsell: chi sta comprando solo Natale o solo Befana può spuntare, appena
+  // sopra il pulsante di pagamento, l'aggiunta dell'altra edizione al prezzo del
+  // bundle. Se non la tocca, paga solo l'edizione scelta.
+  const feste = getOffer("feste");
+  const complementId =
+    baseOffer.id === "natale" ? "befana" : baseOffer.id === "befana" ? "natale" : null;
+  const complement = complementId ? getOffer(complementId) : undefined;
+  const [addComplement, setAddComplement] = useState(false);
+  const offer = feste && complement && addComplement ? feste : baseOffer;
   const kits = resolveKits(offer, search.tema, search.eta);
   const incomplete = kits.length === 0;
-  // Upsell: chi sta comprando solo Natale o solo Befana vede qui la proposta
-  // di prendere entrambe col bundle scontato, proprio prima di pagare.
-  const feste = getOffer("feste");
-  const complementId = offer.id === "natale" ? "befana" : offer.id === "befana" ? "natale" : null;
-  const complement = complementId ? getOffer(complementId) : undefined;
-  const upsellSavings =
-    feste && complement ? offer.price + complement.price - feste.price : 0;
 
   const handlePay = async () => {
     setEmailTouched(true);
@@ -84,11 +86,11 @@ function Ordine() {
   };
 
   return (
-    <div className="mx-auto max-w-xl px-4 py-10">
-      <h1 className="text-3xl font-extrabold">Riepilogo dell'ordine</h1>
+    <div className="mx-auto max-w-xl px-4 py-5 sm:py-10">
+      <h1 className="text-2xl font-extrabold sm:text-3xl">Riepilogo dell'ordine</h1>
 
-      <div className="card-fun mt-6 p-6">
-        <p className="text-sm font-extrabold uppercase tracking-wide text-accent-foreground">
+      <div className="card-fun mt-4 p-5 sm:mt-6 sm:p-6">
+        <p className="hidden text-sm font-extrabold uppercase tracking-wide text-accent-foreground sm:block">
           {offer.tagline}
         </p>
         <h2 className="text-2xl font-extrabold">
@@ -101,9 +103,9 @@ function Ordine() {
             Manca la scelta {offer.id === "eta" ? "dell'età" : "del tema"}. Torna ai pacchetti e
             selezionala.
           </p>
-        ) : (
+        ) : kits.length === 1 && kits[0]!.title === offer.name ? null : (
           <>
-            <p className="mt-4 font-bold">
+            <p className="mt-3 font-bold">
               {kits.length === 1 ? "Il tuo kit:" : `I tuoi ${kits.length} kit:`}
             </p>
             <ul className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -129,7 +131,7 @@ function Ordine() {
           </>
         )}
 
-        <div className="mt-6 flex items-baseline justify-between border-t-2 border-border pt-4">
+        <div className="mt-4 flex items-baseline justify-between border-t-2 border-border pt-3">
           <span className="font-bold">Totale</span>
           <span className="flex items-baseline gap-2">
             {offer.compareAt && (
@@ -142,35 +144,13 @@ function Ordine() {
         </div>
       </div>
 
-      {feste && complement && (
-        <div className="card-fun mt-6 border-2 border-[#1b5e3a] bg-[#eafaf1] p-6">
-          <p className="text-sm font-extrabold uppercase tracking-wide text-[#1b5e3a]">
-            🎁 Offerta speciale
-          </p>
-          <p className="mt-2 font-bold">
-            Prendi anche {complement.name} e risparmi {euro(upsellSavings)}
-          </p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Invece di {euro(offer.price + complement.price)} per le due edizioni singole, con il
-            bundle paghi solo {euro(feste.price)}.
-          </p>
-          <Link
-            to="/ordine"
-            search={{ offerta: "feste" }}
-            className="btn mt-4 inline-block bg-[#1b5e3a] text-white hover:opacity-90"
-          >
-            Aggiungi e risparmia →
-          </Link>
-        </div>
-      )}
 
-      <div className="card-fun mt-6 p-6">
+      <div className="card-fun mt-4 p-5 sm:mt-6 sm:p-6">
         <label htmlFor="email" className="block font-bold">
           La tua email
         </label>
         <p className="mt-1 text-sm text-muted-foreground">
-          Ti mandiamo subito qui i link per scaricare i tuoi PDF: controllala bene prima di
-          continuare.
+          Qui ti arrivano subito i link per scaricare i PDF: controllala bene.
         </p>
         <input
           id="email"
@@ -188,34 +168,47 @@ function Ordine() {
             Inserisci un indirizzo email valido.
           </p>
         )}
-      </div>
 
-      <div className="card-fun mt-6 p-6">
-        <label className="flex cursor-pointer items-start gap-3">
+        <label className="mt-5 flex cursor-pointer items-start gap-3">
           <input
             type="checkbox"
             checked={recessoAccettato}
             onChange={(e) => setRecessoAccettato(e.target.checked)}
-            className="mt-1 size-5 shrink-0 accent-primary"
+            className="mt-0.5 size-5 shrink-0 accent-primary"
           />
           <span className="text-sm text-muted-foreground">
-            Confermo di voler ricevere subito il contenuto digitale acquistato e dichiaro di aver
-            preso visione dei{" "}
+            Voglio ricevere subito il PDF via email. So che, trattandosi di un contenuto digitale
+            consegnato subito, non potrò esercitare il recesso di 14 giorni (art. 59 Codice del
+            Consumo). Ho letto i{" "}
             <Link to="/termini" className="font-bold text-foreground underline">
               Termini e condizioni
             </Link>
-            , perdendo così il diritto di recesso di 14 giorni previsto per gli acquisti online
-            (art. 59 del Codice del Consumo).
+            .
           </span>
         </label>
         {recessoTouched && !recessoAccettato && (
           <p className="mt-2 text-sm font-bold text-destructive">
-            Devi accettare questa condizione per completare l'acquisto.
+            Spunta questa casella per completare l'acquisto.
           </p>
         )}
       </div>
 
-      <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
+      {feste && complement && (
+        <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-2xl border-2 border-dashed border-[#1b5e3a] bg-[#eafaf1] p-4">
+          <input
+            type="checkbox"
+            checked={addComplement}
+            onChange={(e) => setAddComplement(e.target.checked)}
+            className="mt-0.5 size-5 shrink-0 accent-[#1b5e3a]"
+          />
+          <span className="text-sm">
+            <b>Aggiungi anche la {complement.name}:</b> {euro(feste.price)} per entrambe invece
+            di {euro(baseOffer.price + complement.price)}
+          </span>
+        </label>
+      )}
+
+      <div className="mt-4 flex flex-col-reverse gap-3 sm:mt-6 sm:flex-row sm:justify-between">
         <Link to="/" hash="pacchetti" className="btn bg-muted">
           Cambia pacchetto
         </Link>
@@ -223,7 +216,7 @@ function Ordine() {
           type="button"
           disabled={incomplete || isRedirecting}
           onClick={handlePay}
-          className="btn bg-primary text-primary-foreground disabled:opacity-60"
+          className="btn w-full bg-primary text-primary-foreground disabled:opacity-60 sm:w-auto"
         >
           {isRedirecting ? "Un attimo…" : `Paga ${euro(offer.price)}`}
         </button>

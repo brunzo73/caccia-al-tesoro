@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CacciaAlRegaloDiNataleRouteImport } from './routes/caccia-al-regalo-di-natale'
+import { Route as CacciaAlTesoroQuandoPioveRouteImport } from './routes/caccia-al-tesoro-quando-piove'
 import { Route as CacciaAllaCalzaDellaBefanaRouteImport } from './routes/caccia-alla-calza-della-befana'
 import { Route as CatalogoRouteImport } from './routes/catalogo'
 import { Route as ConfermaRouteImport } from './routes/conferma'
@@ -35,6 +36,12 @@ const CacciaAlRegaloDiNataleRoute = CacciaAlRegaloDiNataleRouteImport.update({
   path: '/caccia-al-regalo-di-natale',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CacciaAlTesoroQuandoPioveRoute =
+  CacciaAlTesoroQuandoPioveRouteImport.update({
+    id: '/caccia-al-tesoro-quando-piove',
+    path: '/caccia-al-tesoro-quando-piove',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CacciaAllaCalzaDellaBefanaRoute =
   CacciaAllaCalzaDellaBefanaRouteImport.update({
     id: '/caccia-alla-calza-della-befana',
@@ -105,6 +112,7 @@ const KitSlugRoute = KitSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/caccia-al-regalo-di-natale': typeof CacciaAlRegaloDiNataleRoute
+  '/caccia-al-tesoro-quando-piove': typeof CacciaAlTesoroQuandoPioveRoute
   '/caccia-alla-calza-della-befana': typeof CacciaAllaCalzaDellaBefanaRoute
   '/catalogo': typeof CatalogoRoute
   '/conferma': typeof ConfermaRoute
@@ -122,6 +130,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/caccia-al-regalo-di-natale': typeof CacciaAlRegaloDiNataleRoute
+  '/caccia-al-tesoro-quando-piove': typeof CacciaAlTesoroQuandoPioveRoute
   '/caccia-alla-calza-della-befana': typeof CacciaAllaCalzaDellaBefanaRoute
   '/catalogo': typeof CatalogoRoute
   '/conferma': typeof ConfermaRoute
@@ -140,6 +149,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/caccia-al-regalo-di-natale': typeof CacciaAlRegaloDiNataleRoute
+  '/caccia-al-tesoro-quando-piove': typeof CacciaAlTesoroQuandoPioveRoute
   '/caccia-alla-calza-della-befana': typeof CacciaAllaCalzaDellaBefanaRoute
   '/catalogo': typeof CatalogoRoute
   '/conferma': typeof ConfermaRoute
@@ -159,6 +169,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/caccia-al-regalo-di-natale'
+    | '/caccia-al-tesoro-quando-piove'
     | '/caccia-alla-calza-della-befana'
     | '/catalogo'
     | '/conferma'
@@ -176,6 +187,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/caccia-al-regalo-di-natale'
+    | '/caccia-al-tesoro-quando-piove'
     | '/caccia-alla-calza-della-befana'
     | '/catalogo'
     | '/conferma'
@@ -193,6 +205,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/caccia-al-regalo-di-natale'
+    | '/caccia-al-tesoro-quando-piove'
     | '/caccia-alla-calza-della-befana'
     | '/catalogo'
     | '/conferma'
@@ -211,6 +224,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CacciaAlRegaloDiNataleRoute: typeof CacciaAlRegaloDiNataleRoute
+  CacciaAlTesoroQuandoPioveRoute: typeof CacciaAlTesoroQuandoPioveRoute
   CacciaAllaCalzaDellaBefanaRoute: typeof CacciaAllaCalzaDellaBefanaRoute
   CatalogoRoute: typeof CatalogoRoute
   ConfermaRoute: typeof ConfermaRoute
@@ -240,6 +254,13 @@ declare module '@tanstack/react-router' {
       path: '/caccia-al-regalo-di-natale'
       fullPath: '/caccia-al-regalo-di-natale'
       preLoaderRoute: typeof CacciaAlRegaloDiNataleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/caccia-al-tesoro-quando-piove': {
+      id: '/caccia-al-tesoro-quando-piove'
+      path: '/caccia-al-tesoro-quando-piove'
+      fullPath: '/caccia-al-tesoro-quando-piove'
+      preLoaderRoute: typeof CacciaAlTesoroQuandoPioveRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/caccia-alla-calza-della-befana': {
@@ -339,6 +360,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CacciaAlRegaloDiNataleRoute: CacciaAlRegaloDiNataleRoute,
+  CacciaAlTesoroQuandoPioveRoute: CacciaAlTesoroQuandoPioveRoute,
   CacciaAllaCalzaDellaBefanaRoute: CacciaAllaCalzaDellaBefanaRoute,
   CatalogoRoute: CatalogoRoute,
   ConfermaRoute: ConfermaRoute,
