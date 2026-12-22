@@ -82,7 +82,7 @@ const contents = [
   {
     img: "/images/kit/scienziati-diploma.jpg",
     t: "Diplomi finali",
-    d: "Uno per ogni partecipante, da compilare a mano e portare a casa.",
+    d: "Da compilare a mano e portare a casa: uno per ogni bambino fino ai 7 anni, uno per squadra per i più grandi.",
   },
 ];
 
@@ -94,13 +94,13 @@ const reasons = [
   },
   {
     e: "🤝",
-    t: "Si gioca tutti insieme",
-    d: "Tutti giocano e nessuno perde: il gruppo collabora e alla fine ogni bambino riceve il suo diploma.",
+    t: "Nessuno resta a guardare",
+    d: "Fino ai 7 anni si gioca tutti insieme e nessuno perde; dagli 8 anni due squadre si sfidano sugli stessi enigmi. E alla fine c'è un diploma per tutti.",
   },
   {
     e: "🎯",
     t: "Pensata per la loro età",
-    d: "Immagini e gioco di movimento per i più piccoli, enigmi e codici da decifrare per i più grandi.",
+    d: "Immagini e gioco di movimento per i più piccoli, enigmi, codici, giochi da colorare e cerca-parole per i più grandi.",
   },
 ];
 

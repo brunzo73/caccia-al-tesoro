@@ -139,7 +139,7 @@ export const packages: Package[] = [
     ageRange: "11+",
     place: "Casa",
     emoji: "🔎",
-    short: "Chi è il colpevole? Un vero giallo da risolvere insieme.",
+    short: "Il Ladro Misterioso ha nascosto il tesoro della festa: segui i 10 indizi e trovalo!",
   },
   {
     slug: "laboratorio-segreto",
@@ -163,7 +163,7 @@ export const packages: Package[] = [
     ageRange: "11+",
     place: "All'aperto",
     emoji: "🌲",
-    short: "Prove di orientamento e lavoro di squadra.",
+    short: "Orsi contro Volpi: risolvi gli enigmi del ranger e trova il campo base.",
   },
 ];
 
@@ -420,11 +420,11 @@ export const faqs = [
   },
   {
     q: "Cosa serve oltre al PDF?",
-    a: "Solo un paio di forbici, una penna per scrivere i nomi sui diplomi e qualche piccolo premio o caramella come tesoro finale.",
+    a: "Un paio di forbici, una penna per i nomi sui diplomi e qualche caramella o piccolo premio come tesoro finale. Alcuni kit chiedono in più cose che di solito sono già in casa: nastri colorati per i 3-4 anni, pennarelli per i giochi da colorare dagli 8 anni in su. L'elenco preciso è nella pagina di ogni kit.",
   },
   {
     q: "Quanti bambini possono giocare?",
-    a: "Da 2 fino a un gruppo numeroso. Si gioca tutti insieme: nessuno perde e alla fine ogni bambino riceve il suo diploma.",
+    a: "Da 2 fino a un gruppo numeroso. Fino ai 7 anni si gioca tutti insieme, senza gare: nessuno perde e alla fine ogni bambino riceve il suo diploma. Dagli 8 anni ci si divide in due squadre che risolvono gli stessi enigmi in parallelo, con un diploma per squadra.",
   },
   {
     q: "E se piove?",

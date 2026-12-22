@@ -111,8 +111,8 @@ export function CacciaAlTesoroInCasa() {
             Non hai tempo di scrivere indizi e storia da zero?
           </p>
           <p className="mt-1 text-muted-foreground">
-            I nostri kit PDF includono già tutto: storia a capitoli, 6 prove, carte-indizio e
-            diplomi finali, divisi per età dai 3 agli 11+ anni.
+            I nostri kit PDF includono già tutto: la storia, prove o enigmi adatti all'età, la mappa
+            o gli indizi da trovare e i diplomi finali, divisi per età dai 3 agli 11+ anni.
           </p>
         </div>
         <Link
