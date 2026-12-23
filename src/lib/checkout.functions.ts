@@ -16,6 +16,9 @@ type CheckoutInput = {
    * per contenuto digitale fornito subito (art. 59 lett. o Codice del Consumo).
    * Deve essere true: senza non si procede al pagamento. */
   recessoAccettato: boolean;
+  /** Solo per l'offerta "feste" scelta dalla riga di aggiunta in /ordine: l'edizione
+   * di partenza ("natale" o "befana"), per riportarci il cliente se torna indietro. */
+  offertaBase?: string;
 };
 
 // Controllo semplice lato server: niente di sofisticato, basta scartare input
@@ -69,6 +72,10 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
     const productName =
       offer.id === "eta" && age ? `${offer.name} · ${age.label}` : offer.name;
 
+    const offertaBase =
+      data.offerta === "feste" && (data.offertaBase === "natale" || data.offertaBase === "befana")
+        ? data.offertaBase
+        : undefined;
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       // Precompila e blocca il campo email sulla pagina Stripe con quella scritta
@@ -76,11 +83,11 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
       // di sola lettura quando riceve customer_email, quindi l'autocompilazione
       // del browser (o di Stripe Link) non può più sovrascriverlo.
       customer_email: data.email,
-      // Campo "Aggiungi codice promozionale" sulla pagina Stripe. I codici si creano
-      // dalla Dashboard Stripe (Catalogo prodotti → Coupon). Con un codice al 100%
-      // l'ordine costa 0 € e Stripe lo chiude senza chiedere la carta
-      // (payment_status "no_payment_required"): il webhook consegna i kit lo stesso.
-      allow_promotion_codes: true,
+      // Campo "Aggiungi codice promozionale" spento finché non ci sono codici sconto
+      // attivi. Per riattivarlo: true. Con un codice al 100% l'ordine costa 0 € e
+      // Stripe lo chiude senza chiedere la carta (payment_status
+      // "no_payment_required"): il webhook consegna i kit lo stesso.
+      allow_promotion_codes: false,
       line_items: [
         {
           price_data: {
@@ -96,8 +103,11 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
       ],
       // Stripe fills in {CHECKOUT_SESSION_ID} itself; keep the literal braces.
       success_url: `${data.origin}/conferma?session_id={CHECKOUT_SESSION_ID}`,
+      // Se il cliente aveva aggiunto l'altra edizione festiva dalla riga in /ordine,
+      // tornando indietro ritrova la sua edizione con la casella già spuntata (e può
+      // toglierla). Il prezzo resta comunque calcolato qui sul server.
       cancel_url: `${data.origin}/ordine?${new URLSearchParams({
-        offerta: data.offerta,
+        ...(offertaBase ? { offerta: offertaBase, aggiunta: "1" } : { offerta: data.offerta }),
         ...(data.tema ? { tema: data.tema } : {}),
         ...(data.eta ? { eta: data.eta } : {}),
       }).toString()}`,

@@ -1,9 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ageGroups, brand, euro, getOffer, offers, resolveKits } from "@/data/packages";
 import { createCheckoutSession } from "@/lib/checkout.functions";
 
-type Search = { offerta?: string | undefined; tema?: string | undefined; eta?: string | undefined };
+type Search = {
+  offerta?: string | undefined;
+  tema?: string | undefined;
+  eta?: string | undefined;
+  /** "1" quando si torna da Stripe dopo aver aggiunto l'altra edizione festiva. */
+  aggiunta?: number | undefined;
+};
 
 const str = (v: unknown) => (typeof v === "string" ? v : undefined);
 
@@ -16,6 +22,8 @@ export const Route = createFileRoute("/ordine")({
     offerta: str(s["offerta"]),
     tema: str(s["tema"]),
     eta: str(s["eta"]),
+    // Il router legge "aggiunta=1" come numero: accettiamo entrambe le forme.
+    aggiunta: s["aggiunta"] === 1 || s["aggiunta"] === "1" ? 1 : undefined,
   }),
   head: () => ({
     meta: [
@@ -52,10 +60,20 @@ function Ordine() {
   const complementId =
     baseOffer.id === "natale" ? "befana" : baseOffer.id === "befana" ? "natale" : null;
   const complement = complementId ? getOffer(complementId) : undefined;
-  const [addComplement, setAddComplement] = useState(false);
+  const [addComplement, setAddComplement] = useState(search.aggiunta === 1);
+  const upsellChosen = Boolean(feste && complement && addComplement);
   const offer = feste && complement && addComplement ? feste : baseOffer;
   const kits = resolveKits(offer, search.tema, search.eta);
   const incomplete = kits.length === 0;
+
+  // Tornando indietro da Stripe (freccia di Stripe o "indietro" del browser) la
+  // pagina può essere ripristinata dalla cache del browser con il pulsante ancora
+  // su "Un attimo…": qui lo rimettiamo sempre nello stato normale.
+  useEffect(() => {
+    const onPageShow = () => setIsRedirecting(false);
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
 
   const handlePay = async () => {
     setEmailTouched(true);
@@ -72,6 +90,7 @@ function Ordine() {
           origin: window.location.origin,
           email: email.trim(),
           recessoAccettato,
+          ...(upsellChosen ? { offertaBase: baseOffer.id } : {}),
         },
       });
       window.location.href = result.url;
@@ -177,7 +196,7 @@ function Ordine() {
             className="mt-0.5 size-5 shrink-0 accent-primary"
           />
           <span className="text-sm text-muted-foreground">
-            Voglio ricevere subito il PDF via email. So che, trattandosi di un contenuto digitale
+            Voglio ricevere subito i PDF via email. So che, trattandosi di un contenuto digitale
             consegnato subito, non potrò esercitare il recesso di 14 giorni (art. 59 Codice del
             Consumo). Ho letto i{" "}
             <Link to="/termini" className="font-bold text-foreground underline">
@@ -198,7 +217,10 @@ function Ordine() {
           <input
             type="checkbox"
             checked={addComplement}
-            onChange={(e) => setAddComplement(e.target.checked)}
+            onChange={(e) => {
+              setAddComplement(e.target.checked);
+              setIsRedirecting(false);
+            }}
             className="mt-0.5 size-5 shrink-0 accent-[#1b5e3a]"
           />
           <span className="text-sm">
