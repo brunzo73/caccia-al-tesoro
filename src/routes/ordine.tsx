@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ageGroups, brand, euro, getOffer, offers, resolveKits } from "@/data/packages";
 import { createCheckoutSession } from "@/lib/checkout.functions";
+import { pixelTrack, usePixelEvent } from "@/lib/metaPixel";
 
 type Search = {
   offerta?: string | undefined;
@@ -63,6 +64,14 @@ function Ordine() {
   const [addComplement, setAddComplement] = useState(search.aggiunta === 1);
   const upsellChosen = Boolean(feste && complement && addComplement);
   const offer = feste && complement && addComplement ? feste : baseOffer;
+  // AddToCart: la pagina si apre con un'offerta scelta (dopo il clic su "Scegli…").
+  usePixelEvent(
+    "AddToCart",
+    search.offerta
+      ? { content_name: offer.name, content_ids: [offer.id], content_type: "product", value: offer.price, currency: "EUR" }
+      : null,
+    `${search.offerta ?? ""}|${search.tema ?? ""}|${search.eta ?? ""}`,
+  );
   const kits = resolveKits(offer, search.tema, search.eta);
   const incomplete = kits.length === 0;
 
@@ -81,6 +90,15 @@ function Ordine() {
     if (!emailValid || !recessoAccettato) return;
     setErrorMessage(null);
     setIsRedirecting(true);
+    // Valori dell'offerta scelta in quel momento (11,90 o 17,90 con l'aggiunta).
+    pixelTrack("InitiateCheckout", {
+      content_name: offer.name,
+      content_ids: [offer.id],
+      content_type: "product",
+      value: offer.price,
+      currency: "EUR",
+      num_items: 1,
+    });
     try {
       const result = await createCheckoutSession({
         data: {

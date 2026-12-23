@@ -15,6 +15,9 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { brand } from "@/data/packages";
 import { organizationLd } from "@/lib/seo";
+import { CookieBanner } from "@/components/CookieBanner";
+import { openCookiePreferences, useConsent } from "@/lib/consent";
+import { pixelTrack } from "@/lib/metaPixel";
 
 function NotFoundComponent() {
   return (
@@ -141,6 +144,12 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const ownFaq = PAGES_WITH_OWN_FAQ.has(pathname) || pathname.startsWith("/kit/");
+  // PageView a ogni cambio di pagina (e subito dopo l'accettazione), solo con consenso.
+  const { consent } = useConsent();
+  const marketing = consent?.marketing === true;
+  useEffect(() => {
+    if (marketing) pixelTrack("PageView");
+  }, [pathname, marketing]);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -190,13 +199,17 @@ function RootComponent() {
       <footer className="bg-foreground px-4 text-background">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 py-6 text-sm font-semibold">
           <span>© {brand.name} · Cacce al tesoro in PDF pronte da stampare</span>
-          <nav className="flex gap-5">
+          <nav className="flex flex-wrap gap-x-5 gap-y-2">
             <Link to="/privacy">Privacy Policy</Link>
             <Link to="/termini">Termini</Link>
             <Link to="/contatti">Contatti</Link>
+            <button type="button" onClick={openCookiePreferences} className="font-semibold">
+              Preferenze cookie
+            </button>
           </nav>
         </div>
       </footer>
+      <CookieBanner />
     </QueryClientProvider>
   );
 }

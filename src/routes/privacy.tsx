@@ -55,11 +55,31 @@ export const Route = createFileRoute("/privacy")({
 
       <h2>Cookie e font esterni</h2>
       <p>
-        Il nostro sito non installa cookie di profilazione o di analisi del traffico. La pagina di
-        pagamento, ospitata da Stripe su un proprio dominio, può installare i propri cookie tecnici
-        secondo la privacy policy di Stripe. Il sito carica inoltre alcuni caratteri tipografici
-        (font) direttamente dai server di Google: nel farlo, il tuo browser comunica a Google il
-        tuo indirizzo IP.
+        <strong>Cookie tecnici (sempre attivi).</strong> Servono a far funzionare il sito e non
+        richiedono il consenso. Tra questi c'è il cookie <code>mif_consent</code>, che ricorda la
+        tua scelta sui cookie (con la data e la versione di questa informativa) per circa 6 mesi.
+        La pagina di pagamento, ospitata da Stripe su un proprio dominio, può installare i propri
+        cookie tecnici secondo la privacy policy di Stripe.
+      </p>
+      <p>
+        <strong>Meta Pixel (solo con il tuo consenso).</strong> Se lo accetti, usiamo il Meta Pixel
+        di Meta Platforms Ireland Ltd per misurare le visite e gli acquisti che arrivano dalle
+        nostre pubblicità su Facebook e Instagram e per migliorarle. La base giuridica è il tuo
+        consenso. Il pixel installa il cookie <code>_fbp</code>, che dura circa 90 giorni. Meta
+        tratta questi dati secondo la propria{" "}
+        <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">
+          informativa privacy
+        </a>
+        . Senza consenso il pixel non viene caricato e non inviamo nulla a Meta.
+      </p>
+      <p>
+        <strong>Come cambiare idea.</strong> Puoi accettare o revocare il consenso quando vuoi dal
+        link "Preferenze cookie" in fondo a ogni pagina. Se lo revochi, il pixel smette di
+        funzionare e cancelliamo i cookie di Meta dal nostro sito.
+      </p>
+      <p>
+        <strong>Font.</strong> Il sito carica alcuni caratteri tipografici (font) direttamente dai
+        server di Google: nel farlo, il tuo browser comunica a Google il tuo indirizzo IP.
       </p>
 
       <h2>Per quanto tempo conserviamo i dati</h2>

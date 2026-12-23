@@ -119,7 +119,7 @@ const CONFIG: SeasonalConfig = {
   extraInclude: "Istruzioni per l'organizzatore e nascondigli suggeriti per entrambe le squadre",
   crossPromo: { question: "Festeggi anche l'Epifania?" },
   reassurance:
-    "🔒 Pagamento sicuro con Stripe · 📩 PDF via email subito dopo il pagamento · 🖨️ Puoi stamparlo anche la mattina di Natale",
+    "🔒 Pagamento sicuro con Stripe · 📩 PDF via email subito dopo il pagamento",
   faqs: [
     {
       q: "Quante persone possono giocare?",

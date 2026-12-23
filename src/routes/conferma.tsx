@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { getOrderEmail } from "@/lib/order-confirmation.functions";
 import { brand } from "@/data/packages";
+import { usePixelEvent } from "@/lib/metaPixel";
 
 type Search = { session_id?: string | undefined };
 
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/conferma")({
   }),
   loader: async ({ location }) => {
     const sessionId = (location.search as Search).session_id;
-    if (!sessionId) return { email: null };
+    if (!sessionId) return { email: null, purchase: null };
     // Risultato serializzabile (solo stringa | null): ok in un loader, a
     // differenza del componente React del blog che non si poteva serializzare.
     return getOrderEmail({ data: { sessionId } });
@@ -32,7 +33,43 @@ export const Route = createFileRoute("/conferma")({
 });
 
 function Conferma() {
-  const { email } = Route.useLoaderData();
+  const { email, purchase } = Route.useLoaderData();
+  const { session_id: sessionId } = Route.useSearch();
+
+  // Purchase una sola volta per session_id, anche ricaricando la pagina.
+  const purchaseKey = sessionId ? `mif_purchase_${sessionId}` : "";
+  let alreadySent = false;
+  if (typeof window !== "undefined" && purchaseKey) {
+    try {
+      alreadySent = window.localStorage.getItem(purchaseKey) !== null;
+    } catch {
+      alreadySent = false;
+    }
+  }
+  usePixelEvent(
+    "Purchase",
+    purchase && sessionId && !alreadySent
+      ? {
+          value: purchase.value,
+          currency: purchase.currency,
+          content_name: purchase.name,
+          content_ids: [purchase.offerId],
+          content_type: "product",
+          num_items: 1,
+        }
+      : null,
+    purchaseKey,
+    {
+      eventId: sessionId,
+      onSent: () => {
+        try {
+          window.localStorage.setItem(purchaseKey, new Date().toISOString());
+        } catch {
+          /* niente localStorage: al massimo un doppio conteggio ricaricando */
+        }
+      },
+    },
+  );
 
   return (
     <div className="px-4 py-10">

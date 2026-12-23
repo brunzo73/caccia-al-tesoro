@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { brand, euro, getOffer } from "@/data/packages";
+import { usePixelEvent } from "@/lib/metaPixel";
 import { offerProductLd } from "@/lib/seo";
 
 const TITLE = "Edizioni Festive: Caccia di Natale + Caccia della Befana";
@@ -28,6 +29,13 @@ function EdizioniFestive() {
   const bundle = getOffer("feste");
   const natale = getOffer("natale");
   const befana = getOffer("befana");
+  usePixelEvent(
+    "ViewContent",
+    bundle
+      ? { content_name: bundle.name, content_ids: [bundle.id], content_type: "product", value: bundle.price, currency: "EUR" }
+      : null,
+    "feste",
+  );
   if (!bundle || !natale || !befana) return null;
 
   return (

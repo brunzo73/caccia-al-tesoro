@@ -3,6 +3,7 @@ import { GiftLine } from "@/components/GiftLine";
 import type { CSSProperties, ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { euro, getOffer } from "@/data/packages";
+import { usePixelEvent } from "@/lib/metaPixel";
 
 /**
  * Pagina di destinazione dei kit stagionali (Natale, Befana): stessa struttura,
@@ -35,6 +36,13 @@ export type SeasonalConfig = {
 
 export function SeasonalLanding({ c }: { c: SeasonalConfig }) {
   const offer = getOffer(c.offerId);
+  usePixelEvent(
+    "ViewContent",
+    offer
+      ? { content_name: offer.name, content_ids: [offer.id], content_type: "product", value: offer.price, currency: "EUR" }
+      : null,
+    c.offerId,
+  );
   if (!offer) return null;
 
   const BuyButton = ({ withPrice, className }: { withPrice?: boolean; className?: string }) => (

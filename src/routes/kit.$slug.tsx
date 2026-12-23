@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { getKitDetail, type KitDetail } from "@/data/kit-details";
 import { faqLd, productLd } from "@/lib/seo";
 import { brand, euro, getKitFan, getOffer, getPackage } from "@/data/packages";
+import { usePixelEvent } from "@/lib/metaPixel";
 
 export const Route = createFileRoute("/kit/$slug")({
   loader: ({ params }) => {
@@ -85,6 +86,13 @@ function KitPage() {
   const { kit, detail } = Route.useLoaderData();
   const single = getOffer("singolo");
   const agePack = getOffer("eta");
+  usePixelEvent(
+    "ViewContent",
+    single
+      ? { content_name: kit.title, content_ids: [kit.slug], content_type: "product", value: single.price, currency: "EUR" }
+      : null,
+    kit.slug,
+  );
   if (!single) return null;
 
   const BuyButton = ({ withPrice, className }: { withPrice?: boolean; className?: string }) => (
