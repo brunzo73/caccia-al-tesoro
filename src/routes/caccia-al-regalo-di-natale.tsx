@@ -35,6 +35,36 @@ const CONFIG: SeasonalConfig = {
     alt: "Copertina, mappa e diploma del kit Caccia al regalo di Natale",
   },
   festiveLine: "Grandi e piccoli insieme, nonni compresi! 🎁",
+  heroLabel: "🖨️ La stampi anche la mattina di Natale",
+  buyLine:
+    "Caccia al tesoro da stampare: Renne contro Elfi, prove per i bambini, indovinelli per gli adulti, mappa da ricomporre e diploma per tutti.",
+  realPhotos: [
+    {
+      src: "/images/kit/natale-dal-vero-stampa.webp",
+      alt: "Il PDF della Caccia al regalo di Natale che esce dalla stampante: la mappa del tesoro della Squadra Renne",
+      caption: "Stampi il PDF",
+    },
+    {
+      src: "/images/kit/natale-dal-vero-ritaglia.webp",
+      alt: "Mano con le forbici che ritaglia i pezzi della mappa del tesoro di Natale",
+      caption: "Ritagli i pezzi della mappa",
+    },
+    {
+      src: "/images/kit/natale-dal-vero-nascondi.webp",
+      alt: "Un pezzo della mappa nascosto tra le palline rosse dell'albero di Natale",
+      caption: "Li nascondi in casa",
+    },
+    {
+      src: "/images/kit/natale-dal-vero-mappa.webp",
+      alt: "I 6 pezzi della mappa del tesoro ricomposti sul tavolo, fino alla X del tesoro",
+      caption: "I bambini ricompongono la mappa",
+    },
+    {
+      src: "/images/kit/natale-dal-vero-diploma.webp",
+      alt: "Il diploma della squadra vincitrice del regalo di Natale, compilato per la Squadra Renne, sotto l'albero",
+      caption: "Il diploma della squadra vincitrice",
+    },
+  ],
   pills: ["🗺️ Mappa da ricomporre", "🦌 2 percorsi: Renne ed Elfi", "🏆 Diploma per tutti"],
   decorations: "natale",
   welcome: {

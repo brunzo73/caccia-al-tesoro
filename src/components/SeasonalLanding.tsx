@@ -25,6 +25,12 @@ export type SeasonalConfig = {
   crossPromo: { question: string };
   reassurance: string;
   faqs: { q: string; a: ReactNode }[];
+  /** Etichetta in evidenza subito sotto il titolo (es. "La stampi anche la mattina di Natale"). */
+  heroLabel?: string;
+  /** Riga concreta su cosa si compra, sopra il prezzo. */
+  buyLine?: string;
+  /** Sezione "Com'è dal vero": foto quadrate del kit stampato e usato. */
+  realPhotos?: { src: string; alt: string; caption: string }[];
 };
 
 export function SeasonalLanding({ c }: { c: SeasonalConfig }) {
@@ -85,8 +91,14 @@ export function SeasonalLanding({ c }: { c: SeasonalConfig }) {
           <h1 className="mt-2 text-[1.75rem] leading-tight font-extrabold sm:mt-0 sm:text-4xl">
             {c.titleStart} <span className="text-primary">{c.titleAccent}</span>
           </h1>
+          {c.heroLabel && (
+            <p className="mt-2 inline-block rounded-lg border-2 border-foreground bg-white px-3 py-1 text-sm font-extrabold shadow-[2px_2px_0_#131638]">
+              {c.heroLabel}
+            </p>
+          )}
           <p className="mt-1 font-bold text-muted-foreground sm:mt-2">{offer.tagline}</p>
           <p className="mt-1 font-semibold sm:mt-2">{c.festiveLine}</p>
+          {c.buyLine && <p className="mt-2 text-[0.95rem] leading-snug">{c.buyLine}</p>}
           <div className="mt-2 sm:mt-3">
             <span className="font-display text-4xl font-extrabold">{euro(offer.price)}</span>
           </div>
@@ -96,6 +108,37 @@ export function SeasonalLanding({ c }: { c: SeasonalConfig }) {
           </div>
         </div>
       </div>
+
+      {/* COM'È DAL VERO */}
+      {c.realPhotos && c.realPhotos.length > 0 && (
+        <section className="mt-8">
+          <h2 className="text-2xl font-extrabold">Com'è dal vero</h2>
+          <ul className="-mx-4 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-5 sm:gap-3 sm:overflow-visible sm:px-0">
+            {c.realPhotos.map((p, i) => (
+              <li key={p.src} className="w-[68%] shrink-0 snap-center sm:w-auto">
+                <img
+                  src={p.src}
+                  alt={p.alt}
+                  width={800}
+                  height={800}
+                  loading="lazy"
+                  className="aspect-square w-full rounded-xl border-2 border-foreground object-cover shadow-[4px_4px_0_#131638]"
+                />
+                <p className="mt-2 text-center text-sm font-bold">
+                  {i + 1}. {p.caption}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-3 flex justify-center">
+            <Button asChild className="h-auto w-full py-3 text-base font-bold sm:w-auto">
+              <Link to="/ordine" search={{ offerta: c.offerId }}>
+                Scegli la Caccia di Natale
+              </Link>
+            </Button>
+          </div>
+        </section>
+      )}
 
       {/* 2. BENVENUTO */}
       <section className={`card-fun ${c.welcome.bg} mt-8 p-6 sm:p-8`}>

@@ -176,7 +176,7 @@ function Ordine() {
           type="email"
           inputMode="email"
           autoComplete="email"
-          placeholder="tunome@esempio.com"
+          placeholder="tuonome@esempio.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           onBlur={() => setEmailTouched(true)}
@@ -231,9 +231,23 @@ function Ordine() {
       )}
 
       <div className="mt-4 flex flex-col-reverse gap-3 sm:mt-6 sm:flex-row sm:justify-between">
-        <Link to="/" hash="pacchetti" className="btn bg-muted">
-          Cambia pacchetto
-        </Link>
+        {baseOffer.id === "natale" ? (
+          <Link to="/caccia-al-regalo-di-natale" className="btn bg-muted">
+            ← Torna alla Caccia di Natale
+          </Link>
+        ) : baseOffer.id === "befana" ? (
+          <Link to="/caccia-alla-calza-della-befana" className="btn bg-muted">
+            ← Torna alla Caccia della Befana
+          </Link>
+        ) : baseOffer.id === "feste" ? (
+          <Link to="/edizioni-festive" className="btn bg-muted">
+            ← Torna alle Edizioni Festive
+          </Link>
+        ) : (
+          <Link to="/" hash="pacchetti" className="btn bg-muted">
+            Cambia pacchetto
+          </Link>
+        )}
         <button
           type="button"
           disabled={incomplete || isRedirecting}
