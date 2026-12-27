@@ -173,11 +173,12 @@ export const kitDetails: Record<string, KitDetail> = {
   "pirati-del-tesoro": {
     story:
       "Il Capitano Baffone ha nascosto il suo forziere pieno di monete d'oro e ha strappato la mappa in 6 pezzi, sparsi per il giardino. I piccoli pirati li ritrovano uno dopo l'altro, li uniscono come un puzzle e scoprono la X del tesoro.",
-    pages: 8,
+    pages: 9,
     contents: [
       "Istruzioni per chi organizza, con l'elenco dei nascondigli",
       "La storia del Capitano Baffone in 6 capitoli da leggere ad alta voce",
-      "La mappa dell'isola in 6 pezzi da ritagliare, con un indizio sul retro di ogni pezzo",
+      "6 prove da fare prima di ogni indizio, una per capitolo",
+      "La mappa dell'isola in 6 pezzi da ritagliare e ricomporre",
       "La patente da pirata per ogni bambino",
     ],
     needs:
