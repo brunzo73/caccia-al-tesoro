@@ -188,7 +188,7 @@ export const kitDetails: Record<string, KitDetail> = {
     gallery: [
       {
         src: "/images/kit/pirati-del-tesoro-tappa.jpg",
-        caption: "La storia da leggere ad alta voce",
+        caption: "Due capitoli (indizi nascosti)",
       },
       {
         src: "/images/kit/pirati-del-tesoro-mappa.jpg",
