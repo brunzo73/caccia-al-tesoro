@@ -16,6 +16,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { brand } from "@/data/packages";
 import { organizationLd } from "@/lib/seo";
 import { CookieBanner } from "@/components/CookieBanner";
+import { DesktopNav, MobileNav } from "@/components/SiteNav";
 import { openCookiePreferences, useConsent } from "@/lib/consent";
 import { pixelTrack } from "@/lib/metaPixel";
 
@@ -132,8 +133,8 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
-// Pagine con una propria sezione "Domande frequenti" (id="faq"): lì il link
-// "Domande" del menu resta sulla pagina invece di tornare alla home.
+// Pagine dei kit con una propria sezione "Domande frequenti" (id="faq"): lì il
+// link "Domande frequenti" delle cacce al tesoro resta sulla pagina.
 const PAGES_WITH_OWN_FAQ = new Set([
   "/caccia-al-regalo-di-natale",
   "/caccia-alla-calza-della-befana",
@@ -163,34 +164,18 @@ function RootComponent() {
               className="h-12 w-auto sm:h-14"
             />
           </Link>
-          <nav className="hidden items-center gap-7 text-sm font-extrabold md:flex">
-            <Link to="/" hash="come-funziona" className="transition-colors hover:text-primary">
-              Come funziona
+          <DesktopNav faqHere={ownFaq} />
+          <div className="flex shrink-0 items-center gap-2">
+            <MobileNav faqHere={ownFaq} />
+            <Link
+              to="/"
+              hash="pacchetti"
+              className="btn shrink-0 bg-primary px-4 py-2 text-sm text-primary-foreground"
+            >
+              <span className="hidden sm:inline">Scopri i pacchetti</span>
+              <span className="sm:hidden">Pacchetti</span>
             </Link>
-            <Link to="/" hash="cosa-ricevi" className="transition-colors hover:text-primary">
-              Cosa ricevi
-            </Link>
-            {ownFaq ? (
-              <a href="#faq" className="transition-colors hover:text-primary">
-                Domande
-              </a>
-            ) : (
-              <Link to="/" hash="faq" className="transition-colors hover:text-primary">
-                Domande
-              </Link>
-            )}
-            <Link to="/blog" className="transition-colors hover:text-primary">
-              Blog
-            </Link>
-          </nav>
-          <Link
-            to="/"
-            hash="pacchetti"
-            className="btn shrink-0 bg-primary px-4 py-2 text-sm text-primary-foreground"
-          >
-            <span className="hidden sm:inline">Scopri i pacchetti</span>
-            <span className="sm:hidden">Pacchetti</span>
-          </Link>
+          </div>
         </div>
       </header>
       <main>
@@ -200,6 +185,7 @@ function RootComponent() {
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 py-6 text-sm font-semibold">
           <span>© {brand.name} · Cacce al tesoro in PDF pronte da stampare</span>
           <nav className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link to="/libri-gioco">Libri dei giochi</Link>
             <Link to="/privacy">Privacy Policy</Link>
             <Link to="/termini">Termini</Link>
             <Link to="/contatti">Contatti</Link>

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { brand } from "@/data/packages";
+import { BOOK_PRICE, brand, euro } from "@/data/packages";
 import { faqLd } from "@/lib/seo";
 
 /**
@@ -175,6 +175,33 @@ function QuandoPiovePage() {
           ))}
         </ul>
       </section>
+
+      {/* RIMANDO AI LIBRI DEI GIOCHI */}
+      <div className="card-fun mt-10 grid items-center gap-4 bg-[#dceefb]! p-5 sm:grid-cols-[auto_1fr] sm:p-6">
+        <div className="flex justify-center gap-2" aria-hidden>
+          {["pirati-del-tesoro", "agenti-segreti"].map((slug) => (
+            <img
+              key={slug}
+              src={`/images/libri/${slug}.jpg`}
+              alt=""
+              width={600}
+              height={776}
+              loading="lazy"
+              className="w-20 rounded-md border-2 border-foreground sm:w-24"
+            />
+          ))}
+        </div>
+        <div className="text-center sm:text-left">
+          <p className="text-lg font-extrabold">Altri giochi per i giorni di pioggia</p>
+          <p className="text-muted-foreground">
+            16 libri dei giochi da stampare, dai 3 agli 11+ anni: labirinti, enigmi, codici
+            segreti e disegni da colorare, 32 pagine ciascuno. {euro(BOOK_PRICE)} a libro.
+          </p>
+          <Link to="/libri-gioco" className="mt-1 inline-block font-bold text-primary hover:underline">
+            Scopri i libri dei giochi →
+          </Link>
+        </div>
+      </div>
 
       {/* RIMANDO AI KIT */}
       <div className="card-fun mt-10 flex flex-col items-center gap-2 bg-muted! p-6 text-center">

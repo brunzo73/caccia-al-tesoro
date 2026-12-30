@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getStripe } from "@/lib/stripe.server";
-import { ageGroups, getOffer, resolveKits } from "@/data/packages";
+import { ageGroups, bookAddon, getOffer, resolveBooks, resolveKits } from "@/data/packages";
 
 type CheckoutInput = {
   offerta: string;
@@ -19,6 +19,9 @@ type CheckoutInput = {
   /** Solo per l'offerta "feste" scelta dalla riga di aggiunta in /ordine: l'edizione
    * di partenza ("natale" o "befana"), per riportarci il cliente se torna indietro. */
   offertaBase?: string;
+  /** Riga di aggiunta su /ordine: libro dei giochi dello stesso tema (Kit Singolo)
+   * o i 4 libri della stessa età (Pack Età). Ignorata per le altre offerte. */
+  libri?: boolean;
 };
 
 // Controllo semplice lato server: niente di sofisticato, basta scartare input
@@ -62,15 +65,21 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
 
     const age = ageGroups.find((g) => g.value === data.eta);
     const kits = resolveKits(offer, data.tema, data.eta);
+    const addon = data.libri === true ? bookAddon(offer) : null;
+    const books = resolveBooks(offer, data.tema, data.eta, addon !== null);
 
-    if (kits.length === 0) {
+    if (kits.length === 0 && books.length === 0) {
       throw new Error("Manca la scelta dell'età o del tema per questo pacchetto.");
     }
 
     const stripe = getStripe();
 
     const productName =
-      offer.id === "eta" && age ? `${offer.name} · ${age.label}` : offer.name;
+      (offer.id === "eta" || offer.id === "libri-eta") && age
+        ? `${offer.name} · ${age.label}`
+        : offer.id === "libro" && books[0]
+          ? `${offer.name}: ${books[0].title}`
+          : offer.name;
 
     const offertaBase =
       data.offerta === "feste" && (data.offertaBase === "natale" || data.offertaBase === "befana")
@@ -95,11 +104,30 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
             unit_amount: Math.round(offer.price * 100),
             product_data: {
               name: productName,
-              description: kits.map((k) => k.title).join(", "),
+              description: (kits.length > 0 ? kits : books).map((k) => k.title).join(", "),
             },
           },
           quantity: 1,
         },
+        // Aggiunta dei libri dei giochi: riga separata, prezzo sempre dal server.
+        ...(addon
+          ? [
+              {
+                price_data: {
+                  currency: "eur",
+                  unit_amount: Math.round(addon.price * 100),
+                  product_data: {
+                    name:
+                      books.length === 1
+                        ? `Libro dei giochi: ${books[0]!.title}`
+                        : `Libri dei giochi · ${age?.label ?? ""}`.trim(),
+                    description: books.map((b) => b.title).join(", "),
+                  },
+                },
+                quantity: 1,
+              },
+            ]
+          : []),
       ],
       // Stripe fills in {CHECKOUT_SESSION_ID} itself; keep the literal braces.
       success_url: `${data.origin}/conferma?session_id={CHECKOUT_SESSION_ID}`,
@@ -110,6 +138,7 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
         ...(offertaBase ? { offerta: offertaBase, aggiunta: "1" } : { offerta: data.offerta }),
         ...(data.tema ? { tema: data.tema } : {}),
         ...(data.eta ? { eta: data.eta } : {}),
+        ...(addon ? { libri: "1" } : {}),
       }).toString()}`,
       // Read back in the webhook / confirmation step to know exactly what was bought.
       // recessoAccettatoAt: prova, legata al pagamento, che il cliente ha espresso il
@@ -119,6 +148,7 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
         offerId: offer.id,
         tema: data.tema ?? "",
         eta: data.eta ?? "",
+        libri: addon ? "1" : "",
         recessoAccettatoAt: new Date().toISOString(),
       },
     });

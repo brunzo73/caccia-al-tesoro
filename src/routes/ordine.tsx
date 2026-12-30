@@ -1,6 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ageGroups, brand, euro, getOffer, offers, resolveKits } from "@/data/packages";
+import {
+  ageGroups,
+  bookAddon,
+  brand,
+  euro,
+  getBookCover,
+  getOffer,
+  offers,
+  orderTotal,
+  resolveBooks,
+  resolveKits,
+} from "@/data/packages";
 import { createCheckoutSession } from "@/lib/checkout.functions";
 import { pixelTrack, usePixelEvent } from "@/lib/metaPixel";
 
@@ -10,6 +21,8 @@ type Search = {
   eta?: string | undefined;
   /** "1" quando si torna da Stripe dopo aver aggiunto l'altra edizione festiva. */
   aggiunta?: number | undefined;
+  /** 1 quando si torna da Stripe con l'aggiunta dei libri dei giochi spuntata. */
+  libri?: number | undefined;
 };
 
 const str = (v: unknown) => (typeof v === "string" ? v : undefined);
@@ -25,6 +38,7 @@ export const Route = createFileRoute("/ordine")({
     eta: str(s["eta"]),
     // Il router legge "aggiunta=1" come numero: accettiamo entrambe le forme.
     aggiunta: s["aggiunta"] === 1 || s["aggiunta"] === "1" ? 1 : undefined,
+    libri: s["libri"] === 1 || s["libri"] === "1" ? 1 : undefined,
   }),
   head: () => ({
     meta: [
@@ -64,16 +78,25 @@ function Ordine() {
   const [addComplement, setAddComplement] = useState(search.aggiunta === 1);
   const upsellChosen = Boolean(feste && complement && addComplement);
   const offer = feste && complement && addComplement ? feste : baseOffer;
+  // Aggiunta dei libri dei giochi (Kit Singolo: il libro dello stesso tema;
+  // Pack Età: i 4 libri della stessa età). Prezzo e contenuto dal server.
+  const addon = bookAddon(offer);
+  const addonBooks = addon ? resolveBooks(offer, search.tema, search.eta, true) : [];
+  const [addBooks, setAddBooks] = useState(search.libri === 1);
+  const withBooks = Boolean(addon && addBooks && addonBooks.length > 0);
+  const books = resolveBooks(offer, search.tema, search.eta, withBooks);
+  const total = orderTotal(offer, withBooks);
+  const isBookOffer = offer.id === "libro" || offer.id === "libri-eta";
   // AddToCart: la pagina si apre con un'offerta scelta (dopo il clic su "Scegli…").
   usePixelEvent(
     "AddToCart",
     search.offerta
-      ? { content_name: offer.name, content_ids: [offer.id], content_type: "product", value: offer.price, currency: "EUR" }
+      ? { content_name: offer.name, content_ids: [offer.id], content_type: "product", value: total, currency: "EUR" }
       : null,
     `${search.offerta ?? ""}|${search.tema ?? ""}|${search.eta ?? ""}`,
   );
   const kits = resolveKits(offer, search.tema, search.eta);
-  const incomplete = kits.length === 0;
+  const incomplete = kits.length === 0 && books.length === 0;
 
   // Tornando indietro da Stripe (freccia di Stripe o "indietro" del browser) la
   // pagina può essere ripristinata dalla cache del browser con il pulsante ancora
@@ -90,12 +113,12 @@ function Ordine() {
     if (!emailValid || !recessoAccettato) return;
     setErrorMessage(null);
     setIsRedirecting(true);
-    // Valori dell'offerta scelta in quel momento (11,90 o 17,90 con l'aggiunta).
+    // Valori dell'offerta scelta in quel momento (con le eventuali aggiunte).
     pixelTrack("InitiateCheckout", {
       content_name: offer.name,
-      content_ids: [offer.id],
+      content_ids: withBooks ? [offer.id, "libri"] : [offer.id],
       content_type: "product",
-      value: offer.price,
+      value: total,
       currency: "EUR",
       num_items: 1,
     });
@@ -109,6 +132,7 @@ function Ordine() {
           email: email.trim(),
           recessoAccettato,
           ...(upsellChosen ? { offertaBase: baseOffer.id } : {}),
+          ...(withBooks ? { libri: true } : {}),
         },
       });
       window.location.href = result.url;
@@ -132,14 +156,42 @@ function Ordine() {
         </p>
         <h2 className="text-2xl font-extrabold">
           {offer.name}
-          {offer.id === "eta" && age ? ` · ${age.label}` : ""}
+          {(offer.id === "eta" || offer.id === "libri-eta") && age ? ` · ${age.label}` : ""}
+          {offer.id === "libro" && books[0] ? `: ${books[0].title}` : ""}
         </h2>
 
         {incomplete ? (
           <p className="mt-4 text-muted-foreground">
-            Manca la scelta {offer.id === "eta" ? "dell'età" : "del tema"}. Torna ai pacchetti e
-            selezionala.
+            Manca la scelta {offer.id === "eta" || offer.id === "libri-eta" ? "dell'età" : "del tema"}.
+            Torna indietro e selezionala.
           </p>
+        ) : isBookOffer ? (
+          <div className="mt-3 flex items-center gap-3">
+            {offer.id === "libro" && books[0] ? (
+              <img
+                src={getBookCover(books[0].slug)}
+                alt={`Copertina del libro dei giochi ${books[0].title}`}
+                width={600}
+                height={776}
+                className="w-16 shrink-0 rounded-md border-2 border-foreground"
+              />
+            ) : null}
+            <div className="min-w-0">
+              {offer.id === "libri-eta" && (
+                <ul className="mb-1 text-sm font-bold">
+                  {books.map((b) => (
+                    <li key={b.slug}>
+                      {b.emoji} {b.title}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <p className="text-sm text-muted-foreground">
+                32 pagine{offer.id === "libri-eta" ? " ciascuno" : ""} di giochi, labirinti e
+                disegni da colorare, con soluzioni e diploma finale.
+              </p>
+            </div>
+          </div>
         ) : kits.length === 1 && kits[0]!.title === offer.name ? null : (
           <>
             <p className="mt-3 font-bold">
@@ -168,15 +220,23 @@ function Ordine() {
           </>
         )}
 
+        {withBooks && (
+          <div className="mt-3 flex items-baseline justify-between gap-3 text-sm font-bold">
+            <span>
+              + {addonBooks.length === 1 ? `Libro dei giochi: ${addonBooks[0]!.title}` : `${addonBooks.length} libri dei giochi`}
+            </span>
+            <span className="shrink-0">{euro(addon!.price)}</span>
+          </div>
+        )}
         <div className="mt-4 flex items-baseline justify-between border-t-2 border-border pt-3">
           <span className="font-bold">Totale</span>
           <span className="flex items-baseline gap-2">
-            {offer.compareAt && (
+            {offer.compareAt && !withBooks && (
               <span className="text-lg text-muted-foreground line-through">
                 {euro(offer.compareAt)}
               </span>
             )}
-            <span className="font-display text-4xl font-extrabold">{euro(offer.price)}</span>
+            <span className="font-display text-4xl font-extrabold">{euro(total)}</span>
           </span>
         </div>
       </div>
@@ -248,6 +308,42 @@ function Ordine() {
         </label>
       )}
 
+      {addon && addonBooks.length > 0 && (
+        <label className="mt-4 flex cursor-pointer items-center gap-3 rounded-2xl border-2 border-dashed border-[#1d4e89] bg-[#eaf3fc] p-4">
+          <input
+            type="checkbox"
+            checked={addBooks}
+            onChange={(e) => {
+              setAddBooks(e.target.checked);
+              setIsRedirecting(false);
+            }}
+            className="size-5 shrink-0 accent-[#1d4e89]"
+          />
+          {addonBooks.length === 1 && (
+            <img
+              src={getBookCover(addonBooks[0]!.slug)}
+              alt=""
+              width={600}
+              height={776}
+              className="w-10 shrink-0 rounded border border-foreground"
+            />
+          )}
+          <span className="text-sm">
+            {addonBooks.length === 1 ? (
+              <>
+                <b>Aggiungi il libro dei giochi «{addonBooks[0]!.title}»</b> per i giorni di
+                pioggia: 32 pagine di giochi e disegni, +{euro(addon.price)}
+              </>
+            ) : (
+              <>
+                <b>Aggiungi i {addonBooks.length} libri dei giochi {age?.label}</b> per i giorni di
+                pioggia: 32 pagine ciascuno, +{euro(addon.price)}
+              </>
+            )}
+          </span>
+        </label>
+      )}
+
       <div className="mt-4 flex flex-col-reverse gap-3 sm:mt-6 sm:flex-row sm:justify-between">
         {baseOffer.id === "natale" ? (
           <Link to="/caccia-al-regalo-di-natale" className="btn bg-muted">
@@ -256,6 +352,10 @@ function Ordine() {
         ) : baseOffer.id === "befana" ? (
           <Link to="/caccia-alla-calza-della-befana" className="btn bg-muted">
             ← Torna alla Caccia della Befana
+          </Link>
+        ) : isBookOffer ? (
+          <Link to="/libri-gioco" className="btn bg-muted">
+            ← Torna ai libri dei giochi
           </Link>
         ) : baseOffer.id === "feste" ? (
           <Link to="/edizioni-festive" className="btn bg-muted">
@@ -272,7 +372,7 @@ function Ordine() {
           onClick={handlePay}
           className="btn w-full bg-primary text-primary-foreground disabled:opacity-60 sm:w-auto"
         >
-          {isRedirecting ? "Un attimo…" : `Paga ${euro(offer.price)}`}
+          {isRedirecting ? "Un attimo…" : `Paga ${euro(total)}`}
         </button>
       </div>
       {errorMessage && (

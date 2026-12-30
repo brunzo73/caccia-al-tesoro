@@ -1,8 +1,9 @@
 import { degrees, PDFDocument, type PDFFont, PDFName, PDFPage, PDFString, rgb, StandardFonts } from "pdf-lib";
 import giftFiles from "@/data/gift-files.json";
 import kitFiles from "@/data/kit-files.json";
+import bookFiles from "@/data/book-files.json";
 import { LOGO_MISTEROINFESTA_BASE64 } from "@/data/logo-misteroinfesta-base64";
-import type { Package } from "@/data/packages";
+import type { Book, Package } from "@/data/packages";
 import { fromAddress, resendClient } from "@/lib/resend.server";
 
 // Brand colors, matching src/routes/__root.tsx / the generated kit PDFs.
@@ -126,7 +127,12 @@ function wrapText(text: string, font: PDFFont, size: number, maxWidth: number): 
 const PAGE_SIZE: [number, number] = [595.28, 841.89]; // A4
 const MARGIN_BOTTOM = 60;
 
-export async function buildCoverPdf(params: { origin: string; kits: Package[] }): Promise<Uint8Array> {
+export async function buildCoverPdf(params: {
+  origin: string;
+  kits: Package[];
+  books?: Book[];
+}): Promise<Uint8Array> {
+  const books = params.books ?? [];
   const doc = await PDFDocument.create();
   const font = await doc.embedFont(StandardFonts.HelveticaBold);
   const fontRegular = await doc.embedFont(StandardFonts.Helvetica);
@@ -182,21 +188,29 @@ export async function buildCoverPdf(params: { origin: string; kits: Package[] })
   });
 
   y -= 32;
-  const introLines = [
-    "Siamo felicissimi di far parte della tua festa.",
-    "Abbiamo preparato ogni kit con tanta cura, pensando al sorriso di ogni piccolo invitato.",
-  ];
+  const introLines =
+    params.kits.length > 0
+      ? [
+          "Siamo felicissimi di far parte della tua festa.",
+          "Abbiamo preparato ogni kit con tanta cura, pensando al sorriso di ogni piccolo invitato.",
+        ]
+      : [
+          "Siamo felicissimi di tenervi compagnia nei giorni di pioggia.",
+          "Abbiamo preparato ogni gioco con tanta cura, pensando al sorriso dei vostri bambini.",
+        ];
   for (const line of introLines) {
     page.drawText(line, { x: 50, y, size: 12, font: fontRegular, color: GRIGIO });
     y -= 16;
   }
 
   y -= 34;
-  ensureSpace(14);
-  page.drawText(
-    params.kits.length === 1 ? "Il tuo kit:" : `I tuoi ${params.kits.length} kit:`,
-    { x: 50, y, size: 14, font, color: BLU_NOTTE },
-  );
+  if (params.kits.length > 0) {
+    ensureSpace(14);
+    page.drawText(
+      params.kits.length === 1 ? "Il tuo kit:" : `I tuoi ${params.kits.length} kit:`,
+      { x: 50, y, size: 14, font, color: BLU_NOTTE },
+    );
+  }
 
   for (const kit of params.kits) {
     // Il blocco del kit (titolo, link e regali) resta tutto sulla stessa pagina:
@@ -236,9 +250,32 @@ export async function buildCoverPdf(params: { origin: string; kits: Package[] })
     }
   }
 
+  // Libri dei giochi "per quando fuori piove" (acquistati da soli o con il kit).
+  if (books.length > 0) {
+    if (params.kits.length > 0) y -= 34;
+    ensureSpace(14 + 45);
+    page.drawText(
+      books.length === 1 ? "Il tuo libro dei giochi:" : `I tuoi ${books.length} libri dei giochi:`,
+      { x: 50, y, size: 14, font, color: BLU_NOTTE },
+    );
+    for (const book of books) {
+      ensureSpace(45);
+      y -= 28;
+      const token = (bookFiles as Record<string, string>)[book.slug];
+      page.drawText(`- ${book.title}`, { x: 60, y, size: 12, font, color: BLU_NOTTE });
+      y -= 17;
+      drawLink(page, "Scarica il libro", `${params.origin}/downloads/${token}.pdf`, {
+        x: 70,
+        y,
+        size: 11,
+        font: fontRegular,
+      });
+    }
+  }
+
   ensureSpace(90);
   y -= 50;
-  page.drawText("Buon divertimento e buona caccia al tesoro!", {
+  page.drawText(params.kits.length > 0 ? "Buon divertimento e buona caccia al tesoro!" : "Buon divertimento!", {
     x: 50,
     y,
     size: 13,
@@ -275,8 +312,18 @@ export async function sendOrderEmail(params: {
   origin: string;
   offerName: string;
   kits: Package[];
+  books?: Book[];
 }): Promise<void> {
-  const pdfBytes = await buildCoverPdf({ origin: params.origin, kits: params.kits });
+  const books = params.books ?? [];
+  const pdfBytes = await buildCoverPdf({ origin: params.origin, kits: params.kits, books });
+  const cosa =
+    params.kits.length > 0 && books.length > 0
+      ? "i tuoi kit e i libri dei giochi"
+      : params.kits.length > 0
+        ? "i tuoi kit, più un disegno da colorare in regalo"
+        : books.length === 1
+          ? "il tuo libro dei giochi"
+          : "i tuoi libri dei giochi";
 
   const resend = resendClient();
   const { error } = await resend.emails.send({
@@ -286,12 +333,12 @@ export async function sendOrderEmail(params: {
     html: `
       <p>Ciao!</p>
       <p>Grazie per aver acquistato <b>${params.offerName}</b> su MisteroInFesta.it.</p>
-      <p>In allegato trovi un PDF con i link per scaricare i tuoi kit, più un disegno da colorare in regalo.</p>
-      <p>Buona caccia al tesoro! 🎉</p>
+      <p>In allegato trovi un PDF con i link per scaricare ${cosa}.</p>
+      <p>${params.kits.length > 0 ? "Buona caccia al tesoro! 🎉" : "Buon divertimento! 🌧️"}</p>
     `,
     attachments: [
       {
-        filename: "MisteroInFesta - i tuoi kit.pdf",
+        filename: params.kits.length > 0 ? "MisteroInFesta - i tuoi kit.pdf" : "MisteroInFesta - i tuoi libri dei giochi.pdf",
         content: Buffer.from(pdfBytes),
       },
     ],
@@ -323,6 +370,7 @@ export async function sendOrderNotification(params: {
   customerEmail: string;
   offerName: string;
   kits: Package[];
+  books?: Book[];
   amountTotal: number | null; // in centesimi, come lo dà Stripe
   sessionId: string;
 }): Promise<void> {
@@ -337,7 +385,10 @@ export async function sendOrderNotification(params: {
     timeStyle: "short",
     timeZone: "Europe/Rome",
   }).format(new Date());
-  const kitList = params.kits.map((k) => `<li>${escapeHtml(k.title)}</li>`).join("");
+  const kitList = [
+    ...params.kits.map((k) => `<li>${escapeHtml(k.title)}</li>`),
+    ...(params.books ?? []).map((b) => `<li>Libro dei giochi: ${escapeHtml(b.title)}</li>`),
+  ].join("");
 
   const { error } = await resendClient().emails.send({
     from: fromAddress(),
@@ -349,7 +400,7 @@ export async function sendOrderNotification(params: {
       <b>Totale:</b> ${totale}<br>
       <b>Cliente:</b> ${escapeHtml(params.customerEmail)}<br>
       <b>Quando:</b> ${quando}</p>
-      <p><b>Kit consegnati:</b></p>
+      <p><b>PDF consegnati:</b></p>
       <ul>${kitList}</ul>
       <p style="color:#666;font-size:12px">Il cliente ha già ricevuto l'email con i link ai PDF.
       Rif. Stripe: ${escapeHtml(params.sessionId)}</p>

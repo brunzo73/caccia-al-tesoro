@@ -83,7 +83,11 @@ const CONFIG: SeasonalConfig = {
   ),
   gallery: [
     { src: "/images/kit/befana-tappa.jpg", caption: "Una tappa (indovinelli nascosti)" },
-    { src: "/images/kit/befana-retro.jpg", caption: "Il retro dei pezzi della mappa", wide: true },
+    {
+      src: "/images/kit/befana-retro-verticale.jpg",
+      caption: "Il retro dei pezzi della mappa",
+      full: "/images/kit/befana-retro.jpg",
+    },
     { src: "/images/kit/befana-istruzioni.jpg", caption: "Le istruzioni per chi organizza" },
   ],
   extraInclude: "Istruzioni per l'organizzatore e nascondigli suggeriti per entrambe le squadre",

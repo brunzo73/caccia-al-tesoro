@@ -220,7 +220,7 @@ export const getKitFan = (slug: string) => `/images/kit/${FAN_ALIASES[slug] ?? s
 
 // ── Offerta ────────────────────────────────────────────────────────────────
 
-export type OfferId = "singolo" | "eta" | "completo" | "natale" | "befana" | "feste";
+export type OfferId = "singolo" | "eta" | "completo" | "natale" | "befana" | "feste" | "libro" | "libri-eta";
 
 export type Offer = {
   id: OfferId;
@@ -351,8 +351,121 @@ export const specialOffers: Offer[] = [
   },
 ];
 
+// ── Libri dei giochi "per quando fuori piove" ──────────────────────────────
+// Un libro di 32 pagine (giochi, labirinti, disegni da colorare, diploma) per
+// ognuno dei 16 temi: stesso slug del kit. Si comprano da soli (pagina
+// /libri-gioco) o come aggiunta al kit su /ordine. I PDF sono in
+// public/downloads/<token>.pdf, token in src/data/book-files.json (solo server).
+
+export const BOOK_PRICE = 5;
+export const BOOK_PACK_PRICE = 15;
+
+export type Book = { slug: string; title: string; ageRange: string; emoji: string; tagline: string };
+
+/** Titoli dei libri diversi da quelli del kit dello stesso tema. */
+const BOOK_TITLES: Record<string, string> = {
+  "animali-del-bosco": "Animali nel bosco",
+  "festa-delle-fate": "La magia delle fate",
+};
+
+/** Sottotitolo della copertina di ogni libro. */
+const BOOK_TAGLINES: Record<string, string> = {
+  "cuccioli-da-trovare": "Giochi, labirinti e disegni da colorare con Birillo, Micio e gli altri cuccioli",
+  "trenino-scomparso": "Giochi, labirinti e disegni da colorare con la Locomotiva e i quattro vagoni",
+  "animali-del-bosco": "Giochi, labirinti e disegni da colorare con il Gufo, l'Orsetto e gli amici del bosco",
+  "festa-delle-fate": "Giochi, labirinti e disegni da colorare con le cinque fate del bosco",
+  "il-regno-delle-principesse": "Giochi, labirinti e disegni da colorare con la Principessa e Scintilla",
+  "missione-spia": "Giochi, labirinti e disegni da colorare con il Professor Misterio",
+  "pirati-del-tesoro": "Giochi, labirinti e disegni da colorare con il Capitano Baffone",
+  "dinosauri-in-azione": "Giochi, labirinti e disegni da colorare con Ptero il Combinaguai",
+  "escape-room": "Enigmi, codici e prove di logica: sfuggi al Computer Malefico",
+  "scienziati-pazzi": "Esperimenti, formule ed enigmi con il Professor Caos",
+  "detective-in-azione": "Indizi, alibi e misteri: smaschera il Fantasma del parco",
+  "agenti-segreti": "Codici, enigmi e missioni: smaschera la Talpa e apri la cassaforte",
+  "mystery-party": "Codici, logica ed enigmi: smaschera il Ladro Misterioso",
+  "laboratorio-segreto": "Codici, logica ed enigmi: scopri la combinazione della cassaforte",
+  "incantesimo-perduto": "Magie, enigmi e incantesimi: recupera il Libro degli Incantesimi",
+  "sopravvivenza-nel-bosco": "Enigmi, mappe e prove di orientamento: trova il campo base",
+};
+
+export const books: Book[] = packages.map((p) => ({
+  slug: p.slug,
+  title: BOOK_TITLES[p.slug] ?? p.title,
+  ageRange: p.ageRange,
+  emoji: p.emoji,
+  tagline: BOOK_TAGLINES[p.slug] ?? "Giochi, enigmi e disegni da colorare",
+}));
+export const getBook = (slug: string) => books.find((b) => b.slug === slug);
+export const booksByAge = (age: string) => books.filter((b) => b.ageRange === age);
+/** Copertina del libro: la prima pagina del PDF, in public/images/libri/. */
+export const getBookCover = (slug: string) => `/images/libri/${slug}.jpg`;
+
+export const bookOffers: Offer[] = [
+  {
+    id: "libro",
+    name: "Libro dei giochi",
+    tagline: "Per quando fuori piove",
+    price: BOOK_PRICE,
+    description: "32 pagine di giochi, labirinti e disegni da colorare, con il diploma finale.",
+    includes: [
+      "1 libro dei giochi in PDF, 32 pagine",
+      "Giochi, labirinti e disegni da colorare",
+      "Soluzioni e diploma finale inclusi",
+    ],
+    cta: "Scegli il libro",
+  },
+  {
+    id: "libri-eta",
+    name: "Pack Libri dei giochi 4-in-1",
+    tagline: "Per quando fuori piove",
+    price: BOOK_PACK_PRICE,
+    compareAt: BOOK_PRICE * 4,
+    compareLabel: "4 libri acquistati singolarmente",
+    description: "Tutti e 4 i libri dei giochi della fascia d'età scelta.",
+    includes: ["4 libri dei giochi in PDF, 32 pagine ciascuno", "Soluzioni e diplomi inclusi"],
+    cta: "Prendi i 4 libri",
+  },
+];
+
 export const getOffer = (id: string) =>
-  offers.find((o) => o.id === id) ?? specialOffers.find((o) => o.id === id);
+  offers.find((o) => o.id === id) ??
+  specialOffers.find((o) => o.id === id) ??
+  bookOffers.find((o) => o.id === id);
+
+/**
+ * Aggiunta dei libri al kit su /ordine: solo per il Kit Singolo (il libro dello
+ * stesso tema) e per il Pack Età (i 4 libri della stessa età). null = nessuna aggiunta.
+ */
+export function bookAddon(offer: Offer): { price: number } | null {
+  if (offer.id === "singolo") return { price: BOOK_PRICE };
+  if (offer.id === "eta") return { price: BOOK_PACK_PRICE };
+  return null;
+}
+
+/** Libri compresi nell'ordine. Condivisa da /ordine, checkout e webhook. */
+export function resolveBooks(
+  offer: Offer,
+  tema: string | undefined,
+  eta: string | undefined,
+  withAddon: boolean,
+): Book[] {
+  const one = () => {
+    const b = tema ? getBook(tema) : undefined;
+    return b ? [b] : [];
+  };
+  const byAge = () => (ageGroups.some((g) => g.value === eta) ? booksByAge(eta!) : []);
+  if (offer.id === "libro") return one();
+  if (offer.id === "libri-eta") return byAge();
+  if (withAddon && offer.id === "singolo") return one();
+  if (withAddon && offer.id === "eta") return byAge();
+  return [];
+}
+
+/** Totale dell'ordine: prezzo dell'offerta più l'eventuale aggiunta dei libri. */
+export function orderTotal(offer: Offer, withAddon: boolean): number {
+  const addon = withAddon ? bookAddon(offer) : null;
+  return Math.round((offer.price + (addon?.price ?? 0)) * 100) / 100;
+}
 // Spazio non-interrompibile prima di "€": evita che il simbolo vada a capo da
 // solo quando il testo (es. dentro un bottone stretto) si spezza su più righe.
 export const euro = (n: number) => `${n.toFixed(2).replace(".", ",")} €`;
@@ -363,6 +476,8 @@ export const euro = (n: number) => `${n.toFixed(2).replace(".", ",")} €`;
  * disagree about what was actually purchased.
  */
 export function resolveKits(offer: Offer, tema: string | undefined, eta: string | undefined) {
+  // I libri dei giochi non comprendono kit: li risolve resolveBooks.
+  if (offer.id === "libro" || offer.id === "libri-eta") return [];
   if (offer.id === "completo") return packages;
   if (offer.id === "eta") {
     const age = ageGroups.find((g) => g.value === eta);

@@ -113,7 +113,11 @@ const CONFIG: SeasonalConfig = {
   ),
   gallery: [
     { src: "/images/kit/natale-tappa.jpg", caption: "Una tappa (indovinelli nascosti)" },
-    { src: "/images/kit/natale-retro.jpg", caption: "Il retro dei pezzi della mappa", wide: true },
+    {
+      src: "/images/kit/natale-retro-verticale.jpg",
+      caption: "Il retro dei pezzi della mappa",
+      full: "/images/kit/natale-retro.jpg",
+    },
     { src: "/images/kit/natale-istruzioni.jpg", caption: "Le istruzioni per chi organizza" },
   ],
   extraInclude: "Istruzioni per l'organizzatore e nascondigli suggeriti per entrambe le squadre",

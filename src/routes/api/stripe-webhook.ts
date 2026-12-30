@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { getOffer, resolveKits } from "@/data/packages";
+import { getOffer, resolveBooks, resolveKits } from "@/data/packages";
 import { orderNotifyAddresses, sendOrderEmail, sendOrderNotification } from "@/lib/order-email.server";
 import { getStripe } from "@/lib/stripe.server";
 
@@ -63,7 +63,8 @@ export const Route = createFileRoute("/api/stripe-webhook")({
         }
 
         const kits = resolveKits(offer, tema, eta);
-        if (kits.length === 0) {
+        const books = resolveBooks(offer, tema, eta, session.metadata?.["libri"] === "1");
+        if (kits.length === 0 && books.length === 0) {
           console.error("Stripe webhook: nessun kit risolto per l'ordine.", {
             sessionId: session.id,
             offerId,
@@ -81,6 +82,7 @@ export const Route = createFileRoute("/api/stripe-webhook")({
             origin,
             offerName: offer.name,
             kits,
+            books,
           });
         } catch (error) {
           console.error("Stripe webhook: invio email fallito.", error, {
@@ -100,6 +102,7 @@ export const Route = createFileRoute("/api/stripe-webhook")({
               customerEmail,
               offerName: offer.name,
               kits,
+              books,
               amountTotal: session.amount_total ?? null,
               sessionId: session.id,
             });

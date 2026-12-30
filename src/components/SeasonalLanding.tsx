@@ -21,7 +21,7 @@ export type SeasonalConfig = {
   decorations: "natale" | "befana";
   welcome: { title: string; text: string; bg: string };
   howItWorks: ReactNode;
-  gallery: { src: string; caption: string; wide?: boolean }[];
+  gallery: { src: string; caption: string; wide?: boolean; full?: string }[];
   extraInclude: string;
   crossPromo: { question: string };
   reassurance: string;
@@ -168,7 +168,7 @@ export function SeasonalLanding({ c }: { c: SeasonalConfig }) {
           {c.gallery.map((g) => (
             <li key={g.src} className="w-[72%] shrink-0 snap-center sm:w-auto">
               <a
-                href={g.src}
+                href={g.full ?? g.src}
                 target="_blank"
                 rel="noopener"
                 className="block overflow-hidden rounded-xl border-2 border-foreground bg-white shadow-[4px_4px_0_#131638] transition-transform hover:-translate-y-0.5"

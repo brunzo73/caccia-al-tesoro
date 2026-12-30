@@ -17,6 +17,7 @@ import { Route as CatalogoRouteImport } from './routes/catalogo'
 import { Route as ConfermaRouteImport } from './routes/conferma'
 import { Route as ContattiRouteImport } from './routes/contatti'
 import { Route as EdizioniFestiveRouteImport } from './routes/edizioni-festive'
+import { Route as LibriGiocoRouteImport } from './routes/libri-gioco'
 import { Route as OrdineRouteImport } from './routes/ordine'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -66,6 +67,11 @@ const ContattiRoute = ContattiRouteImport.update({
 const EdizioniFestiveRoute = EdizioniFestiveRouteImport.update({
   id: '/edizioni-festive',
   path: '/edizioni-festive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibriGiocoRoute = LibriGiocoRouteImport.update({
+  id: '/libri-gioco',
+  path: '/libri-gioco',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrdineRoute = OrdineRouteImport.update({
@@ -118,6 +124,7 @@ export interface FileRoutesByFullPath {
   '/conferma': typeof ConfermaRoute
   '/contatti': typeof ContattiRoute
   '/edizioni-festive': typeof EdizioniFestiveRoute
+  '/libri-gioco': typeof LibriGiocoRoute
   '/ordine': typeof OrdineRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -136,6 +143,7 @@ export interface FileRoutesByTo {
   '/conferma': typeof ConfermaRoute
   '/contatti': typeof ContattiRoute
   '/edizioni-festive': typeof EdizioniFestiveRoute
+  '/libri-gioco': typeof LibriGiocoRoute
   '/ordine': typeof OrdineRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -155,6 +163,7 @@ export interface FileRoutesById {
   '/conferma': typeof ConfermaRoute
   '/contatti': typeof ContattiRoute
   '/edizioni-festive': typeof EdizioniFestiveRoute
+  '/libri-gioco': typeof LibriGiocoRoute
   '/ordine': typeof OrdineRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -175,6 +184,7 @@ export interface FileRouteTypes {
     | '/conferma'
     | '/contatti'
     | '/edizioni-festive'
+    | '/libri-gioco'
     | '/ordine'
     | '/privacy'
     | '/sitemap.xml'
@@ -193,6 +203,7 @@ export interface FileRouteTypes {
     | '/conferma'
     | '/contatti'
     | '/edizioni-festive'
+    | '/libri-gioco'
     | '/ordine'
     | '/privacy'
     | '/sitemap.xml'
@@ -211,6 +222,7 @@ export interface FileRouteTypes {
     | '/conferma'
     | '/contatti'
     | '/edizioni-festive'
+    | '/libri-gioco'
     | '/ordine'
     | '/privacy'
     | '/sitemap.xml'
@@ -230,6 +242,7 @@ export interface RootRouteChildren {
   ConfermaRoute: typeof ConfermaRoute
   ContattiRoute: typeof ContattiRoute
   EdizioniFestiveRoute: typeof EdizioniFestiveRoute
+  LibriGiocoRoute: typeof LibriGiocoRoute
   OrdineRoute: typeof OrdineRoute
   PrivacyRoute: typeof PrivacyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -296,6 +309,13 @@ declare module '@tanstack/react-router' {
       path: '/edizioni-festive'
       fullPath: '/edizioni-festive'
       preLoaderRoute: typeof EdizioniFestiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/libri-gioco': {
+      id: '/libri-gioco'
+      path: '/libri-gioco'
+      fullPath: '/libri-gioco'
+      preLoaderRoute: typeof LibriGiocoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ordine': {
@@ -366,6 +386,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConfermaRoute: ConfermaRoute,
   ContattiRoute: ContattiRoute,
   EdizioniFestiveRoute: EdizioniFestiveRoute,
+  LibriGiocoRoute: LibriGiocoRoute,
   OrdineRoute: OrdineRoute,
   PrivacyRoute: PrivacyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
