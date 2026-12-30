@@ -3,7 +3,18 @@ import type { ReactNode } from "react";
 import { Pricing } from "@/components/Pricing";
 import { Button } from "@/components/ui/button";
 import { faqLd } from "@/lib/seo";
-import { ageGroups, euro, faqs, getKitCover, getOffer, getPackage, isStagioneFeste, photos, reviews } from "@/data/packages";
+import {
+  ageGroups,
+  BOOK_PRICE,
+  euro,
+  faqs,
+  getBookCover,
+  getKitCover,
+  getOffer,
+  getPackage,
+  photos,
+  reviews,
+} from "@/data/packages";
 
 const TITLE = "Caccia al tesoro pronta in 15 minuti: kit PDF per feste di bambini";
 const DESCRIPTION =
@@ -105,8 +116,6 @@ const reasons = [
 ];
 
 function Index() {
-  const natale = getOffer("natale");
-  const befana = getOffer("befana");
   return (
     <>
       {/* 1. HERO */}
@@ -137,62 +146,47 @@ function Index() {
         </div>
       </Band>
 
-      {/* 1b. BANNER STAGIONALE: si nascondono da soli dopo l'Epifania (vedi FESTE_FINE). */}
-      {natale && befana && isStagioneFeste() && (
-        <Band className="py-6! sm:py-8!">
-          <div className="grid gap-5 sm:grid-cols-2">
-            <Link
-              to="/caccia-al-regalo-di-natale"
-              className="group flex items-center gap-4 rounded-3xl border-[3px] border-foreground bg-[#9c1f2e] p-5 shadow-[6px_6px_0_#131638] transition-transform hover:-translate-y-0.5 sm:p-6"
-            >
+      {/* 1b. NOVITÀ: LIBRI DEI GIOCHI (al posto dei riquadri di Natale e Befana) */}
+      <Band className="py-6! sm:py-8!">
+        <Link
+          to="/libri-gioco"
+          className="group grid items-center gap-5 rounded-3xl border-[3px] border-foreground bg-[#00a8e1] p-5 shadow-[6px_6px_0_#131638] transition-transform hover:-translate-y-0.5 sm:grid-cols-[auto_1fr] sm:gap-8 sm:p-7"
+        >
+          <div className="relative mx-auto h-40 w-60 sm:h-48 sm:w-72" aria-hidden>
+            {["agenti-segreti", "pirati-del-tesoro", "cuccioli-da-trovare"].map((slug, i) => (
               <img
-                src="/images/kit/natale-ventaglio.png"
+                key={slug}
+                src={getBookCover(slug)}
                 alt=""
-                width={973}
-                height={598}
-                className="h-24 w-auto shrink-0 sm:h-28"
+                width={600}
+                height={776}
+                className="absolute bottom-0 w-[42%] rounded-lg border-2 border-foreground shadow-[3px_3px_0_#131638]"
+                style={{
+                  left: `${i * 29}%`,
+                  transform: `rotate(${(i - 1) * 8}deg) translateY(${i === 1 ? -8 : 0}px)`,
+                  zIndex: i === 1 ? 2 : 1,
+                }}
               />
-              <div>
-                <span className="text-sm font-extrabold uppercase tracking-wide text-[#f9de79] sm:text-lg">
-                  🎄 Novità
-                </span>
-                <h2 className="mt-1 text-xl font-extrabold leading-tight text-white sm:text-2xl">
-                  Caccia al regalo di Natale
-                </h2>
-                <p className="mt-1 text-sm font-bold text-white/80">
-                  {euro(natale.price)} ·{" "}
-                  <span className="underline group-hover:no-underline">Scoprila →</span>
-                </p>
-              </div>
-            </Link>
-
-            <Link
-              to="/caccia-alla-calza-della-befana"
-              className="group flex items-center gap-4 rounded-3xl border-[3px] border-foreground bg-age-toddler p-5 shadow-[6px_6px_0_#131638] transition-transform hover:-translate-y-0.5 sm:p-6"
-            >
-              <img
-                src="/images/kit/befana-ventaglio.png"
-                alt=""
-                width={973}
-                height={598}
-                className="h-24 w-auto shrink-0 sm:h-28"
-              />
-              <div>
-                <span className="text-sm font-extrabold uppercase tracking-wide text-[#f9de79] sm:text-lg">
-                  🧦 Novità
-                </span>
-                <h2 className="mt-1 text-xl font-extrabold leading-tight text-white sm:text-2xl">
-                  Caccia alla calza della Befana
-                </h2>
-                <p className="mt-1 text-sm font-bold text-white/80">
-                  {euro(befana.price)} ·{" "}
-                  <span className="underline group-hover:no-underline">Scoprila →</span>
-                </p>
-              </div>
-            </Link>
+            ))}
           </div>
-        </Band>
-      )}
+          <div className="text-center sm:text-left">
+            <span className="inline-block -rotate-2 rounded-full border-[3px] border-foreground bg-[#f9de79] px-5 py-1.5 text-xl font-extrabold uppercase tracking-wide text-foreground shadow-[3px_3px_0_#131638] sm:text-2xl">
+              ✨ Novità ✨
+            </span>
+            <h2 className="mt-3 text-2xl font-extrabold leading-tight text-white sm:text-3xl">
+              Libri dei giochi per quando fuori piove
+            </h2>
+            <p className="mt-2 font-semibold text-white/85">
+              16 libri da stampare, dai 3 agli 11+ anni, con i personaggi delle nostre cacce al
+              tesoro: labirinti, enigmi, codici segreti e disegni da colorare, 32 pagine ciascuno.
+            </p>
+            <p className="mt-3 font-bold text-white">
+              {euro(BOOK_PRICE)} a libro ·{" "}
+              <span className="text-[#f9de79] underline group-hover:no-underline">Scoprili →</span>
+            </p>
+          </div>
+        </Link>
+      </Band>
 
       {/* 2. IL PROBLEMA */}
       <Band>

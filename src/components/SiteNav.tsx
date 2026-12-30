@@ -8,13 +8,14 @@ import { useEffect, useState } from "react";
  */
 
 type Item = { label: string; to: string; hash?: string; pageFaq?: boolean };
-type Group = { title: string; subtitle: string; emoji: string; items: Item[] };
+type Group = { title: string; subtitle: string; emoji: string; to: string; items: Item[] };
 
 const GROUPS: Group[] = [
   {
     title: "Cacce al tesoro",
     subtitle: "Per feste e compleanni, dai 3 agli 11+ anni",
     emoji: "🎉",
+    to: "/",
     items: [
       { label: "Tutti i 16 kit", to: "/catalogo" },
       { label: "Come funziona", to: "/", hash: "come-funziona" },
@@ -27,6 +28,7 @@ const GROUPS: Group[] = [
     title: "Libri dei giochi",
     subtitle: "Per quando fuori piove: 32 pagine di giochi",
     emoji: "🌧️",
+    to: "/libri-gioco",
     items: [
       { label: "Tutti i 16 libri", to: "/libri-gioco", hash: "libri" },
       { label: "Cosa c'è dentro", to: "/libri-gioco", hash: "contenuto" },
@@ -72,8 +74,8 @@ export function DesktopNav({ faqHere }: { faqHere: boolean }) {
     <nav className="hidden items-center gap-6 text-sm font-extrabold md:flex" aria-label="Menu principale">
       {GROUPS.map((g) => (
         <div key={g.title} className="group relative">
-          <button
-            type="button"
+          <Link
+            to={g.to}
             className="flex items-center gap-1 py-2 transition-colors hover:text-primary group-focus-within:text-primary"
             aria-haspopup="true"
           >
@@ -81,12 +83,12 @@ export function DesktopNav({ faqHere }: { faqHere: boolean }) {
             <span aria-hidden className="text-xs transition-transform group-hover:rotate-180 group-focus-within:rotate-180">
               ▾
             </span>
-          </button>
+          </Link>
           <div className="invisible absolute top-full left-1/2 z-50 w-72 -translate-x-1/2 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
             <div className="rounded-2xl border-2 border-foreground bg-card p-4 shadow-[4px_4px_0_#131638]">
-              <p className="text-base font-extrabold">
-                {g.emoji} {g.title}
-              </p>
+              <Link to={g.to} className="text-base font-extrabold hover:text-primary">
+                {g.emoji} {g.title} →
+              </Link>
               <p className="mt-0.5 text-xs font-semibold text-muted-foreground">{g.subtitle}</p>
               <ul className="mt-3 space-y-1">
                 {g.items.map((i) => (
@@ -136,9 +138,9 @@ export function MobileNav({ faqHere }: { faqHere: boolean }) {
           <div className="mx-auto max-w-5xl space-y-4">
             {GROUPS.map((g) => (
               <div key={g.title} className="rounded-2xl border-2 border-foreground bg-card p-4">
-                <p className="text-lg font-extrabold">
-                  {g.emoji} {g.title}
-                </p>
+                <Link to={g.to} onClick={close} className="text-lg font-extrabold hover:text-primary">
+                  {g.emoji} {g.title} →
+                </Link>
                 <p className="text-sm text-muted-foreground">{g.subtitle}</p>
                 <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-sm font-bold">
                   {g.items.map((i) => (
