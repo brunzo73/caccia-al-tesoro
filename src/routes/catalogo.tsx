@@ -46,7 +46,9 @@ function Catalogo() {
   const kits = age ? packagesByAge(age.value) : packages;
   const single = getOffer("singolo");
   const agePack = getOffer("eta");
-  const feste = getOffer("feste");
+  // Natale è passato: nel catalogo resta solo la Befana (la pagina di Natale
+  // resta online per Google). Il bundle Natale + Befana non si mostra più.
+  const editions = specialPackages.filter((k) => k.slug !== "caccia-al-regalo-di-natale");
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:py-12">
@@ -138,14 +140,14 @@ function Catalogo() {
         </div>
       )}
 
-      {specialPackages.length > 0 && (
+      {editions.length > 0 && (
         <div className="mt-10 border-t border-input pt-8">
           <h2 className="text-2xl font-extrabold">Edizioni speciali</h2>
           <p className="mt-1 text-muted-foreground">
             Per grandi e piccoli insieme, pensate per un'occasione precisa.
           </p>
           <ul aria-label="Edizioni speciali" className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {specialPackages.map((kit) => {
+            {editions.map((kit) => {
               const isNatale = kit.slug === "caccia-al-regalo-di-natale";
               const offer = getOffer(isNatale ? "natale" : "befana");
               return (
@@ -175,21 +177,6 @@ function Catalogo() {
             })}
           </ul>
 
-          {feste && (
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-5 rounded-lg border border-input bg-[#1b5e3a] p-5 text-white">
-              <div>
-                <h3 className="text-lg font-extrabold">🎁 {feste.name}</h3>
-                <p className="mt-1 text-sm text-white/80">
-                  {euro(feste.price)}{" "}
-                  <span className="text-white/50 line-through">{euro(feste.compareAt!)}</span> ·{" "}
-                  {feste.tagline}
-                </p>
-              </div>
-              <Button asChild className="h-auto whitespace-normal bg-primary py-3 font-extrabold text-primary-foreground">
-                <Link to="/edizioni-festive">Scopri il bundle</Link>
-              </Button>
-            </div>
-          )}
         </div>
       )}
     </div>
