@@ -9,6 +9,7 @@ import { GiochiCompleanno5AnniSenzaAnimatore } from "@/content/blog/giochi-compl
 import { FestaATemaPiratiBambini } from "@/content/blog/festa-a-tema-pirati-bambini";
 import { FestaDiCompleannoSePiove } from "@/content/blog/festa-di-compleanno-se-piove";
 import { GiochiPranzoDiNatale, GIOCHI_NATALE_FAQ } from "@/content/blog/giochi-pranzo-di-natale-alternative-tombola";
+import { CosaFareBambiniInCasaQuandoPiove } from "@/content/blog/cosa-fare-bambini-in-casa-quando-piove";
 
 export type BlogPost = {
   slug: string;
@@ -72,6 +73,15 @@ export const posts: BlogPost[] = [
     readingMinutes: 5,
     faqs: GIOCHI_NATALE_FAQ,
     Content: GiochiPranzoDiNatale,
+  },
+  {
+    slug: "cosa-fare-bambini-in-casa-quando-piove",
+    title: "Cosa fare con i bambini in casa quando piove: idee e giochi da stampare",
+    description:
+      "Niente parco, niente giardino: ecco come organizzare un pomeriggio di pioggia con i bambini, con giochi da stampare divisi per età e consigli pratici su schermi e tempi di attenzione.",
+    publishedAt: "2027-01-01",
+    readingMinutes: 6,
+    Content: CosaFareBambiniInCasaQuandoPiove,
   },
 ];
 
